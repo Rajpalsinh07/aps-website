@@ -1,0 +1,257 @@
+import type { ImageAsset, Product } from "@/types";
+
+/**
+ * APS Industries – Electrical Products & Accessories.
+ *
+ * Copy is based on the approved "APS Industries Product Catalogue" (Nov 2026),
+ * which states: "Product illustrations are indicative. Specifications subject
+ * to confirmation." No electrical ratings, sizes or standards are published
+ * until APS confirms them in writing.
+ */
+
+const img = (slug: string, alt: string): ImageAsset => ({
+  src: `/images/products/${slug}/main`,
+  alt,
+  status: "illustrative",
+});
+
+export const industriesProducts: Product[] = [
+  {
+    id: "two-pin-plug",
+    slug: "two-pin-plug",
+    name: "APS Two-Pin Plug",
+    division: "aps-industries",
+    category: "wiring-accessories",
+    status: "published",
+    sortOrder: 1,
+    shortDescription: "Reliable and safe electrical plug.",
+    description: [
+      "The APS Two-Pin Plug is a general-purpose electrical plug for connecting everyday appliances to a power socket.",
+      "It is used in homes, offices and shops for appliances and general wiring needs.",
+    ],
+    featuredImage: img("two-pin-plug", "White APS two-pin electrical plug with brass pins"),
+    gallery: [],
+    features: ["Safe and reliable", "Strong and durable", "Heat resistant", "Long service life"],
+    benefits: [
+      "Suitable for common household and office appliances",
+      "Simple to wire and replace",
+      "Fits everyday general wiring needs",
+    ],
+    specifications: [],
+    colours: [],
+    sizes: [],
+    applications: ["electrical-installations"],
+    relatedProductIds: ["simple-bulb-holder", "modular-bulb-holder", "gang-box"],
+    keywords: ["2 pin plug", "two pin", "plug top", "electrical plug"],
+    featured: true,
+    seo: {
+      title: "APS Two-Pin Plug – Electrical Plug for Home & Office",
+      description:
+        "APS Two-Pin Plug for home, office and appliance use. Safe, durable and heat resistant. Wholesale and dealer enquiries from APS Industries, Ahmedabad.",
+    },
+  },
+  {
+    id: "simple-bulb-holder",
+    slug: "simple-bulb-holder",
+    name: "APS Simple Bulb Holder",
+    division: "aps-industries",
+    category: "wiring-accessories",
+    status: "published",
+    sortOrder: 2,
+    shortDescription: "Standard bulb holder for everyday use.",
+    description: [
+      "The APS Simple Bulb Holder is a standard surface-mounted lamp holder for everyday lighting points.",
+      "It is used for home, office and shop lighting and other indoor installations.",
+    ],
+    featuredImage: img("simple-bulb-holder", "White APS surface-mounted bulb holder"),
+    gallery: [],
+    features: ["Easy installation", "Safe and reliable", "Heat resistant", "Durable design"],
+    benefits: [
+      "Straightforward to fit on walls and ceilings",
+      "A practical choice for standard lighting points",
+      "Suited to homes, offices and retail spaces",
+    ],
+    specifications: [],
+    colours: [],
+    sizes: [],
+    applications: ["electrical-installations"],
+    relatedProductIds: ["modular-bulb-holder", "two-pin-plug", "single-click-clamp"],
+    keywords: ["bulb holder", "lamp holder", "batten holder", "pendant holder"],
+    featured: false,
+    seo: {
+      title: "APS Simple Bulb Holder – Standard Lamp Holder",
+      description:
+        "APS Simple Bulb Holder for home, office and shop lighting. Easy to install, heat resistant and durable. Enquire with APS Industries, Ahmedabad.",
+    },
+  },
+  {
+    id: "modular-bulb-holder",
+    slug: "modular-bulb-holder",
+    name: "APS Modular Bulb Holder",
+    division: "aps-industries",
+    category: "wiring-accessories",
+    status: "published",
+    sortOrder: 3,
+    shortDescription: "Modern and versatile bulb holder.",
+    description: [
+      "The APS Modular Bulb Holder fits modular switchboard plates, giving lighting points a clean, built-in look.",
+      "It is used in home interiors and in commercial and residential projects that use modular wiring.",
+    ],
+    featuredImage: img("modular-bulb-holder", "White APS modular bulb holder plate"),
+    gallery: [],
+    features: ["Modular design", "Easy installation", "Safe and reliable", "Long lasting"],
+    benefits: [
+      "Matches modular switchboard layouts",
+      "Gives a neat finish to interior lighting points",
+      "Suitable for residential and commercial interiors",
+    ],
+    specifications: [],
+    colours: [],
+    sizes: [],
+    applications: ["electrical-installations"],
+    relatedProductIds: ["gang-box", "simple-bulb-holder", "two-pin-plug"],
+    keywords: ["modular holder", "modular bulb holder", "modular lamp holder", "switchboard"],
+    featured: true,
+    seo: {
+      title: "APS Modular Bulb Holder – For Modular Switchboards",
+      description:
+        "APS Modular Bulb Holder for modular switchboards in homes and commercial interiors. Easy installation and long-lasting design. Send an enquiry.",
+    },
+  },
+  {
+    id: "gang-box",
+    slug: "gang-box",
+    name: "APS Gang Box",
+    division: "aps-industries",
+    category: "boxes",
+    status: "published",
+    sortOrder: 4,
+    shortDescription: "Electrical box for modular and conventional wiring.",
+    description: [
+      "The APS Gang Box is an electrical back box that houses switches and sockets in modular and conventional wiring.",
+      "It is used for switchboards, modular fittings, wall wiring and interior electrical installations.",
+    ],
+    featuredImage: img("gang-box", "White electrical gang box with knock-out holes"),
+    gallery: [],
+    features: ["Sturdy construction", "Easy installation", "Heat resistant", "Safe and reliable"],
+    benefits: [
+      "Provides a mounting base for switches and sockets",
+      "Works with modular and conventional layouts",
+      "Helps keep wall wiring organised",
+    ],
+    specifications: [],
+    colours: [],
+    sizes: [],
+    applications: ["electrical-installations", "cable-management"],
+    relatedProductIds: ["modular-bulb-holder", "electrical-conduit-pipe", "flexible-conduit-pipe"],
+    keywords: ["gang box", "switch box", "modular box", "concealed box", "electrical box"],
+    featured: true,
+    seo: {
+      title: "APS Gang Box – Electrical Box for Modular Wiring",
+      description:
+        "APS Gang Box for switchboards, modular fittings and wall wiring. Sturdy, heat-resistant construction. Wholesale enquiries to APS Industries.",
+    },
+  },
+  {
+    id: "single-click-clamp",
+    slug: "single-click-clamp",
+    name: "APS Single Click Clamp",
+    division: "aps-industries",
+    category: "conduits",
+    status: "published",
+    sortOrder: 5,
+    shortDescription: "Cable clamp for neat and secure wiring.",
+    description: [
+      "The APS Single Click Clamp is a nail-in cable clamp that holds wires and cables against walls and surfaces.",
+      "It is used for cable fixing, wire management and indoor electrical setups where neat routing matters.",
+    ],
+    featuredImage: img("single-click-clamp", "White APS cable clamp with steel nail"),
+    gallery: [],
+    features: ["Quick installation", "Strong hold", "Neat cable management", "Long lasting"],
+    benefits: [
+      "Keeps cable runs tidy along walls",
+      "Quick to fix during installation",
+      "Useful for indoor wiring and electrical setups",
+    ],
+    specifications: [],
+    colours: [],
+    sizes: [],
+    applications: ["cable-management", "electrical-installations"],
+    relatedProductIds: ["flexible-conduit-pipe", "electrical-conduit-pipe", "a2-pvc-fr-tape"],
+    keywords: ["cable clip", "cable clamp", "nail clip", "wire clip", "click clamp"],
+    featured: false,
+    seo: {
+      title: "APS Single Click Clamp – Cable Clip for Neat Wiring",
+      description:
+        "APS Single Click Clamp for cable fixing and wire management in indoor electrical setups. Quick to install with a strong hold. Enquire now.",
+    },
+  },
+  {
+    id: "flexible-conduit-pipe",
+    slug: "flexible-conduit-pipe",
+    name: "APS Flexible Conduit Pipe",
+    division: "aps-industries",
+    category: "conduits",
+    status: "published",
+    sortOrder: 6,
+    shortDescription: "Flexible and durable cable protection.",
+    description: [
+      "APS Flexible Conduit Pipe is a corrugated conduit that protects cables along bends and tight routes.",
+      "It is used for home wiring, false ceilings, machine wiring and office or commercial installations.",
+    ],
+    featuredImage: img("flexible-conduit-pipe", "Coil of grey APS flexible corrugated conduit pipe"),
+    gallery: [],
+    features: ["High flexibility", "Cable protection", "Durable and tough", "Heat resistant"],
+    benefits: [
+      "Bends around corners and obstacles",
+      "Protects cables in ceilings and machines",
+      "Suited to residential and commercial work",
+    ],
+    specifications: [],
+    colours: [],
+    sizes: [],
+    applications: ["cable-management", "electrical-installations"],
+    relatedProductIds: ["electrical-conduit-pipe", "single-click-clamp", "gang-box"],
+    keywords: ["flexible conduit", "corrugated pipe", "flexible pipe", "conduit"],
+    featured: true,
+    seo: {
+      title: "APS Flexible Conduit Pipe – Corrugated Cable Protection",
+      description:
+        "APS Flexible Conduit Pipe for home wiring, false ceilings and machine wiring. Flexible, tough and heat resistant. Bulk enquiries welcome.",
+    },
+  },
+  {
+    id: "electrical-conduit-pipe",
+    slug: "electrical-conduit-pipe",
+    name: "APS Electrical Conduit Pipe",
+    division: "aps-industries",
+    category: "conduits",
+    status: "published",
+    sortOrder: 7,
+    shortDescription: "Rigid conduit pipe for safe wiring.",
+    description: [
+      "APS Electrical Conduit Pipe is a rigid conduit that carries and protects cables on straight runs.",
+      "It is used for surface wiring, building wiring and industrial and commercial electrical setups.",
+    ],
+    featuredImage: img("electrical-conduit-pipe", "Three white APS rigid electrical conduit pipes"),
+    gallery: [],
+    features: ["High strength", "Electrical safety", "Heat and impact resistant", "Long service life"],
+    benefits: [
+      "Protects cable runs on walls and ceilings",
+      "Gives surface wiring a straight, neat finish",
+      "Suited to building, commercial and industrial work",
+    ],
+    specifications: [],
+    colours: [],
+    sizes: [],
+    applications: ["cable-management", "electrical-installations"],
+    relatedProductIds: ["flexible-conduit-pipe", "gang-box", "single-click-clamp"],
+    keywords: ["conduit pipe", "pvc conduit", "rigid conduit", "electrical pipe", "wiring pipe"],
+    featured: false,
+    seo: {
+      title: "APS Electrical Conduit Pipe – Rigid Wiring Conduit",
+      description:
+        "APS Electrical Conduit Pipe for surface, building and industrial wiring. High strength, heat and impact resistant. Enquire with APS Industries.",
+    },
+  },
+];

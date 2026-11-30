@@ -1,0 +1,132 @@
+"use client";
+
+import { ChevronDown, Search } from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { NavigationMenu as NM } from "radix-ui";
+import { useEffect, useState } from "react";
+import { QuoteButton } from "@/components/forms/quote-button";
+import { MegaMenuPanel } from "@/components/layout/mega-menu";
+import { MobileNav } from "@/components/layout/mobile-nav";
+import { ProductSearch } from "@/components/layout/product-search";
+import { Button } from "@/components/ui/button";
+import { mainNav } from "@/config/navigation";
+import type { NavigationData } from "@/lib/data/navigation";
+import { isActivePath } from "@/lib/paths";
+import { cn } from "@/lib/utils";
+
+const linkBase =
+  "relative inline-flex h-11 items-center px-2.5 font-heading text-[14px] font-semibold whitespace-nowrap text-charcoal transition-colors hover:text-navy xl:px-3 xl:text-[15px] after:absolute after:inset-x-2.5 xl:after:inset-x-3 after:-bottom-px after:h-0.5 after:origin-left after:scale-x-0 after:bg-brand-red after:transition-transform after:duration-200 hover:after:scale-x-100 data-[active=true]:text-navy data-[active=true]:after:scale-x-100";
+
+/**
+ * Sticky main header: logos, primary navigation with a Products mega menu,
+ * product search, Request a Quote, and the mobile menu below `lg`.
+ */
+export function SiteHeader({ nav, brand }: { nav: NavigationData; brand: React.ReactNode }) {
+  const pathname = usePathname();
+  const [scrolled, setScrolled] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [menuValue, setMenuValue] = useState("");
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Close the mega menu after navigating (state adjusted during render, not in an effect).
+  const [lastPath, setLastPath] = useState(pathname);
+  if (pathname !== lastPath) {
+    setLastPath(pathname);
+    setMenuValue("");
+  }
+
+  // Ctrl/⌘ + K opens product search.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setSearchOpen(true);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  return (
+    <header
+      className={cn(
+        "sticky top-0 z-40 border-b bg-white transition-shadow duration-200",
+        scrolled ? "border-line shadow-raised" : "border-transparent",
+      )}
+    >
+      <div className="container-site flex h-18 items-center gap-4 lg:h-20">
+        <Link href="/" className="flex shrink-0 items-center gap-3" aria-label="APS home">
+          {brand}
+        </Link>
+
+        <NM.Root
+          value={menuValue}
+          onValueChange={setMenuValue}
+          aria-label="Main"
+          className="ml-auto hidden lg:block [&>div]:static!"
+          delayDuration={80}
+        >
+          <NM.List className="flex items-center">
+            {mainNav.map((item) =>
+              item.href === "/products/" ? (
+                <NM.Item key={item.href} value="products">
+                  <NM.Trigger
+                    data-active={isActivePath(pathname, item.href)}
+                    className={cn(linkBase, "group gap-1 data-[state=open]:text-navy data-[state=open]:after:scale-x-100")}
+                  >
+                    {item.label}
+                    <ChevronDown
+                      className="size-3.5 transition-transform duration-200 group-data-[state=open]:rotate-180"
+                      aria-hidden="true"
+                    />
+                  </NM.Trigger>
+                  {/* No Viewport: the panel is positioned against the sticky <header>, so it spans the full width. */}
+                  <NM.Content className="absolute inset-x-0 top-full border-t border-b bg-white shadow-raised data-[motion^=from-]:animate-in data-[motion^=from-]:fade-in data-[motion^=to-]:animate-out data-[motion^=to-]:fade-out">
+                    <MegaMenuPanel divisions={nav.divisions} products={nav.products} />
+                  </NM.Content>
+                </NM.Item>
+              ) : (
+                <NM.Item key={item.href}>
+                  <NM.Link asChild active={isActivePath(pathname, item.href)}>
+                    <Link
+                      href={item.href}
+                      data-active={isActivePath(pathname, item.href)}
+                      aria-current={isActivePath(pathname, item.href) ? "page" : undefined}
+                      className={linkBase}
+                    >
+                      {item.label}
+                    </Link>
+                  </NM.Link>
+                </NM.Item>
+              ),
+            )}
+          </NM.List>
+        </NM.Root>
+
+        <div className="ml-auto flex items-center gap-2 lg:ml-2">
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            onClick={() => setSearchOpen(true)}
+            aria-label="Search products"
+            aria-keyshortcuts="Control+K Meta+K"
+          >
+            <Search className="size-5" aria-hidden="true" />
+          </Button>
+          <QuoteButton className="hidden sm:inline-flex" />
+          <MobileNav nav={nav} pathname={pathname} onOpenSearch={() => setSearchOpen(true)} />
+        </div>
+      </div>
+
+      <ProductSearch open={searchOpen} onOpenChange={setSearchOpen} products={nav.products} />
+    </header>
+  );
+}

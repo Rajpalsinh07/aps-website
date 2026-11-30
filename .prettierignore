@@ -1,0 +1,9 @@
+.next
+out
+node_modules
+public/images
+assets
+assets-source
+src/data/generated
+src/components/ui
+package-lock.json

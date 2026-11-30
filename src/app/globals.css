@@ -1,0 +1,232 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/*
+ * APS design tokens
+ * -----------------------------------------------------------------------------
+ * Brand palette (from the approved brief):
+ *   Primary red  #E30613   Corporate navy #08254A   Charcoal #18212F
+ *   Light grey   #F4F6F8   White          #FFFFFF
+ * Contrast notes: red on white ≈ 4.9:1 (AA). Use red-700 for small red text
+ * on grey surfaces. Muted text #5B6472 ≈ 6:1 on white.
+ * The site is light-only by design (corporate print-style brand).
+ */
+
+@theme {
+  /* Brand */
+  --color-brand-red: #e30613;
+  --color-brand-red-700: #b8050f;
+  --color-brand-red-50: #fdeced;
+  --color-navy: #08254a;
+  --color-navy-800: #0c3060;
+  --color-navy-700: #14406f;
+  --color-navy-50: #e8eef6;
+  --color-charcoal: #18212f;
+  --color-slate-text: #5b6472;
+  --color-surface: #f4f6f8;
+  --color-line: #e2e6eb;
+  --color-whatsapp: #128c4b;
+
+  /* Typography */
+  --font-heading: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* Elevation */
+  --shadow-card: 0 1px 2px rgb(8 37 74 / 0.06);
+  --shadow-raised: 0 8px 24px rgb(8 37 74 / 0.08);
+  --shadow-overlay: 0 24px 48px rgb(8 37 74 / 0.18);
+
+  /* Motion */
+  --ease-brand: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* Layout */
+  --container-site: 80rem; /* 1280px */
+}
+
+/* shadcn/ui semantic tokens mapped onto the brand */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 12px;
+  --radius-3xl: 12px;
+  --radius-4xl: 12px;
+}
+
+:root {
+  --radius: 8px;
+  --background: #ffffff;
+  --foreground: #18212f;
+  --card: #ffffff;
+  --card-foreground: #18212f;
+  --popover: #ffffff;
+  --popover-foreground: #18212f;
+  --primary: #e30613;
+  --primary-foreground: #ffffff;
+  --secondary: #08254a;
+  --secondary-foreground: #ffffff;
+  --muted: #f4f6f8;
+  --muted-foreground: #5b6472;
+  --accent: #e8eef6;
+  --accent-foreground: #08254a;
+  --destructive: #b8050f;
+  --border: #e2e6eb;
+  --input: #c9d0d9;
+  --ring: #08254a;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    @apply font-sans;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 7rem; /* sticky header offset for #anchors */
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading text-navy;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* One consistent, high-contrast focus ring (WCAG 2.2 focus appearance) */
+  :focus-visible {
+    outline: 2px solid var(--color-navy);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px #ffffff;
+  }
+
+  .on-dark :focus-visible,
+  .on-dark:focus-visible {
+    outline-color: #ffffff;
+    box-shadow: 0 0 0 4px var(--color-navy);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: var(--color-brand-red);
+    color: #ffffff;
+  }
+}
+
+@layer components {
+  /* Page container: 16 / 24 / 32px gutters, 1280px max */
+  .container-site {
+    @apply mx-auto w-full max-w-(--container-site) px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-y {
+    @apply py-16 lg:py-24;
+  }
+
+  /* Small uppercase label above section headings */
+  .eyebrow {
+    @apply font-heading text-xs font-bold tracking-[0.14em] text-brand-red-700 uppercase;
+  }
+
+  /* Fluid display sizes */
+  .type-display {
+    font-size: clamp(2.25rem, 1.6rem + 2.8vw, 3.75rem);
+    line-height: 1.05;
+  }
+
+  .type-h2 {
+    font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+    line-height: 1.15;
+  }
+
+  /* Brand device: angled tape strip used as a section accent */
+  .tape-strip {
+    @apply relative inline-block h-1.5 w-16 overflow-hidden rounded-[1px];
+    background: linear-gradient(
+      90deg,
+      var(--color-brand-red) 0 60%,
+      var(--color-navy) 60% 100%
+    );
+    transform: skewX(-20deg);
+  }
+}
+
+/*
+ * Reveal-on-scroll (progressive enhancement)
+ * -----------------------------------------------------------------------------
+ * Content is ALWAYS visible without JS. A tiny inline script in <head> adds
+ * `js` to <html>; only then do [data-reveal] elements start hidden and get
+ * `is-visible` from an IntersectionObserver. Reduced-motion users skip it.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal]:not(.is-visible) {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  .js [data-reveal] {
+    transition:
+      opacity 400ms var(--ease-brand),
+      transform 400ms var(--ease-brand);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+}
+
+/* Hero entrance: transform only, so content is visible from the first paint. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-rise {
+    animation: hero-rise 600ms var(--ease-brand) both;
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    transform: translateY(14px);
+  }
+  to {
+    transform: none;
+  }
+}

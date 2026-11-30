@@ -1,0 +1,87 @@
+import type { Application, ImageAsset, Industry } from "@/types";
+
+/**
+ * Application and industry images are pending: the catalogue thumbnails are
+ * too small (~220px). Replace each placeholder with a licensed photo
+ * (≥1600px) and record its source in `src/data/image-credits.ts`.
+ */
+const pending = (alt: string): ImageAsset => ({ src: "", alt, status: "placeholder" });
+
+/** Use cases that products link to (Applications page + product pages). */
+export const applications: Application[] = [
+  { id: "carton-sealing", slug: "carton-sealing", name: "Carton Sealing", icon: "package", sortOrder: 1,
+    shortDescription: "Sealing boxes and cartons for dispatch, storage and transport.",
+    image: pending("Cartons being sealed with packing tape") },
+  { id: "warehouse-packaging", slug: "warehouse-packaging", name: "Warehouse Packaging", icon: "warehouse", sortOrder: 2,
+    shortDescription: "Packing, storing and securing stock in warehouses and dispatch areas.",
+    image: pending("Packed cartons on warehouse racks") },
+  { id: "ecommerce-packaging", slug: "ecommerce-packaging", name: "E-commerce Packaging", icon: "truck", sortOrder: 3,
+    shortDescription: "Packing online orders neatly at retail and e-commerce packing stations.",
+    image: pending("E-commerce parcels being packed") },
+  { id: "painting-decorating", slug: "painting-decorating", name: "Painting & Decorating", icon: "paintbrush", sortOrder: 4,
+    shortDescription: "Masking edges and trims for clean paint lines on walls and furniture.",
+    image: pending("Masking tape along a wall edge before painting") },
+  { id: "surface-protection", slug: "surface-protection", name: "Surface Protection", icon: "shield-alert", sortOrder: 5,
+    shortDescription: "Covering surfaces that should stay clean during painting and finishing work.",
+    image: pending("Surfaces masked with tape during finishing work") },
+  { id: "automotive-masking", slug: "automotive-masking", name: "Automotive Masking", icon: "car", sortOrder: 6,
+    shortDescription: "Masking trims, glass and panels during vehicle painting and repair.",
+    image: pending("Car panel masked before spray painting") },
+  { id: "mounting-fixing", slug: "mounting-fixing", name: "Mounting & Fixing", icon: "layers", sortOrder: 7,
+    shortDescription: "Fixing signage, nameplates, displays and light items without screws.",
+    image: pending("Sign mounted on a wall with double-sided tape") },
+  { id: "pallet-wrapping", slug: "pallet-wrapping", name: "Pallet Wrapping", icon: "boxes", sortOrder: 8,
+    shortDescription: "Wrapping loaded pallets so goods stay together during handling.",
+    image: pending("Pallet of cartons wrapped in stretch film") },
+  { id: "product-bundling", slug: "product-bundling", name: "Product Bundling", icon: "box", sortOrder: 9,
+    shortDescription: "Holding multiple items together for storage, sale or shipment.",
+    image: pending("Products bundled together with stretch film") },
+  { id: "industrial-safety", slug: "industrial-safety", name: "Industrial Safety", icon: "shield-alert", sortOrder: 10,
+    shortDescription: "Adding grip and visibility to stairs, ramps, walkways and work zones.",
+    image: pending("Anti-slip tape on factory stair edges") },
+  { id: "electrical-insulation", slug: "electrical-insulation", name: "Electrical Insulation", icon: "zap", sortOrder: 11,
+    shortDescription: "Wrapping and identifying wire joints during electrical work.",
+    image: pending("Electrician wrapping a wire joint with insulation tape") },
+  { id: "electrical-installations", slug: "electrical-installations", name: "Electrical Installations", icon: "plug", sortOrder: 12,
+    shortDescription: "Plugs, holders and boxes for lighting and power points in buildings.",
+    image: pending("Electrical switchboard and lighting installation") },
+  { id: "cable-management", slug: "cable-management", name: "Cable Management", icon: "cable", sortOrder: 13,
+    shortDescription: "Routing, protecting and fixing cables neatly with conduits and clamps.",
+    image: pending("Cables routed through conduit pipes on a wall") },
+];
+
+/** Sector cards for the homepage. */
+export const industries: Industry[] = [
+  { id: "packaging-logistics", name: "Packaging & Logistics", icon: "truck", sortOrder: 1,
+    shortDescription: "Tapes and stretch film for sealing, bundling and shipping goods.",
+    applicationIds: ["carton-sealing", "ecommerce-packaging", "pallet-wrapping"],
+    image: pending("Packed cartons ready for dispatch") },
+  { id: "electrical-installations", name: "Electrical Installations", icon: "plug", sortOrder: 2,
+    shortDescription: "Wiring accessories, conduits and insulation tapes for electricians.",
+    applicationIds: ["electrical-installations", "electrical-insulation", "cable-management"],
+    image: pending("Electrician working on a switchboard") },
+  { id: "construction", name: "Construction", icon: "building-2", sortOrder: 3,
+    shortDescription: "Conduits, boxes and masking tapes used on building sites.",
+    applicationIds: ["cable-management", "surface-protection", "industrial-safety"],
+    image: pending("Building under construction") },
+  { id: "automotive-masking", name: "Automotive Masking", icon: "car", sortOrder: 4,
+    shortDescription: "Masking tape for vehicle painting, repair and detailing work.",
+    applicationIds: ["automotive-masking"],
+    image: pending("Car masked for painting") },
+  { id: "painting-decorating", name: "Painting & Decorating", icon: "paintbrush", sortOrder: 5,
+    shortDescription: "Clean paint lines and protected surfaces for decorators and DIY.",
+    applicationIds: ["painting-decorating", "surface-protection"],
+    image: pending("Decorator masking a wall before painting") },
+  { id: "industrial-operations", name: "Industrial Operations", icon: "factory", sortOrder: 6,
+    shortDescription: "Safety marking, insulation and mounting tapes for factory floors.",
+    applicationIds: ["industrial-safety", "electrical-insulation", "mounting-fixing"],
+    image: pending("Factory floor with marked walkways") },
+  { id: "warehousing", name: "Warehousing", icon: "warehouse", sortOrder: 7,
+    shortDescription: "Packing tape and stretch film for storage and stock handling.",
+    applicationIds: ["warehouse-packaging", "pallet-wrapping", "product-bundling"],
+    image: pending("Warehouse racks with wrapped pallets") },
+  { id: "residential-commercial", name: "Residential & Commercial Projects", icon: "home", sortOrder: 8,
+    shortDescription: "Lighting points, switchboards and wiring for homes, offices and shops.",
+    applicationIds: ["electrical-installations", "cable-management", "mounting-fixing"],
+    image: pending("Modern office interior with lighting") },
+];

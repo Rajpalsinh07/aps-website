@@ -1,0 +1,91 @@
+import type { Metadata, Viewport } from "next";
+import { Inter, Manrope } from "next/font/google";
+import { QuoteProvider } from "@/components/forms/quote-provider";
+import { BrandLogos } from "@/components/layout/brand-logos";
+import { SiteFooter } from "@/components/layout/site-footer";
+import { SiteHeader } from "@/components/layout/site-header";
+import { SkipLink } from "@/components/layout/skip-link";
+import { TopBar } from "@/components/layout/top-bar";
+import { JsonLd } from "@/components/shared/json-ld";
+import { RevealObserver } from "@/components/shared/reveal-observer";
+import { WhatsAppFab } from "@/components/shared/whatsapp-fab";
+import { siteConfig } from "@/config/site";
+import { getDivisions } from "@/lib/data/catalog";
+import { getNavigationData } from "@/lib/data/navigation";
+import { getAllProducts } from "@/lib/data/products";
+import { organizationJsonLd, websiteJsonLd } from "@/lib/seo/jsonld";
+import "./globals.css";
+
+// Self-hosted at build time by next/font: no requests to Google at runtime.
+const manrope = Manrope({
+  subsets: ["latin"],
+  variable: "--font-manrope",
+  weight: ["600", "700", "800"],
+  display: "swap",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.url),
+  title: {
+    default: siteConfig.titleSuffix,
+    template: `%s | ${siteConfig.titleSuffix}`,
+  },
+  description: siteConfig.description,
+  applicationName: siteConfig.name,
+  formatDetection: { telephone: false, email: false, address: false },
+  ...(siteConfig.googleSiteVerification && {
+    verification: { google: siteConfig.googleSiteVerification },
+  }),
+  ...(siteConfig.noIndex && { robots: { index: false, follow: false } }),
+};
+
+export const viewport: Viewport = {
+  themeColor: "#08254a",
+  width: "device-width",
+  initialScale: 1,
+};
+
+/** Adds `js` to <html> before paint so CSS reveal effects only apply with JS. */
+const jsFlag = `document.documentElement.classList.add("js")`;
+
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const [products, divisions, nav] = await Promise.all([
+    getAllProducts(),
+    getDivisions(),
+    getNavigationData(),
+  ]);
+  const divisionName = (id: string) => divisions.find((d) => d.id === id)?.name ?? "";
+
+  const quoteProducts = products.map((p) => ({
+    id: p.id,
+    name: p.name,
+    divisionName: divisionName(p.division),
+  }));
+  const productNames = Object.fromEntries(products.map((p) => [p.slug, p.name]));
+
+  return (
+    <html lang="en-IN" className={`${manrope.variable} ${inter.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: jsFlag }} />
+      </head>
+      <body className="flex min-h-dvh flex-col">
+        <SkipLink />
+        <QuoteProvider products={quoteProducts}>
+          <TopBar />
+          <SiteHeader nav={nav} brand={<BrandLogos divisions={divisions} />} />
+          {children}
+          <SiteFooter />
+          <WhatsAppFab productNames={productNames} />
+        </QuoteProvider>
+        <RevealObserver />
+        <JsonLd data={[organizationJsonLd(divisions), websiteJsonLd()]} />
+      </body>
+    </html>
+  );
+}

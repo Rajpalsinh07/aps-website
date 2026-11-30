@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "aps-static-preview",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["serve", "out", "-l", "4173"],
+      "port": 4173
+    },
+    {
+      "name": "aps-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev"],
+      "port": 3000
+    }
+  ]
+}

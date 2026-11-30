@@ -1,0 +1,412 @@
+{
+  "/images/brand/aps-divisions-lockup": {
+    "width": 1559,
+    "height": 727,
+    "widths": [
+      320,
+      480,
+      640,
+      768,
+      960,
+      1200,
+      1559
+    ]
+  },
+  "/images/brand/aps-enterprises-logo": {
+    "width": 805,
+    "height": 307,
+    "widths": [
+      320,
+      480,
+      640,
+      768,
+      805
+    ]
+  },
+  "/images/brand/aps-industries-logo": {
+    "width": 760,
+    "height": 350,
+    "widths": [
+      320,
+      480,
+      640,
+      760
+    ]
+  },
+  "/images/catalogues/aps-enterprises-cover": {
+    "width": 1241,
+    "height": 1754,
+    "widths": [
+      320,
+      480,
+      640,
+      768,
+      960,
+      1200,
+      1241
+    ]
+  },
+  "/images/catalogues/aps-enterprises-spread": {
+    "width": 1536,
+    "height": 1024,
+    "widths": [
+      320,
+      480,
+      640,
+      768,
+      960,
+      1200,
+      1536
+    ]
+  },
+  "/images/catalogues/aps-industries-cover": {
+    "width": 1241,
+    "height": 1754,
+    "widths": [
+      320,
+      480,
+      640,
+      768,
+      960,
+      1200,
+      1241
+    ]
+  },
+  "/images/catalogues/aps-industries-spread": {
+    "width": 1536,
+    "height": 1024,
+    "widths": [
+      320,
+      480,
+      640,
+      768,
+      960,
+      1200,
+      1536
+    ]
+  },
+  "/images/divisions/aps-divisions-banner": {
+    "width": 1774,
+    "height": 887,
+    "widths": [
+      320,
+      480,
+      640,
+      768,
+      960,
+      1200,
+      1600,
+      1774
+    ]
+  },
+  "/images/divisions/aps-enterprises-range": {
+    "width": 1536,
+    "height": 1024,
+    "widths": [
+      320,
+      480,
+      640,
+      768,
+      960,
+      1200,
+      1536
+    ]
+  },
+  "/images/divisions/aps-industries-range": {
+    "width": 975,
+    "height": 546,
+    "widths": [
+      320,
+      480,
+      640,
+      768,
+      960,
+      975
+    ]
+  },
+  "/images/gallery/anti-slip-safety-tape-card": {
+    "width": 1254,
+    "height": 1254,
+    "widths": [
+      320,
+      480,
+      640,
+      768,
+      960,
+      1200,
+      1254
+    ]
+  },
+  "/images/gallery/bopp-packing-tape-card": {
+    "width": 1254,
+    "height": 1254,
+    "widths": [
+      320,
+      480,
+      640,
+      768,
+      960,
+      1200,
+      1254
+    ]
+  },
+  "/images/gallery/bopp-packing-tape-transparent-orange": {
+    "width": 1536,
+    "height": 1024,
+    "widths": [
+      320,
+      480,
+      640,
+      768,
+      960,
+      1200,
+      1536
+    ]
+  },
+  "/images/gallery/double-sided-adhesive-tape-banner": {
+    "width": 1536,
+    "height": 1024,
+    "widths": [
+      320,
+      480,
+      640,
+      768,
+      960,
+      1200,
+      1536
+    ]
+  },
+  "/images/gallery/double-sided-adhesive-tape-card": {
+    "width": 1254,
+    "height": 1254,
+    "widths": [
+      320,
+      480,
+      640,
+      768,
+      960,
+      1200,
+      1254
+    ]
+  },
+  "/images/gallery/foam-tape-card": {
+    "width": 1254,
+    "height": 1254,
+    "widths": [
+      320,
+      480,
+      640,
+      768,
+      960,
+      1200,
+      1254
+    ]
+  },
+  "/images/gallery/foam-tape-white-card": {
+    "width": 1199,
+    "height": 1312,
+    "widths": [
+      320,
+      480,
+      640,
+      768,
+      960,
+      1199
+    ]
+  },
+  "/images/gallery/masking-tape-card": {
+    "width": 1254,
+    "height": 1254,
+    "widths": [
+      320,
+      480,
+      640,
+      768,
+      960,
+      1200,
+      1254
+    ]
+  },
+  "/images/gallery/stretch-film-roll-card": {
+    "width": 1254,
+    "height": 1254,
+    "widths": [
+      320,
+      480,
+      640,
+      768,
+      960,
+      1200,
+      1254
+    ]
+  },
+  "/images/gallery/stretch-film-roll-detail": {
+    "width": 1254,
+    "height": 1254,
+    "widths": [
+      320,
+      480,
+      640,
+      768,
+      960,
+      1200,
+      1254
+    ]
+  },
+  "/images/products/a2-pvc-fr-tape/main": {
+    "width": 849,
+    "height": 849,
+    "widths": [
+      320,
+      480,
+      640,
+      768,
+      849
+    ]
+  },
+  "/images/products/anti-slip-safety-tape/main": {
+    "width": 907,
+    "height": 907,
+    "widths": [
+      320,
+      480,
+      640,
+      768,
+      907
+    ]
+  },
+  "/images/products/bopp-packing-tape/main": {
+    "width": 871,
+    "height": 871,
+    "widths": [
+      320,
+      480,
+      640,
+      768,
+      871
+    ]
+  },
+  "/images/products/double-sided-adhesive-tape/main": {
+    "width": 919,
+    "height": 919,
+    "widths": [
+      320,
+      480,
+      640,
+      768,
+      919
+    ]
+  },
+  "/images/products/electrical-conduit-pipe/main": {
+    "width": 625,
+    "height": 625,
+    "widths": [
+      320,
+      480,
+      625
+    ]
+  },
+  "/images/products/flexible-conduit-pipe/main": {
+    "width": 614,
+    "height": 614,
+    "widths": [
+      320,
+      480,
+      614
+    ]
+  },
+  "/images/products/foam-tape/main": {
+    "width": 923,
+    "height": 923,
+    "widths": [
+      320,
+      480,
+      640,
+      768,
+      923
+    ]
+  },
+  "/images/products/g20-premium-gold-fr-pvc-tape/main": {
+    "width": 1510,
+    "height": 1510,
+    "widths": [
+      320,
+      480,
+      640,
+      768,
+      960,
+      1200,
+      1510
+    ]
+  },
+  "/images/products/gang-box/main": {
+    "width": 550,
+    "height": 550,
+    "widths": [
+      320,
+      480,
+      550
+    ]
+  },
+  "/images/products/masking-tape/main": {
+    "width": 937,
+    "height": 937,
+    "widths": [
+      320,
+      480,
+      640,
+      768,
+      937
+    ]
+  },
+  "/images/products/modular-bulb-holder/main": {
+    "width": 640,
+    "height": 640,
+    "widths": [
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/products/simple-bulb-holder/main": {
+    "width": 635,
+    "height": 635,
+    "widths": [
+      320,
+      480,
+      635
+    ]
+  },
+  "/images/products/single-click-clamp/main": {
+    "width": 641,
+    "height": 641,
+    "widths": [
+      320,
+      480,
+      640,
+      641
+    ]
+  },
+  "/images/products/stretch-film-roll/main": {
+    "width": 1070,
+    "height": 1070,
+    "widths": [
+      320,
+      480,
+      640,
+      768,
+      960,
+      1070
+    ]
+  },
+  "/images/products/two-pin-plug/main": {
+    "width": 663,
+    "height": 663,
+    "widths": [
+      320,
+      480,
+      640,
+      663
+    ]
+  }
+}
