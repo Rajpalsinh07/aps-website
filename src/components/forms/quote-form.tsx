@@ -34,7 +34,10 @@ export function QuoteForm({
 }) {
   const uid = useId();
   const id = (name: string) => `${uid}-${name}`;
-  const defaultProduct = products.find((p) => p.id === defaultProductId)?.name ?? GENERAL_ENQUIRY;
+  const selected = products.find((p) => p.id === defaultProductId);
+  const defaultProduct = selected?.name ?? GENERAL_ENQUIRY;
+  // Tapes and film are ordered in rolls; electrical accessories in pieces.
+  const defaultUnit = selected?.divisionName === "APS Industries" ? "Pieces" : "Rolls";
   const [handoff, setHandoff] = useState<{ message: string; url: string } | null>(null);
 
   const {
@@ -44,7 +47,7 @@ export function QuoteForm({
     formState: { errors, isSubmitting },
   } = useForm<QuoteFormValues>({
     resolver: zodResolver(quoteFormSchema),
-    defaultValues: { name: "", company: "", phone: "", product: defaultProduct, quantity: "", quantityUnit: "Rolls", message: "" },
+    defaultValues: { name: "", company: "", phone: "", product: defaultProduct, quantity: "", quantityUnit: defaultUnit, message: "" },
     mode: "onTouched",
   });
 

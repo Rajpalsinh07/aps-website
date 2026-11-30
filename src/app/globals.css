@@ -235,3 +235,10 @@
 html:not(.js) [data-js-only] {
   display: none !important;
 }
+
+/* Product pages have their own bottom enquiry bar below lg; hide the floating WhatsApp button there. */
+@media (width < 64rem) {
+  body:has([data-enquiry-bar]) [data-whatsapp-fab] {
+    display: none;
+  }
+}

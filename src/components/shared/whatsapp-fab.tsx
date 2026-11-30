@@ -23,6 +23,7 @@ export function WhatsAppFab({ productNames }: { productNames: Record<string, str
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with APS on WhatsApp (opens in a new tab)"
+      data-whatsapp-fab
       className="group fixed right-4 bottom-4 z-40 inline-flex size-14 items-center justify-center rounded-full bg-whatsapp text-white shadow-overlay transition-transform duration-200 ease-(--ease-brand) hover:scale-105 focus-visible:scale-105 sm:right-6 sm:bottom-6 print:hidden"
     >
       <span

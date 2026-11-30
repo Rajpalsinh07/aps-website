@@ -360,13 +360,14 @@ Each phase ends with a demoable build (`npm run build` passes and `out/` serves 
 - **Done when:** filters work, URLs are shareable, and with JS disabled the full grid still shows
 - Notes: cards are server-rendered and passed to the client filter as nodes (`ProductCatalog` → `ProductListing`), so the image manifest stays out of the client bundle. URL params `q`, `division`, `category` are validated; unknown values are ignored. The filter bar carries `data-js-only` and is hidden without JS. Division pages also show the catalogue card and a link to the other division.
 
-### Phase 4 – Product detail pages
-- [ ] `/products/[division]/[slug]` (+ `dynamicParams = false`) for all 15
-- [ ] Gallery: main image + thumbnails, swipe on mobile, hover/tap zoom, full-screen lightbox (Radix Dialog, arrow-key navigation, Esc, focus return)
-- [ ] Sections: overview, detailed description, features, benefits, colours, sizes, spec table (each hidden when empty), applications (from application ids), related products
-- [ ] Sticky enquiry bar on mobile: Request Quote (pre-selected product) · WhatsApp · Call
-- [ ] Per-product metadata + Product + Breadcrumb JSON-LD
-- **Done when:** all 15 pages are built, an unconfirmed spec never renders, and the lightbox passes axe checks
+### Phase 4 – Product detail pages ✅ (completed 30 Nov 2026)
+- [x] `/products/[division]/[slug]` (+ `dynamicParams = false`) for all 15
+- [x] Gallery: main image + thumbnails, swipe on mobile (native scroll-snap), full-screen lightbox (Radix Dialog, ← / → keys, Esc, focus return) with click-to-zoom. Hover zoom on the page itself was dropped in favour of the lightbox zoom.
+- [x] Sections: overview, features, benefits, colours, sizes, spec table (each hidden when empty), applications (from application ids), related products
+- [x] Sticky enquiry bar below 1024px: Request Quote (pre-selected product) · WhatsApp · Call; the floating WhatsApp button is hidden there
+- [x] Per-product metadata + OG image + Product + Breadcrumb JSON-LD
+- **Done when:** all 15 pages are built, an unconfirmed spec never renders, and the lightbox passes axe checks (axe run is in Phase 7)
+- Notes: gallery images are resolved on the server, so the image manifest stays out of the client bundle. The quote form now defaults the unit to Pieces for APS Industries products and Rolls for tapes and film.
 
 ### Phase 5 – Content pages
 - [ ] About (intro, both divisions, vision, mission, values, range overview, customer approach, partnership CTA). No invented history or numbers.
