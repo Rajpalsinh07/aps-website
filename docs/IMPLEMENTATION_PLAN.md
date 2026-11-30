@@ -369,14 +369,15 @@ Each phase ends with a demoable build (`npm run build` passes and `out/` serves 
 - **Done when:** all 15 pages are built, an unconfirmed spec never renders, and the lightbox passes axe checks (axe run is in Phase 7)
 - Notes: gallery images are resolved on the server, so the image manifest stays out of the client bundle. The quote form now defaults the unit to Pieces for APS Industries products and Rolls for tapes and film.
 
-### Phase 5 – Content pages
-- [ ] About (intro, both divisions, vision, mission, values, range overview, customer approach, partnership CTA). No invented history or numbers.
-- [ ] Applications (13 sections, each with image, description, linked products from `getProductsForApplication`, and an Explore link)
-- [ ] Catalogues (cards with cover, View PDF in a new tab, Download with file size; PDFs never auto-loaded)
-- [ ] Become a Dealer (intro, portfolio, opportunities, 4-step process, DealerForm → WhatsApp)
-- [ ] Contact (details, click-to-call, WhatsApp, Get Directions, ContactForm with division select)
-- [ ] Privacy Policy, Terms & Conditions (drafts marked for legal review), custom 404 with search and key links
+### Phase 5 – Content pages ✅ (completed 30 Nov 2026)
+- [x] About (intro, both divisions, vision, mission, values, range overview, customer approach, partnership CTA). No invented history or numbers.
+- [x] Applications (13 sections with jump links, description, linked products from `getProductsForApplication`, and Explore links per division). Icon panels stand in until licensed photos arrive.
+- [x] Catalogues (cards with cover, View PDF in a new tab, Download with file size; PDFs never auto-loaded) plus "Request on WhatsApp"
+- [x] Become a Dealer (intro, portfolio, opportunities, 4-step process, DealerForm → WhatsApp)
+- [x] Contact (call, WhatsApp, address with Get Directions, email/hours hidden until confirmed, ContactForm with division select, LocalBusiness JSON-LD). No map iframe.
+- [x] Privacy Policy, Terms & Conditions (drafts; `src/config/legal.ts` shows a neutral "being finalised" notice until `reviewed: true`), custom 404 with a product search (GET to `/products/?q=`) and key links
 - **Done when:** every sitemap route exists and has unique metadata
+- Notes: dealer and contact forms share `useWhatsAppHandoff` and `FormNote`. Verified: validation messages, exact WhatsApp text (including Gujarati), focus moves to the hand-off panel, no sideways scroll at 320px on any new page.
 
 ### Phase 6 – Interaction polish
 - [ ] Motion for menus, modal, gallery, and hero; CSS reveals site-wide; reduced-motion verified

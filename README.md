@@ -75,3 +75,5 @@ Covered in Phase 8 (host configs for Cloudflare Pages, Netlify, Vercel, GitHub P
 - Set the real `NEXT_PUBLIC_SITE_URL`.
 - Replace placeholder application images (the build warns with a count).
 - Replace the default `src/app/favicon.ico` with an APS icon.
+- Have APS (ideally a lawyer) review the Privacy Policy and Terms, including the legal entity names, then set `reviewed: true` and the date in `src/config/legal.ts` to remove the "being finalised" notice.
+- Add the official email and business hours in `src/config/contact.ts` if APS wants them shown (they stay hidden while empty).
