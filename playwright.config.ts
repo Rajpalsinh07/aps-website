@@ -18,7 +18,8 @@ export default defineConfig({
     trace: "retain-on-failure",
   },
   webServer: {
-    // Same CSP and security headers as production (generated from public/_headers).
+    // Security headers for local tests. Production (GitHub Pages) cannot send headers;
+    // its CSP ships as a <meta> tag in src/app/layout.tsx.
     command: `npx serve out -l ${PORT} --no-port-switching --config ../tests/serve.json`,
     port: PORT,
     reuseExistingServer: !process.env.CI,

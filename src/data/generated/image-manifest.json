@@ -1,17 +1,4 @@
 {
-  "/images/brand/aps-divisions-lockup": {
-    "width": 1559,
-    "height": 727,
-    "widths": [
-      320,
-      480,
-      640,
-      768,
-      960,
-      1200,
-      1559
-    ]
-  },
   "/images/brand/aps-enterprises-logo": {
     "width": 805,
     "height": 307,
@@ -46,19 +33,6 @@
       1241
     ]
   },
-  "/images/catalogues/aps-enterprises-spread": {
-    "width": 1536,
-    "height": 1024,
-    "widths": [
-      320,
-      480,
-      640,
-      768,
-      960,
-      1200,
-      1536
-    ]
-  },
   "/images/catalogues/aps-industries-cover": {
     "width": 1241,
     "height": 1754,
@@ -70,19 +44,6 @@
       960,
       1200,
       1241
-    ]
-  },
-  "/images/catalogues/aps-industries-spread": {
-    "width": 1536,
-    "height": 1024,
-    "widths": [
-      320,
-      480,
-      640,
-      768,
-      960,
-      1200,
-      1536
     ]
   },
   "/images/divisions/aps-divisions-banner": {
@@ -148,19 +109,6 @@
       960,
       1200,
       1254
-    ]
-  },
-  "/images/gallery/bopp-packing-tape-transparent-orange": {
-    "width": 1536,
-    "height": 1024,
-    "widths": [
-      320,
-      480,
-      640,
-      768,
-      960,
-      1200,
-      1536
     ]
   },
   "/images/gallery/double-sided-adhesive-tape-banner": {

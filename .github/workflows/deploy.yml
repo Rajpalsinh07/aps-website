@@ -1,7 +1,10 @@
 name: Deploy APS Website
 
+# Deploys only after the CI workflow has passed on main (or by hand).
 on:
-  push:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
     branches: ["main"]
   workflow_dispatch:
 
@@ -16,11 +19,19 @@ concurrency:
 
 jobs:
   build:
+    # Skip when CI failed, and ignore CI runs started by pull requests.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push')
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          # Build exactly the commit that CI tested.
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -41,6 +52,10 @@ jobs:
           NEXT_PUBLIC_SITE_URL: https://rajpalsinh07.github.io
           # Site is served from https://rajpalsinh07.github.io/aps-website/
           NEXT_PUBLIC_BASE_PATH: /aps-website
+
+      # Header files for other hosts; GitHub Pages would serve them as public files.
+      - name: Remove other hosts' config files
+        run: rm -f out/_headers out/.htaccess
 
       - name: Upload static website
         uses: actions/upload-pages-artifact@v3

@@ -2,7 +2,7 @@
 
 import { PackageSearch, Search, X } from "lucide-react";
 import { useSearchParams } from "next/navigation";
-import { useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useState } from "react";
 import { QuoteButton } from "@/components/forms/quote-button";
 import { Button } from "@/components/ui/button";
 import { searchProducts, type SearchableProduct } from "@/lib/search";
@@ -65,19 +65,30 @@ function readState(params: URLSearchParams, props: ListingProps): ListingState {
   };
 }
 
-function writeUrl(state: ListingState) {
+function stateToQuery(state: ListingState): string {
   const params = new URLSearchParams();
   if (state.q.trim()) params.set("q", state.q.trim());
   if (state.division) params.set("division", state.division);
   if (state.category) params.set("category", state.category);
-  const qs = params.toString();
+  return params.toString();
+}
+
+function writeUrl(state: ListingState) {
+  const qs = stateToQuery(state);
   window.history.replaceState(null, "", qs ? `?${qs}` : window.location.pathname);
 }
 
 /** Reads the initial filters from the URL. Must be inside `<Suspense>`. */
 export function ProductListingFromUrl(props: ListingProps) {
   const params = useSearchParams();
-  return <ProductListing {...props} initialState={readState(params, props)} syncUrl />;
+  const initialState = readState(params, props);
+  // Drop unknown or mismatched filters (e.g. ?category=bogus) from the address bar.
+  useEffect(() => {
+    if (params.toString() !== stateToQuery(initialState)) writeUrl(initialState);
+    // Only on first load: later changes are written by `update`.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  return <ProductListing {...props} initialState={initialState} syncUrl />;
 }
 
 export function ProductListing({

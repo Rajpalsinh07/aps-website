@@ -71,7 +71,8 @@ export const enterprisesProducts: Product[] = [
     featuredImage: img("bopp-packing-tape", "APS BOPP packing tape rolls in transparent, brown and coloured options"),
     gallery: [
       card("bopp-packing-tape-card", "APS BOPP Packing Tape product sheet with carton sealing, packaging, shipping and warehousing applications"),
-      card("bopp-packing-tape-transparent-orange", "Stacks of APS transparent and orange BOPP packing tape"),
+      // Same photo as the APS Enterprises range image: reuse it instead of shipping a copy.
+      { src: "/images/divisions/aps-enterprises-range", alt: "Stacks of APS transparent and orange BOPP packing tape", status: "illustrative" },
     ],
     features: ["Transparent and coloured options", "Carton sealing", "General packaging"],
     benefits: [

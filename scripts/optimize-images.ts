@@ -78,8 +78,8 @@ async function processImage(file: string): Promise<[string, ManifestEntry, boole
     }
   }
 
-  // Social images for products, divisions and the site default.
-  if (/^(products\/[^/]+\/main|divisions\/)/.test(rel)) {
+  // Social images for products and divisions (the banner only feeds the site default below).
+  if (/^(products\/[^/]+\/main|divisions\/(?!aps-divisions-banner))/.test(rel)) {
     const ogRel = rel.startsWith("products/")
       ? `og/products/${rel.split("/")[1]}.jpg`
       : `og/${path.basename(rel).replace(/\.[^.]+$/, "")}.jpg`;

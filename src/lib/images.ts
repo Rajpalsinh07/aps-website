@@ -10,10 +10,6 @@ export interface ManifestEntry {
 
 const entries = manifest as Record<string, ManifestEntry>;
 
-export function getImageEntry(src: string): ManifestEntry | undefined {
-  return entries[src];
-}
-
 export interface ResolvedImage {
   alt: string;
   status: ImageAsset["status"];

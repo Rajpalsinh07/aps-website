@@ -1,6 +1,8 @@
 # APS – Source Asset Inventory
 
 Sources:
+> **Cleanup (30 Nov 2026):** files not used by `scripts/prepare-source-images.sh` were deleted to keep the repo small: chatgpt img-01, 02, 06, 10, 12, 14, 15, 16, 19, 20, 21, 22; `industries-images/` and its zip; unused `pdf-extract*` crops. They are still in git history (`git show 4d163f6:assets-source/<path>`).
+
 - `chatgpt/img-01 … img-23.png`: generated in the shared ChatGPT chat (saved 30 Nov 2026, PNG, ~40 MB total)
 - `APS_Enterprises_Catalogue_With_Applications.pdf`: final APS Enterprises catalogue (10 pages, A4, 11 MB), copied from ~/Downloads
 - `pdf-extract/im-*.png`: clean product cut-outs extracted from that PDF

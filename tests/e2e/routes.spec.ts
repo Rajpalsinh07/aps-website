@@ -5,7 +5,6 @@ const paths = sitemapPaths();
 
 test("sitemap lists every public page", () => {
   expect(paths.length).toBeGreaterThanOrEqual(26);
-  expect(paths).not.toContain("/kitchen-sink/");
 });
 
 test("every sitemap URL returns 200 with one H1, a canonical and a unique title", async ({ page }) => {

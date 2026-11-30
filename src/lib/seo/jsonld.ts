@@ -8,7 +8,7 @@ import { absoluteUrl } from "@/lib/asset";
 import { imageUrl } from "@/lib/images";
 import type { Division, Product } from "@/types";
 
-const orgId = `${siteConfig.url}/#organization`;
+const orgId = `${absoluteUrl("/")}#organization`;
 
 const postalAddress = {
   "@type": "PostalAddress",
@@ -64,7 +64,7 @@ export function localBusinessJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
-    "@id": `${siteConfig.url}/#localbusiness`,
+    "@id": `${absoluteUrl("/")}#localbusiness`,
     name: siteConfig.name,
     url: absoluteUrl("/"),
     telephone: contactConfig.phone.e164,

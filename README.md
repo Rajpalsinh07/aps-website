@@ -102,11 +102,11 @@ Every host serves the same `out/` folder produced by `npm run build`. Security h
 | **Cloudflare Pages** (recommended: free, fast in India, automatic HTTPS) | Connect the GitHub repo → Framework preset *None* → Build command `npm run build` → Output directory `out` → set `NEXT_PUBLIC_SITE_URL` (and Node `22` via `NODE_VERSION`) under Environment variables. | `public/_headers` |
 | **Netlify** | Same build command and `out` publish directory. | `public/_headers` |
 | **Vercel** | Import the repo; the Next.js preset respects `output: "export"`. Set the env vars. | `vercel.json` |
-| **GitHub Pages** (current) | `.github/workflows/deploy.yml` builds with `NEXT_PUBLIC_BASE_PATH=/aps-website` on every push to `main`. In repo *Settings → Pages*, Source = *GitHub Actions*. | Not supported by GitHub Pages |
+| **GitHub Pages** (current) | `.github/workflows/deploy.yml` builds with `NEXT_PUBLIC_BASE_PATH=/aps-website` after CI passes on `main`. In repo *Settings → Pages*, Source = *GitHub Actions*. | Custom headers are not supported. The CSP and referrer policy ship as `<meta>` tags (`src/app/layout.tsx`); `_headers` and `.htaccess` are left out of the upload. |
 | **Apache / cPanel** | Build locally with the real `NEXT_PUBLIC_SITE_URL`, upload the *contents* of `out/` (including `.htaccess`) to `public_html/`. | `public/.htaccess` |
 | **Nginx (VPS)** | Copy `out/` to `/var/www/aps/out`, install `deploy/nginx/aps.conf`, set the domain and certificate paths, `nginx -t && systemctl reload nginx`. | `deploy/nginx/aps.conf` |
 
-`.github/workflows/ci.yml` runs checks, the build, the link checker and all end-to-end tests on every pull request and push to `main`.
+`.github/workflows/ci.yml` runs checks, the build, the link checker and all end-to-end tests on every pull request and push to `main`. The GitHub Pages deploy starts only when that run passes.
 
 ### Domain, DNS and HTTPS
 
@@ -121,7 +121,6 @@ Note for GitHub Pages project sites: crawlers only read `robots.txt` at the doma
 
 ## Before launch
 
-- [ ] Delete `src/app/kitchen-sink/` (internal design-system preview, noindex).
 - [ ] Set the real `NEXT_PUBLIC_SITE_URL` (currently a placeholder) and rebuild.
 - [ ] Replace placeholder application images (the build warns with a count).
 - [ ] Have APS (ideally a lawyer) review the Privacy Policy and Terms, including the legal entity names, then set `reviewed: true` and the date in `src/config/legal.ts` to remove the "being finalised" notice.

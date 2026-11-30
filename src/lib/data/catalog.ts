@@ -22,10 +22,6 @@ export async function getDivision(id: string): Promise<Division | undefined> {
   return divisions.find((d) => d.id === id);
 }
 
-export function isDivisionId(id: string): id is DivisionId {
-  return divisions.some((d) => d.id === id);
-}
-
 export async function getCategories(division?: DivisionId): Promise<Category[]> {
   return categories.filter((c) => !division || c.divisionId === division).sort(bySort);
 }

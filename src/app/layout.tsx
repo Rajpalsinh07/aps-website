@@ -39,6 +39,7 @@ export const metadata: Metadata = {
   },
   description: siteConfig.description,
   applicationName: siteConfig.name,
+  referrer: "strict-origin-when-cross-origin",
   formatDetection: { telephone: false, email: false, address: false },
   ...(siteConfig.googleSiteVerification && {
     verification: { google: siteConfig.googleSiteVerification },
@@ -51,6 +52,26 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
 };
+
+/**
+ * GitHub Pages cannot send custom response headers, so the Content Security
+ * Policy ships as a <meta> tag. `frame-ancestors` is ignored in <meta>, so it is
+ * left out. Next.js hydration data and JSON-LD are inline scripts and a static
+ * site cannot use nonces, hence 'unsafe-inline'. Keep in sync with tests/serve.json.
+ */
+const contentSecurityPolicy = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data:",
+  "font-src 'self'",
+  "connect-src 'self'",
+  "manifest-src 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "upgrade-insecure-requests",
+].join("; ");
 
 /** Adds `js` to <html> before paint (CSS reveals only apply with JS) and `smooth-scroll` after load. */
 const jsFlag = `(function(d){d.classList.add("js");addEventListener("load",function(){setTimeout(function(){d.classList.add("smooth-scroll")},0)})})(document.documentElement)`;
@@ -78,6 +99,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <head>
+        <meta httpEquiv="Content-Security-Policy" content={contentSecurityPolicy} />
         <script dangerouslySetInnerHTML={{ __html: jsFlag }} />
       </head>
       <body className="flex min-h-dvh flex-col">

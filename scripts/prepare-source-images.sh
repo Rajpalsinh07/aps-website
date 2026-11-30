@@ -45,7 +45,6 @@ convert "$E/im-000.png" -fuzz 7% -fill white -opaque "#f3f4f6" \
 convert "$I/im-000.png" -fill white -draw "polygon 0,0 270,0 0,140" \
   -fuzz 7% -fill white -opaque "#f3f4f6" \
   -fuzz 7% -trim +repage -bordercolor white -border 16 -strip "$OUT/brand/aps-industries-logo.png"
-convert "$C/img-14.png" -fuzz 4% -trim +repage -strip "$OUT/brand/aps-divisions-lockup.png"
 convert "$C/img-18.png" -strip "$OUT/divisions/aps-divisions-banner.png"
 
 # --- APS Enterprises products -------------------------------------------------
@@ -87,7 +86,6 @@ square "$I/im-039.png" "$P/electrical-conduit-pipe/main.png"
 G="$OUT/gallery"
 convert "$C/img-11.png" -strip "$G/masking-tape-card.png"
 convert "$C/img-07.png" -strip "$G/bopp-packing-tape-card.png"
-convert "$C/img-13.png" -strip "$G/bopp-packing-tape-transparent-orange.png"
 convert "$C/img-09.png" -strip "$G/double-sided-adhesive-tape-card.png"
 convert "$C/img-23.png" -strip "$G/double-sided-adhesive-tape-banner.png"
 convert "$C/img-05.png" -strip "$G/foam-tape-card.png"
@@ -95,8 +93,9 @@ convert "$C/img-08.png" -strip "$G/foam-tape-white-card.png"
 convert "$C/img-17.png" -strip "$G/stretch-film-roll-card.png"
 convert "$C/img-03.png" -strip "$G/stretch-film-roll-detail.png"
 convert "$C/img-04.png" -strip "$G/anti-slip-safety-tape-card.png"
-# Excluded on purpose: img-06/16/19 (MRP on box), img-22 (packaging qty),
-# img-21 (third-party "Satyam" brand), img-02 ("ARS" misprint).
+# Rejected images (MRP on box, packaging quantity, a third-party brand, an
+# "ARS" misprint) and unused crops were removed after commit 4d163f6; see
+# assets-source/ASSET_INVENTORY.md.
 
 # --- Divisions -----------------------------------------------------------------
 convert "$I/im-001.png" -strip "$OUT/divisions/aps-industries-range.png"
@@ -107,7 +106,5 @@ pdftoppm -r 150 -f 1 -l 1 -png -singlefile \
   "$SRC/APS_Enterprises_Catalogue_With_Applications.pdf" "$OUT/catalogues/aps-enterprises-cover"
 pdftoppm -r 150 -f 1 -l 1 -png -singlefile \
   "$SRC/APS_Industries_Clear_Catalogue.pdf" "$OUT/catalogues/aps-industries-cover"
-convert "$C/img-01.png" -strip "$OUT/catalogues/aps-enterprises-spread.png"
-convert "$C/img-20.png" -strip "$OUT/catalogues/aps-industries-spread.png"
 
 echo "Prepared source images in $OUT"

@@ -68,7 +68,3 @@ export async function getProductStaticParams(): Promise<{ division: string; slug
   return published().map((p) => ({ division: p.division, slug: p.slug }));
 }
 
-/** Raw access for the build-time validator (includes drafts). */
-export function __allProductsForValidation(): Product[] {
-  return allProducts;
-}

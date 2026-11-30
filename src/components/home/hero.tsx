@@ -45,7 +45,7 @@ export function Hero({ divisions, stage }: { divisions: Division[]; stage: Produ
             <QuoteButton size="lg" variant="secondary" />
           </div>
 
-          <ul className="mt-10 grid max-w-xl gap-3 sm:grid-cols-2" aria-label="Our divisions">
+          <ul className="mt-10 grid max-w-xl gap-3 max-sm:pr-16 sm:grid-cols-2" aria-label="Our divisions">
             {divisions.map((d) => (
               <li key={d.id}>
                 <Link

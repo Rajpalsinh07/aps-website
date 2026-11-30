@@ -10,8 +10,8 @@ import { imageUrl } from "@/lib/images";
 import { divisionPath, productPath } from "@/lib/paths";
 
 /**
- * /sitemap.xml – every public page (the internal /kitchen-sink/ preview is
- * excluded). Product entries list their images for Google Images.
+ * /sitemap.xml – every public page. Product entries list their images for
+ * Google Images.
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [divisions, products] = await Promise.all([getDivisions(), getAllProducts()]);
