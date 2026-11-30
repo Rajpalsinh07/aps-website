@@ -51,8 +51,8 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-/** Adds `js` to <html> before paint so CSS reveal effects only apply with JS. */
-const jsFlag = `document.documentElement.classList.add("js")`;
+/** Adds `js` to <html> before paint (CSS reveals only apply with JS) and `smooth-scroll` after load. */
+const jsFlag = `(function(d){d.classList.add("js");addEventListener("load",function(){setTimeout(function(){d.classList.add("smooth-scroll")},0)})})(document.documentElement)`;
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const [products, divisions, nav] = await Promise.all([
@@ -70,7 +70,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   const productNames = Object.fromEntries(products.map((p) => [p.slug, p.name]));
 
   return (
-    <html lang="en-IN" className={`${manrope.variable} ${inter.variable}`} suppressHydrationWarning>
+    <html lang="en-IN" data-scroll-behavior="smooth" className={`${manrope.variable} ${inter.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: jsFlag }} />
       </head>

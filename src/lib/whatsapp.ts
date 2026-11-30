@@ -11,9 +11,31 @@ import { formatIndianPhone, normaliseIndianPhone } from "@/lib/phone";
 /** WhatsApp text is fine up to several thousand chars; keep URLs well under 2k. */
 const MAX_MESSAGE_LENGTH = 1500;
 
+/**
+ * Remove unpaired UTF-16 surrogates (malformed pasted text), which would make
+ * encodeURIComponent throw. A plain loop rather than a lookbehind regex, which
+ * older iOS Safari (< 16.4) cannot parse.
+ */
+export function dropLoneSurrogates(text: string): string {
+  let out = "";
+  for (let i = 0; i < text.length; i++) {
+    const c = text.charCodeAt(i);
+    if (c >= 0xd800 && c <= 0xdbff) {
+      const next = text.charCodeAt(i + 1);
+      if (next >= 0xdc00 && next <= 0xdfff) {
+        out += text[i] + text[i + 1];
+        i++;
+      }
+    } else if (c < 0xdc00 || c > 0xdfff) {
+      out += text[i];
+    }
+  }
+  return out;
+}
+
 /** Trim, collapse spaces, strip control characters (keeps newlines out of single-line fields). */
 export function cleanLine(value: string | undefined | null): string {
-  return (value ?? "")
+  return dropLoneSurrogates(value ?? "")
     .replace(/[\u0000-\u001F\u007F-\u009F\u200B-\u200F\u2028\u2029\u202A-\u202E\u2066-\u2069]/g, " ")
     .replace(/\s+/g, " ")
     .trim();
@@ -31,8 +53,22 @@ export function cleanMultiline(value: string | undefined | null): string {
 }
 
 export function buildWhatsAppUrl(message: string, number: string = contactConfig.whatsapp.number): string {
-  const text = message.length > MAX_MESSAGE_LENGTH ? `${message.slice(0, MAX_MESSAGE_LENGTH - 1)}…` : message;
-  return `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
+  return `https://wa.me/${number}?text=${encodeURIComponent(truncate(message, MAX_MESSAGE_LENGTH))}`;
+}
+
+/**
+ * Shorten to at most `max` UTF-16 units without splitting a character.
+ * Cutting through an emoji leaves a lone surrogate, and encodeURIComponent
+ * throws a URIError on lone surrogates.
+ */
+export function truncate(text: string, max: number): string {
+  if (text.length <= max) return text;
+  let out = "";
+  for (const ch of text) {
+    if (out.length + ch.length > max - 1) break;
+    out += ch;
+  }
+  return `${out}…`;
 }
 
 function line(label: string, value?: string | null): string | null {

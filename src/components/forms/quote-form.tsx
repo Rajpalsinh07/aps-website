@@ -2,15 +2,16 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { MessageCircle } from "lucide-react";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId } from "react";
 import { useForm } from "react-hook-form";
 import { FormField, NativeSelect, fieldAria } from "@/components/forms/form-field";
+import { useWhatsAppHandoff } from "@/components/forms/use-whatsapp-handoff";
 import { WhatsAppHandoff } from "@/components/forms/whatsapp-handoff";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { type QuoteFormValues, quantityUnits, quoteFormSchema } from "@/lib/schemas/forms";
-import { buildQuoteMessage, buildWhatsAppUrl } from "@/lib/whatsapp";
+import { buildQuoteMessage } from "@/lib/whatsapp";
 
 export interface QuoteProductOption {
   id: string;
@@ -38,7 +39,7 @@ export function QuoteForm({
   const defaultProduct = selected?.name ?? GENERAL_ENQUIRY;
   // Tapes and film are ordered in rolls; electrical accessories in pieces.
   const defaultUnit = selected?.divisionName === "APS Industries" ? "Pieces" : "Rolls";
-  const [handoff, setHandoff] = useState<{ message: string; url: string } | null>(null);
+  const { handoff, send, reset } = useWhatsAppHandoff(id("handoff-heading"));
 
   const {
     register,
@@ -55,18 +56,7 @@ export function QuoteForm({
     setValue("product", defaultProduct);
   }, [defaultProduct, setValue]);
 
-  useEffect(() => {
-    if (handoff) document.getElementById(id("handoff-heading"))?.focus();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [handoff]);
-
-  const onSubmit = (values: QuoteFormValues) => {
-    const message = buildQuoteMessage(values);
-    const url = buildWhatsAppUrl(message);
-    // Opened directly from the submit click (user gesture), so not blocked.
-    window.open(url, "_blank", "noopener,noreferrer");
-    setHandoff({ message, url });
-  };
+  const onSubmit = (values: QuoteFormValues) => send(buildQuoteMessage(values));
 
   if (handoff) {
     return (
@@ -74,7 +64,7 @@ export function QuoteForm({
         message={handoff.message}
         url={handoff.url}
         headingId={id("handoff-heading")}
-        onEdit={() => setHandoff(null)}
+        onEdit={reset}
       />
     );
   }
@@ -102,7 +92,7 @@ export function QuoteForm({
 
       <div className="grid grid-cols-[1fr_auto] gap-3">
         <FormField id={id("quantity")} label="Required quantity" error={errors.quantity?.message}>
-          <Input inputMode="numeric" placeholder="e.g. 100" autoComplete="off" {...register("quantity")} {...fieldAria(id("quantity"), errors.quantity?.message)} />
+          <Input inputMode="numeric" placeholder="e.g. 100" autoComplete="off" maxLength={20} {...register("quantity")} {...fieldAria(id("quantity"), errors.quantity?.message)} />
         </FormField>
         <FormField id={id("unit")} label="Unit" required className="w-32">
           <NativeSelect {...register("quantityUnit")} id={id("unit")}>
@@ -115,19 +105,19 @@ export function QuoteForm({
 
       <div className="grid gap-4 sm:grid-cols-2">
         <FormField id={id("name")} label="Your name" required error={errors.name?.message}>
-          <Input autoComplete="name" {...register("name")} {...fieldAria(id("name"), errors.name?.message)} />
+          <Input autoComplete="name" maxLength={80} {...register("name")} {...fieldAria(id("name"), errors.name?.message)} />
         </FormField>
         <FormField id={id("company")} label="Company name" error={errors.company?.message}>
-          <Input autoComplete="organization" {...register("company")} {...fieldAria(id("company"), errors.company?.message)} />
+          <Input autoComplete="organization" maxLength={100} {...register("company")} {...fieldAria(id("company"), errors.company?.message)} />
         </FormField>
       </div>
 
       <FormField id={id("phone")} label="Phone number" required error={errors.phone?.message} hint="10-digit mobile or landline number">
-        <Input type="tel" inputMode="tel" autoComplete="tel" placeholder="98765 43210" {...register("phone")} {...fieldAria(id("phone"), errors.phone?.message, "10-digit mobile or landline number")} />
+        <Input type="tel" inputMode="tel" autoComplete="tel" placeholder="98765 43210" maxLength={20} {...register("phone")} {...fieldAria(id("phone"), errors.phone?.message, "10-digit mobile or landline number")} />
       </FormField>
 
       <FormField id={id("message")} label="Message" error={errors.message?.message}>
-        <Textarea rows={3} placeholder="Colours, sizes or any other details" {...register("message")} {...fieldAria(id("message"), errors.message?.message)} />
+        <Textarea rows={3} placeholder="Colours, sizes or any other details" maxLength={600} {...register("message")} {...fieldAria(id("message"), errors.message?.message)} />
       </FormField>
 
       <p id={id("note")} className="rounded-lg bg-surface p-3 text-xs leading-relaxed text-slate-text">

@@ -106,8 +106,14 @@
     scroll-padding-top: 7rem; /* sticky header offset for #anchors */
   }
 
+  /*
+   * Smooth in-page scrolling only after load (class set by the inline script),
+   * so opening a URL with #anchor jumps straight there instead of animating
+   * down a long page. `data-scroll-behavior` on <html> makes Next.js switch it
+   * off during route changes.
+   */
   @media (prefers-reduced-motion: no-preference) {
-    html {
+    html.smooth-scroll {
       scroll-behavior: smooth;
     }
   }
@@ -240,5 +246,20 @@ html:not(.js) [data-js-only] {
 @media (width < 64rem) {
   body:has([data-enquiry-bar]) [data-whatsapp-fab] {
     display: none;
+  }
+}
+
+/*
+ * Reduced motion: neutralise all remaining animations and transitions
+ * (dialog zoom, sheet slide, menu fade, hover lifts) in one place.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { Check, Copy, MessageCircle, Phone } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { contactConfig } from "@/config/contact";
 
@@ -22,15 +22,49 @@ export function WhatsAppHandoff({
   onEdit: () => void;
   headingId?: string;
 }) {
-  const [copied, setCopied] = useState(false);
+  const [copyState, setCopyState] = useState<"idle" | "copied" | "manual">("idle");
+  const previewRef = useRef<HTMLPreElement>(null);
+  const copied = copyState === "copied";
 
+  /** Clipboard API needs a secure context; fall back to execCommand, then to manual selection. */
   async function copy() {
+    let ok = false;
     try {
-      await navigator.clipboard.writeText(message);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2500);
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(message);
+        ok = true;
+      }
     } catch {
-      setCopied(false);
+      ok = false;
+    }
+    if (!ok) {
+      const ta = document.createElement("textarea");
+      ta.value = message;
+      ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        ok = document.execCommand("copy");
+      } catch {
+        ok = false;
+      }
+      ta.remove();
+    }
+    if (ok) {
+      setCopyState("copied");
+      window.setTimeout(() => setCopyState("idle"), 2500);
+    } else {
+      // Select the preview so the visitor can copy it themselves.
+      const pre = previewRef.current;
+      if (pre) {
+        const range = document.createRange();
+        range.selectNodeContents(pre);
+        const sel = window.getSelection();
+        sel?.removeAllRanges();
+        sel?.addRange(range);
+      }
+      setCopyState("manual");
     }
   }
 
@@ -49,7 +83,7 @@ export function WhatsAppHandoff({
 
       <div>
         <p className="mb-1.5 text-xs font-semibold tracking-wide text-slate-text uppercase">Message preview</p>
-        <pre className="max-h-52 overflow-auto rounded-lg border bg-surface p-3 font-sans text-sm whitespace-pre-wrap text-charcoal">
+        <pre ref={previewRef} className="max-h-52 overflow-auto rounded-lg border bg-surface p-3 font-sans text-sm whitespace-pre-wrap text-charcoal">
           {message}
         </pre>
       </div>
@@ -72,6 +106,13 @@ export function WhatsAppHandoff({
           </a>
         </Button>
       </div>
+      {copyState === "manual" && (
+        <p className="text-sm text-charcoal">
+          Your browser blocked automatic copying. The message above is selected: press{" "}
+          <kbd className="rounded border bg-surface px-1">Ctrl</kbd>+<kbd className="rounded border bg-surface px-1">C</kbd>{" "}
+          (or long-press and choose Copy on a phone).
+        </p>
+      )}
       <p className="sr-only" aria-live="polite">
         {copied ? "Message copied to clipboard" : ""}
       </p>

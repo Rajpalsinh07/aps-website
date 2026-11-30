@@ -40,22 +40,22 @@ export function DealerForm() {
     <form noValidate onSubmit={handleSubmit((v) => send(buildDealerMessage(v)))} className="grid gap-4" aria-describedby={id("note")}>
       <div className="grid gap-4 sm:grid-cols-2">
         <FormField id={id("name")} label="Your name" required error={err("name")}>
-          <Input autoComplete="name" {...register("name")} {...fieldAria(id("name"), err("name"))} />
+          <Input autoComplete="name" maxLength={80} {...register("name")} {...fieldAria(id("name"), err("name"))} />
         </FormField>
         <FormField id={id("company")} label="Company / shop name" required error={err("company")}>
-          <Input autoComplete="organization" {...register("company")} {...fieldAria(id("company"), err("company"))} />
+          <Input autoComplete="organization" maxLength={100} {...register("company")} {...fieldAria(id("company"), err("company"))} />
         </FormField>
         <FormField id={id("phone")} label="Phone number" required error={err("phone")} hint="10-digit mobile or landline number">
-          <Input type="tel" inputMode="tel" autoComplete="tel" placeholder="98765 43210" {...register("phone")} {...fieldAria(id("phone"), err("phone"), "10-digit mobile or landline number")} />
+          <Input type="tel" inputMode="tel" autoComplete="tel" placeholder="98765 43210" maxLength={20} {...register("phone")} {...fieldAria(id("phone"), err("phone"), "10-digit mobile or landline number")} />
         </FormField>
         <FormField id={id("email")} label="Email" error={err("email")}>
-          <Input type="email" autoComplete="email" {...register("email")} {...fieldAria(id("email"), err("email"))} />
+          <Input type="email" autoComplete="email" maxLength={120} {...register("email")} {...fieldAria(id("email"), err("email"))} />
         </FormField>
         <FormField id={id("city")} label="City" required error={err("city")}>
-          <Input autoComplete="address-level2" {...register("city")} {...fieldAria(id("city"), err("city"))} />
+          <Input autoComplete="address-level2" maxLength={60} {...register("city")} {...fieldAria(id("city"), err("city"))} />
         </FormField>
         <FormField id={id("state")} label="State" required error={err("state")}>
-          <Input autoComplete="address-level1" {...register("state")} {...fieldAria(id("state"), err("state"))} />
+          <Input autoComplete="address-level1" maxLength={60} {...register("state")} {...fieldAria(id("state"), err("state"))} />
         </FormField>
         <FormField id={id("division")} label="Interested division" required error={err("division")}>
           <NativeSelect defaultValue="" {...register("division")} {...fieldAria(id("division"), err("division"))}>
@@ -75,7 +75,7 @@ export function DealerForm() {
         </FormField>
       </div>
       <FormField id={id("message")} label="Message" error={err("message")}>
-        <Textarea rows={4} placeholder="Products you are interested in, your area or current business" {...register("message")} {...fieldAria(id("message"), err("message"))} />
+        <Textarea rows={4} placeholder="Products you are interested in, your area or current business" maxLength={600} {...register("message")} {...fieldAria(id("message"), err("message"))} />
       </FormField>
       <FormNote id={id("note")} />
       <Button type="submit" variant="whatsapp" size="lg" disabled={isSubmitting} className="h-auto min-h-12 py-2.5 whitespace-normal sm:justify-self-start">

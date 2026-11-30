@@ -94,14 +94,14 @@ export default async function AboutPage() {
         <div className="container-site">
           <SectionHeading id="values-heading" eyebrow="Our values" title="What we stand for" align="center" className="mx-auto" />
           <ul className="mt-10 grid gap-5 md:grid-cols-3">
-            {company.values.map((v) => (
-              <li key={v.title} className="rounded-xl border bg-white p-6 text-center shadow-card">
+            {company.values.map((v, i) => (
+              <Reveal as="li" key={v.title} delay={i * 80} className="rounded-xl border bg-white p-6 text-center shadow-card">
                 <span className="mx-auto inline-flex size-14 items-center justify-center rounded-full bg-navy-50 text-navy">
                   <Icon name={v.icon} className="size-7" />
                 </span>
                 <h3 className="mt-4 text-lg font-bold">{v.title}</h3>
                 <p className="mt-2 text-slate-text">{v.description}</p>
-              </li>
+              </Reveal>
             ))}
           </ul>
         </div>
@@ -162,12 +162,12 @@ export default async function AboutPage() {
             description="Whether you need a few cartons of tape or regular bulk supply, the process is the same."
           />
           <ol className="mt-10 grid gap-5 md:grid-cols-3">
-            {approach.map((a) => (
-              <li key={a.step} className="relative rounded-xl border bg-white p-6 shadow-card">
+            {approach.map((a, i) => (
+              <Reveal as="li" key={a.step} delay={i * 80} className="relative rounded-xl border bg-white p-6 shadow-card">
                 <span className="font-heading text-4xl font-extrabold text-brand-red/20" aria-hidden="true">{a.step}</span>
                 <h3 className="mt-2 text-lg font-bold">{a.title}</h3>
                 <p className="mt-2 text-slate-text">{a.text}</p>
-              </li>
+              </Reveal>
             ))}
           </ol>
           <Link href="/contact/" className="mt-8 inline-flex items-center gap-1.5 font-heading font-bold text-navy hover:text-brand-red-700">

@@ -134,7 +134,7 @@ For each of the 15 products, APS confirms the following. Anything not confirmed 
 - Next.js (App Router, `output: 'export'`, `trailingSlash: true`, `images.unoptimized: true`)
 - React, TypeScript (`strict`, `noUncheckedIndexedAccess`)
 - Tailwind CSS v4 + shadcn/ui (only the components used: Button, Dialog, Sheet, NavigationMenu, Command, Select, Input, Textarea, Label, Badge, Separator, Breadcrumb)
-- `motion` (via `motion/react`, LazyMotion)
+- ~~`motion`~~ removed in Phase 6: every animation is CSS (tw-animate for Radix states, custom keyframes and transitions), so no animation library ships
 - `lucide-react`
 - `zod` + `react-hook-form` + `@hookform/resolvers` (forms and data validation)
 - `sharp` (dev only, image pipeline)
@@ -379,11 +379,17 @@ Each phase ends with a demoable build (`npm run build` passes and `out/` serves 
 - **Done when:** every sitemap route exists and has unique metadata
 - Notes: dealer and contact forms share `useWhatsAppHandoff` and `FormNote`. Verified: validation messages, exact WhatsApp text (including Gujarati), focus moves to the hand-off panel, no sideways scroll at 320px on any new page.
 
-### Phase 6 – Interaction polish
-- [ ] Motion for menus, modal, gallery, and hero; CSS reveals site-wide; reduced-motion verified
-- [ ] Form edge cases: long input, emoji, non-Latin (Gujarati/Hindi) text encoded correctly, double-submit guard
-- [ ] Copy-message fallback and desktop WhatsApp Web behaviour verified
+### Phase 6 – Interaction polish ✅ (completed 30 Nov 2026)
+- [x] Motion for menus, modal, gallery, and hero (CSS only); reveals added to About, Applications and Become a Dealer; one global `prefers-reduced-motion: reduce` rule neutralises all animations and transitions
+- [x] Form edge cases: long input (`maxLength` on every field, matching the schemas), emoji, Gujarati/Hindi text encoded correctly, double-submit guard (`useWhatsAppHandoff`, shared by all three forms)
+- [x] Copy-message fallback: Clipboard API → `execCommand` → select the preview and tell the visitor to copy it themselves
+- [ ] Desktop WhatsApp Web behaviour and the real-device checklist (Safari iOS, Firefox, Android Chrome) — only Chromium was available here; to run on real devices before launch
 - **Done when:** the interaction checklist passes on Chrome, Safari iOS, Firefox and Android Chrome
+- Fixes found in this phase:
+  - Messages over 1,500 characters ending in an emoji were cut mid-character, which made `encodeURIComponent` throw, so the form did nothing. Truncation now respects characters, and lone surrogates from pasted text are dropped (without a lookbehind regex, which iOS < 16.4 cannot parse).
+  - Opening a URL with `#anchor` animated slowly down the page. Smooth scrolling is now enabled only after load, and `data-scroll-behavior="smooth"` lets Next.js disable it during route changes.
+  - Reveal safety net: elements already on screen are shown immediately, and everything is shown before printing, so content cannot stay hidden if the observer never fires.
+  - The floating WhatsApp button slides away while scrolling down on phones (it covered card buttons) and returns on scroll up, near the top, or on keyboard focus.
 
 ### Phase 7 – SEO, accessibility, performance
 - [ ] sitemap.xml, robots.txt, canonicals, OG images, GSC verification meta, favicon/manifest

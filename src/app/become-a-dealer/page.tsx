@@ -2,6 +2,7 @@ import { Building2, Handshake, Store, Truck } from "lucide-react";
 import Link from "next/link";
 import { DealerForm } from "@/components/forms/dealer-form";
 import { AppImage } from "@/components/shared/app-image";
+import { Reveal } from "@/components/shared/reveal";
 import { PageBanner } from "@/components/shared/page-banner";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { Button } from "@/components/ui/button";
@@ -84,14 +85,14 @@ export default async function BecomeADealerPage() {
         <div className="container-site">
           <SectionHeading id="opportunities-heading" eyebrow="Opportunities" title="Who we work with" />
           <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {partners.map(({ title, text, icon: I }) => (
-              <li key={title} className="rounded-xl border bg-white p-6 shadow-card">
+            {partners.map(({ title, text, icon: I }, i) => (
+              <Reveal as="li" key={title} delay={i * 60} className="rounded-xl border bg-white p-6 shadow-card">
                 <span className="inline-flex size-12 items-center justify-center rounded-lg bg-navy text-white">
                   <I className="size-6" aria-hidden="true" />
                 </span>
                 <h3 className="mt-4 text-lg font-bold">{title}</h3>
                 <p className="mt-2 text-slate-text">{text}</p>
-              </li>
+              </Reveal>
             ))}
           </ul>
         </div>
@@ -103,7 +104,7 @@ export default async function BecomeADealerPage() {
           <SectionHeading id="process-heading" eyebrow="How it works" title="Four simple steps" />
           <ol className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
             {steps.map((s, i) => (
-              <li key={s.title} className="relative rounded-xl border bg-white p-6">
+              <Reveal as="li" key={s.title} delay={i * 60} className="relative rounded-xl border bg-white p-6">
                 <span className="inline-flex size-10 items-center justify-center rounded-full bg-brand-red font-heading font-extrabold text-white" aria-hidden="true">
                   {i + 1}
                 </span>
@@ -112,7 +113,7 @@ export default async function BecomeADealerPage() {
                   {s.title}
                 </h3>
                 <p className="mt-2 text-slate-text">{s.text}</p>
-              </li>
+              </Reveal>
             ))}
           </ol>
         </div>

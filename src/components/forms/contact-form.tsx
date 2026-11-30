@@ -40,13 +40,13 @@ export function ContactForm() {
     <form noValidate onSubmit={handleSubmit((v) => send(buildContactMessage(v)))} className="grid gap-4" aria-describedby={id("note")}>
       <div className="grid gap-4 sm:grid-cols-2">
         <FormField id={id("name")} label="Your name" required error={err("name")}>
-          <Input autoComplete="name" {...register("name")} {...fieldAria(id("name"), err("name"))} />
+          <Input autoComplete="name" maxLength={80} {...register("name")} {...fieldAria(id("name"), err("name"))} />
         </FormField>
         <FormField id={id("company")} label="Company name" error={err("company")}>
-          <Input autoComplete="organization" {...register("company")} {...fieldAria(id("company"), err("company"))} />
+          <Input autoComplete="organization" maxLength={100} {...register("company")} {...fieldAria(id("company"), err("company"))} />
         </FormField>
         <FormField id={id("phone")} label="Phone number" required error={err("phone")} hint="10-digit mobile or landline number">
-          <Input type="tel" inputMode="tel" autoComplete="tel" placeholder="98765 43210" {...register("phone")} {...fieldAria(id("phone"), err("phone"), "10-digit mobile or landline number")} />
+          <Input type="tel" inputMode="tel" autoComplete="tel" placeholder="98765 43210" maxLength={20} {...register("phone")} {...fieldAria(id("phone"), err("phone"), "10-digit mobile or landline number")} />
         </FormField>
         <FormField id={id("division")} label="Division" required error={err("division")}>
           <NativeSelect defaultValue="" {...register("division")} {...fieldAria(id("division"), err("division"))}>
@@ -58,10 +58,10 @@ export function ContactForm() {
         </FormField>
       </div>
       <FormField id={id("product")} label="Product" error={err("product")}>
-        <Input placeholder="e.g. BOPP Packing Tape" {...register("product")} {...fieldAria(id("product"), err("product"))} />
+        <Input placeholder="e.g. BOPP Packing Tape" maxLength={100} {...register("product")} {...fieldAria(id("product"), err("product"))} />
       </FormField>
       <FormField id={id("message")} label="Message" required error={err("message")}>
-        <Textarea rows={5} placeholder="How can we help?" {...register("message")} {...fieldAria(id("message"), err("message"))} />
+        <Textarea rows={5} placeholder="How can we help?" maxLength={800} {...register("message")} {...fieldAria(id("message"), err("message"))} />
       </FormField>
       <FormNote id={id("note")} />
       <Button type="submit" variant="whatsapp" size="lg" disabled={isSubmitting} className="h-auto min-h-12 py-2.5 whitespace-normal sm:justify-self-start">
