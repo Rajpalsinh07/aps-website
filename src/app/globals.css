@@ -230,3 +230,8 @@
     transform: none;
   }
 }
+
+/* Controls that only work with JavaScript (e.g. listing filters) are hidden without it. */
+html:not(.js) [data-js-only] {
+  display: none !important;
+}

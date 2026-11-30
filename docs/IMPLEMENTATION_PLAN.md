@@ -353,11 +353,12 @@ Each phase ends with a demoable build (`npm run build` passes and `out/` serves 
 - [ ] Homepage sections 1–9 from data, in this order: Hero → Divisions → Featured → About → Applications → Why Choose → Catalogues → Dealer CTA → Contact CTA
 - **Done when:** the homepage is complete at 320–1920px with no horizontal overflow, keyboard-navigable, and every button goes somewhere real
 
-### Phase 3 – Product listings
-- [ ] `/products` (all products, division + category filters)
-- [ ] `/products/[division]` with `generateStaticParams`: banner with logo, description, breadcrumbs, search, category chips, count (`aria-live`), empty state, Clear filters, URL-synced state inside `<Suspense>`
-- [ ] `ProductCard` (4:3 image, division badge, short description, View Details, Enquire Now)
+### Phase 3 – Product listings ✅ (completed 30 Nov 2026)
+- [x] `/products` (all products, division + category filters)
+- [x] `/products/[division]` with `generateStaticParams`: banner with logo, description, breadcrumbs, search, category chips, count (`aria-live`), empty state, Clear filters, URL-synced state inside `<Suspense>`
+- [x] `ProductCard` (square image, division label, short description, View Details, Enquire Now)
 - **Done when:** filters work, URLs are shareable, and with JS disabled the full grid still shows
+- Notes: cards are server-rendered and passed to the client filter as nodes (`ProductCatalog` → `ProductListing`), so the image manifest stays out of the client bundle. URL params `q`, `division`, `category` are validated; unknown values are ignored. The filter bar carries `data-js-only` and is hidden without JS. Division pages also show the catalogue card and a link to the other division.
 
 ### Phase 4 – Product detail pages
 - [ ] `/products/[division]/[slug]` (+ `dynamicParams = false`) for all 15
