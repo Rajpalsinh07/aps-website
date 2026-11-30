@@ -39,7 +39,9 @@ export default async function CataloguesPage() {
           <div className="flex flex-col items-start gap-4 rounded-xl border bg-white p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
             <div>
               <h2 className="text-xl font-extrabold">Prefer a catalogue on WhatsApp?</h2>
-              <p className="mt-1 text-slate-text">Message us and our team will send the catalogue you need.</p>
+              <p className="mt-1 text-slate-text">
+                Message us and our team will send the catalogue you need.
+              </p>
             </div>
             <Button asChild variant="whatsapp">
               <a

@@ -13,8 +13,6 @@ interface AppImageProps {
   priority?: boolean;
   /** `contain` for product cut-outs, `cover` for photos/banners. */
   fit?: "contain" | "cover";
-  /** Show the "Illustrative image" caption for AI visuals (default true). */
-  showStatusCaption?: boolean;
 }
 
 /**
@@ -31,14 +29,11 @@ export function AppImage({
   imgClassName,
   priority = false,
   fit = "contain",
-  showStatusCaption = true,
 }: AppImageProps) {
   const resolved = resolveImage(image);
 
   if (!resolved) {
-    return (
-      <PlaceholderImage label={image.alt} className={className} />
-    );
+    return <PlaceholderImage label={image.alt} className={className} />;
   }
 
   return (
@@ -61,11 +56,6 @@ export function AppImage({
           )}
         />
       </picture>
-      {showStatusCaption && resolved.status === "illustrative" && (
-        <span className="pointer-events-none absolute right-2 bottom-2 rounded-sm bg-white/90 px-1.5 py-0.5 text-[10px] leading-none font-medium text-slate-text shadow-card">
-          Illustrative image
-        </span>
-      )}
     </div>
   );
 }
@@ -90,7 +80,9 @@ export function PlaceholderImage({ label, className }: { label: string; classNam
         }}
       />
       <ImageOff className="relative size-6" aria-hidden="true" />
-      <span className="relative text-xs font-medium tracking-wide uppercase">Image coming soon</span>
+      <span className="relative text-xs font-medium tracking-wide uppercase">
+        Image coming soon
+      </span>
     </div>
   );
 }

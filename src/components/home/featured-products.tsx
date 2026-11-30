@@ -7,7 +7,13 @@ import { Button } from "@/components/ui/button";
 import type { Division, Product } from "@/types";
 
 /** Section 3 – featured products from both divisions. */
-export function FeaturedProducts({ products, divisions }: { products: Product[]; divisions: Division[] }) {
+export function FeaturedProducts({
+  products,
+  divisions,
+}: {
+  products: Product[];
+  divisions: Division[];
+}) {
   const div = (id: string) => divisions.find((d) => d.id === id)!;
   return (
     <section className="section-y bg-surface" aria-labelledby="featured-heading">
@@ -28,7 +34,11 @@ export function FeaturedProducts({ products, divisions }: { products: Product[];
         <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {products.map((p, i) => (
             <Reveal as="li" key={p.id} delay={(i % 4) * 60}>
-              <ProductCard product={p} divisionName={div(p.division).name} accent={div(p.division).accent} />
+              <ProductCard
+                product={p}
+                divisionName={div(p.division).name}
+                accent={div(p.division).accent}
+              />
             </Reveal>
           ))}
         </ul>

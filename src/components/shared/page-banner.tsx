@@ -27,7 +27,7 @@ export function PageBanner({
       <div
         aria-hidden="true"
         className={cn(
-          "absolute inset-y-0 right-0 hidden w-1/3 skew-x-[-14deg] translate-x-24 lg:block",
+          "absolute inset-y-0 right-0 hidden w-1/3 translate-x-24 skew-x-[-14deg] lg:block",
           accent === "red" ? "bg-brand-red/90" : "bg-navy-700",
         )}
       />
@@ -37,7 +37,11 @@ export function PageBanner({
           <Breadcrumbs items={breadcrumbs} tone="dark" className="mb-6" />
           {eyebrow && <p className="eyebrow mb-3 text-white/80">{eyebrow}</p>}
           <h1 className="type-display font-extrabold text-white">{title}</h1>
-          {description && <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">{description}</p>}
+          {description && (
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
+              {description}
+            </p>
+          )}
           {children && <div className="mt-6">{children}</div>}
         </div>
         {aside && <div className="relative hidden lg:block">{aside}</div>}

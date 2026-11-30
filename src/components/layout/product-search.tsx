@@ -45,7 +45,8 @@ export function ProductSearch({
       >
         <DialogTitle className="sr-only">Search products</DialogTitle>
         <DialogDescription className="sr-only">
-          Type a product name, type or use. Use the arrow keys to choose a result and Enter to open it.
+          Type a product name, type or use. Use the arrow keys to choose a result and Enter to open
+          it.
         </DialogDescription>
         <Cmdk shouldFilter={false} label="Search products" loop className="flex min-w-0 flex-col">
           <div className="flex items-center gap-3 border-b px-4">
@@ -84,12 +85,20 @@ export function ProductSearch({
                       <span className="flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-md border bg-white">
                         {p.thumb && (
                           // eslint-disable-next-line @next/next/no-img-element
-                          <img src={p.thumb} alt="" width={44} height={44} className="size-full object-contain" />
+                          <img
+                            src={p.thumb}
+                            alt=""
+                            width={44}
+                            height={44}
+                            className="size-full object-contain"
+                          />
                         )}
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="block text-sm font-semibold text-charcoal">{p.name}</span>
-                        <span className="block truncate text-xs text-slate-text">{p.shortDescription}</span>
+                        <span className="block truncate text-xs text-slate-text">
+                          {p.shortDescription}
+                        </span>
                       </span>
                       <ArrowRight
                         className="size-4 text-navy opacity-0 group-data-[selected=true]:opacity-100"

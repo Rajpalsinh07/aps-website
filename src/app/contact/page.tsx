@@ -30,13 +30,18 @@ export default function ContactPage() {
       <section className="section-y bg-surface" aria-label="Contact details and form">
         <div className="container-site grid gap-8 *:min-w-0 lg:grid-cols-[1fr_1.5fr]">
           <div className="grid content-start gap-4">
-            <a href={`tel:${contactConfig.phone.e164}`} className="group flex gap-4 rounded-xl border bg-white p-5 shadow-card hover:border-navy/30">
+            <a
+              href={`tel:${contactConfig.phone.e164}`}
+              className="group flex gap-4 rounded-xl border bg-white p-5 shadow-card hover:border-navy/30"
+            >
               <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-lg bg-navy text-white">
                 <Phone className="size-5" aria-hidden="true" />
               </span>
               <span>
                 <span className="block text-sm font-semibold text-slate-text">Call us</span>
-                <span className="block font-heading text-xl font-bold text-navy group-hover:underline">{contactConfig.phone.display}</span>
+                <span className="block font-heading text-xl font-bold text-navy group-hover:underline">
+                  {contactConfig.phone.display}
+                </span>
               </span>
             </a>
             <a
@@ -50,18 +55,25 @@ export default function ContactPage() {
               </span>
               <span>
                 <span className="block text-sm font-semibold text-slate-text">WhatsApp</span>
-                <span className="block font-heading text-xl font-bold text-navy group-hover:underline">Chat with our team</span>
+                <span className="block font-heading text-xl font-bold text-navy group-hover:underline">
+                  Chat with our team
+                </span>
                 <span className="sr-only">(opens in a new tab)</span>
               </span>
             </a>
             {contactConfig.email && (
-              <a href={`mailto:${contactConfig.email}`} className="group flex gap-4 rounded-xl border bg-white p-5 shadow-card">
+              <a
+                href={`mailto:${contactConfig.email}`}
+                className="group flex gap-4 rounded-xl border bg-white p-5 shadow-card"
+              >
                 <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-lg bg-navy text-white">
                   <Mail className="size-5" aria-hidden="true" />
                 </span>
                 <span>
                   <span className="block text-sm font-semibold text-slate-text">Email</span>
-                  <span className="block font-semibold break-all text-navy group-hover:underline">{contactConfig.email}</span>
+                  <span className="block font-semibold break-all text-navy group-hover:underline">
+                    {contactConfig.email}
+                  </span>
                 </span>
               </a>
             )}
@@ -73,10 +85,14 @@ export default function ContactPage() {
                 <div>
                   <h2 className="text-sm font-semibold text-slate-text">Our address</h2>
                   <address className="mt-1 leading-relaxed text-charcoal not-italic">
-                    APS<br />
-                    {address.line1}<br />
-                    {address.line2}<br />
-                    {address.city} – {address.postalCode}<br />
+                    APS
+                    <br />
+                    {address.line1}
+                    <br />
+                    {address.line2}
+                    <br />
+                    {address.city} – {address.postalCode}
+                    <br />
                     {address.region}, {address.country}
                   </address>
                 </div>
@@ -94,8 +110,12 @@ export default function ContactPage() {
                   <Clock className="size-5" aria-hidden="true" />
                 </span>
                 <span>
-                  <span className="block text-sm font-semibold text-slate-text">Business hours</span>
-                  <span className="block font-semibold text-navy">{contactConfig.openingHours}</span>
+                  <span className="block text-sm font-semibold text-slate-text">
+                    Business hours
+                  </span>
+                  <span className="block font-semibold text-navy">
+                    {contactConfig.openingHours}
+                  </span>
                 </span>
               </div>
             )}

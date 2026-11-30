@@ -34,7 +34,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
     default: siteConfig.titleSuffix,
-    template: `%s | ${siteConfig.titleSuffix}`,
+    // Short suffix: Google shows ~60 characters and page titles already lead with the product or topic.
+    template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
   applicationName: siteConfig.name,
@@ -70,7 +71,12 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   const productNames = Object.fromEntries(products.map((p) => [p.slug, p.name]));
 
   return (
-    <html lang="en-IN" data-scroll-behavior="smooth" className={`${manrope.variable} ${inter.variable}`} suppressHydrationWarning>
+    <html
+      lang="en-IN"
+      data-scroll-behavior="smooth"
+      className={`${manrope.variable} ${inter.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: jsFlag }} />
       </head>

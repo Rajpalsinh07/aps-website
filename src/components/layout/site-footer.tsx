@@ -11,7 +11,8 @@ import { productPath } from "@/lib/paths";
 import { buildContextMessage, buildWhatsAppUrl } from "@/lib/whatsapp";
 
 const heading = "mb-4 font-heading text-sm font-bold tracking-wider text-white uppercase";
-const link = "text-[15px] text-white/75 transition-colors hover:text-white hover:underline underline-offset-4";
+const link =
+  "text-[15px] text-white/75 transition-colors hover:text-white hover:underline underline-offset-4";
 
 export async function SiteFooter() {
   const [divisions, products, catalogues] = await Promise.all([
@@ -22,7 +23,10 @@ export async function SiteFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="on-dark relative mt-auto bg-navy text-white" aria-labelledby="footer-heading">
+    <footer
+      className="on-dark relative mt-auto bg-navy text-white"
+      aria-labelledby="footer-heading"
+    >
       <h2 id="footer-heading" className="sr-only">
         Site footer
       </h2>
@@ -35,18 +39,23 @@ export async function SiteFooter() {
             {divisions.map((d, i) => (
               <span key={d.id} className="flex items-center gap-3">
                 {i > 0 && <span className="h-8 w-px bg-line" aria-hidden="true" />}
-                <AppImage image={d.logo} sizes="110px" showStatusCaption={false} className="h-10 w-24" />
+                <AppImage image={d.logo} sizes="110px" className="h-10 w-24" />
               </span>
             ))}
           </div>
-          <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-white/75">{company.shortIntro}</p>
+          <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-white/75">
+            {company.shortIntro}
+          </p>
 
           <address className="mt-6 grid gap-3 text-[15px] not-italic">
             <span className="flex gap-3 text-white/75">
               <MapPin className="mt-0.5 size-4 shrink-0 text-brand-red" aria-hidden="true" />
               {fullAddress}
             </span>
-            <a href={`tel:${contactConfig.phone.e164}`} className="flex items-center gap-3 font-semibold text-white hover:underline">
+            <a
+              href={`tel:${contactConfig.phone.e164}`}
+              className="flex items-center gap-3 font-semibold text-white hover:underline"
+            >
               <Phone className="size-4 shrink-0 text-brand-red" aria-hidden="true" />
               {contactConfig.phone.display}
             </a>
@@ -93,7 +102,7 @@ export async function SiteFooter() {
         {divisions.map((d) => (
           <nav key={d.id} aria-label={`${d.name} products`}>
             <p className={heading}>
-              <Link href={`/products/${d.id}/`} className="hover:underline underline-offset-4">
+              <Link href={`/products/${d.id}/`} className="underline-offset-4 hover:underline">
                 {d.name}
               </Link>
             </p>
@@ -130,7 +139,11 @@ export async function SiteFooter() {
             <ul className="grid gap-2.5">
               {catalogues.map((c) => (
                 <li key={c.id}>
-                  <a href={asset(c.file)} download className={`${link} inline-flex items-start gap-2`}>
+                  <a
+                    href={asset(c.file)}
+                    download
+                    className={`${link} inline-flex items-start gap-2`}
+                  >
                     <Download className="mt-1 size-4 shrink-0 text-brand-red" aria-hidden="true" />
                     <span>
                       {c.title.replace(" Product Catalogue", "")}
@@ -145,12 +158,12 @@ export async function SiteFooter() {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="container-site flex flex-col gap-3 pt-6 pb-24 text-sm text-white/60 sm:flex-row sm:items-center sm:justify-between sm:pb-6 sm:pr-24">
+        <div className="container-site flex flex-col gap-3 pt-6 pb-24 text-sm text-white/60 sm:flex-row sm:items-center sm:justify-between sm:pr-24 sm:pb-6">
           <p>© {year} APS. All rights reserved.</p>
           <ul className="flex flex-wrap gap-x-5 gap-y-2">
             {legalLinks.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="hover:text-white hover:underline underline-offset-4">
+                <Link href={l.href} className="underline-offset-4 hover:text-white hover:underline">
                   {l.label}
                 </Link>
               </li>

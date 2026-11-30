@@ -26,17 +26,23 @@ export function FormField({
       <label htmlFor={id} className="text-sm font-semibold text-charcoal">
         {label}
         {required ? (
-          <span className="ml-0.5 text-brand-red-700" aria-hidden="true">*</span>
+          <span className="ml-0.5 text-brand-red-700" aria-hidden="true">
+            *
+          </span>
         ) : (
           <span className="ml-1.5 text-xs font-normal text-slate-text">(optional)</span>
         )}
       </label>
       {children}
       {hint && !error && (
-        <p id={`${id}-hint`} className="text-xs text-slate-text">{hint}</p>
+        <p id={`${id}-hint`} className="text-xs text-slate-text">
+          {hint}
+        </p>
       )}
       {error && (
-        <p id={`${id}-error`} role="alert" className="text-xs font-medium text-brand-red-700">{error}</p>
+        <p id={`${id}-error`} role="alert" className="text-xs font-medium text-brand-red-700">
+          {error}
+        </p>
       )}
     </div>
   );
@@ -44,7 +50,9 @@ export function FormField({
 
 /** aria props for an input inside <FormField>. */
 export function fieldAria(id: string, error?: string, hint?: string) {
-  const describedBy = [error ? `${id}-error` : null, hint && !error ? `${id}-hint` : null].filter(Boolean).join(" ");
+  const describedBy = [error ? `${id}-error` : null, hint && !error ? `${id}-hint` : null]
+    .filter(Boolean)
+    .join(" ");
   return {
     id,
     "aria-invalid": error ? true : undefined,
@@ -65,8 +73,15 @@ export function NativeSelect({ className, children, ...props }: React.ComponentP
       >
         {children}
       </select>
-      <svg aria-hidden="true" viewBox="0 0 20 20" className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-slate-text">
-        <path fill="currentColor" d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z" />
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 20 20"
+        className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-slate-text"
+      >
+        <path
+          fill="currentColor"
+          d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"
+        />
       </svg>
     </div>
   );

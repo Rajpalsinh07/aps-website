@@ -23,6 +23,8 @@ export const siteConfig = {
   /** When true, robots.txt disallows everything (preview/staging builds). */
   noIndex: process.env.NEXT_PUBLIC_NO_INDEX === "true",
   defaultOgImage: "/images/og/aps-default.jpg",
+  /** Date the content last changed (sitemap <lastmod>). Update when copy or products change. */
+  contentUpdated: "2026-11-30",
 } as const;
 
 export type SiteConfig = typeof siteConfig;

@@ -13,7 +13,10 @@ export function TopBar() {
             <MapPin className="size-3.5 text-brand-red" aria-hidden="true" />
             {contactConfig.locationShort}
           </span>
-          <a href={`tel:${contactConfig.phone.e164}`} className="inline-flex items-center gap-1.5 hover:text-white">
+          <a
+            href={`tel:${contactConfig.phone.e164}`}
+            className="inline-flex items-center gap-1.5 hover:text-white"
+          >
             <Phone className="size-3.5 text-brand-red" aria-hidden="true" />
             <span className="sr-only">Call </span>
             {contactConfig.phone.display}

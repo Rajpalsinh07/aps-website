@@ -22,9 +22,9 @@ import { buildMetadata } from "@/lib/seo/metadata";
 import type { Product } from "@/types";
 
 export const metadata = buildMetadata({
-  title: "APS – Adhesive Tapes, Packaging & Electrical Accessories, Ahmedabad",
+  title: "APS – Adhesive Tapes, Packaging & Electrical Accessories",
   description:
-    "APS manufactures adhesive tapes, packaging film and electrical accessories in Ahmedabad, Gujarat. Explore APS Enterprises and APS Industries and request a quote.",
+    "APS makes adhesive tapes, packaging film and electrical accessories in Ahmedabad, Gujarat. Explore APS Enterprises and APS Industries and request a quote.",
   path: "/",
   absoluteTitle: true,
 });

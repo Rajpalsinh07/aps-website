@@ -51,10 +51,15 @@ export function MobileNav({
           <Menu className="size-6" aria-hidden="true" />
         </Button>
       </SheetTrigger>
-      <SheetContent side="right" className="w-[min(88vw,24rem)] gap-0 overflow-y-auto p-0 sm:max-w-sm">
+      <SheetContent
+        side="right"
+        className="w-[min(88vw,24rem)] gap-0 overflow-y-auto p-0 sm:max-w-sm"
+      >
         <div className="border-b px-5 pt-5 pb-4">
           <SheetTitle className="font-heading text-lg font-extrabold text-navy">Menu</SheetTitle>
-          <SheetDescription className="sr-only">Site navigation and contact options</SheetDescription>
+          <SheetDescription className="sr-only">
+            Site navigation and contact options
+          </SheetDescription>
         </div>
 
         <div className="px-3 py-3">
@@ -90,7 +95,10 @@ export function MobileNav({
                       />
                     </summary>
                     <div className="mt-1 mb-2 grid gap-3 pl-3">
-                      <Link href="/products/" className="px-3 py-1 text-sm font-semibold text-navy underline underline-offset-4">
+                      <Link
+                        href="/products/"
+                        className="px-3 py-1 text-sm font-semibold text-navy underline underline-offset-4"
+                      >
                         All products
                       </Link>
                       {nav.divisions.map((d) => (
@@ -111,7 +119,9 @@ export function MobileNav({
                                 <li key={p.id}>
                                   <Link
                                     href={p.href}
-                                    aria-current={isActivePath(pathname, p.href) ? "page" : undefined}
+                                    aria-current={
+                                      isActivePath(pathname, p.href) ? "page" : undefined
+                                    }
                                     className="flex min-h-11 items-center rounded-md px-3 text-[15px] text-charcoal hover:bg-surface aria-[current=page]:font-semibold aria-[current=page]:text-navy"
                                   >
                                     {p.name.replace(/^APS /, "")}
@@ -150,7 +160,11 @@ export function MobileNav({
           <QuoteButton className="w-full" onClickCapture={() => setOpen(false)} />
           <div className="grid grid-cols-2 gap-2">
             <Button asChild variant="whatsapp">
-              <a href={buildWhatsAppUrl(buildContextMessage())} target="_blank" rel="noopener noreferrer">
+              <a
+                href={buildWhatsAppUrl(buildContextMessage())}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 <MessageCircle aria-hidden="true" /> WhatsApp
               </a>
             </Button>

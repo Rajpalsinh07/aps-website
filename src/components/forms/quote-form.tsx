@@ -48,7 +48,15 @@ export function QuoteForm({
     formState: { errors, isSubmitting },
   } = useForm<QuoteFormValues>({
     resolver: zodResolver(quoteFormSchema),
-    defaultValues: { name: "", company: "", phone: "", product: defaultProduct, quantity: "", quantityUnit: defaultUnit, message: "" },
+    defaultValues: {
+      name: "",
+      company: "",
+      phone: "",
+      product: defaultProduct,
+      quantity: "",
+      quantityUnit: defaultUnit,
+      message: "",
+    },
     mode: "onTouched",
   });
 
@@ -73,18 +81,30 @@ export function QuoteForm({
   const industries = products.filter((p) => p.divisionName === "APS Industries");
 
   return (
-    <form noValidate onSubmit={handleSubmit(onSubmit)} className="grid gap-4" aria-describedby={id("note")}>
+    <form
+      noValidate
+      onSubmit={handleSubmit(onSubmit)}
+      className="grid gap-4"
+      aria-describedby={id("note")}
+    >
       <FormField id={id("product")} label="Product" required error={errors.product?.message}>
-        <NativeSelect {...register("product")} {...fieldAria(id("product"), errors.product?.message)}>
+        <NativeSelect
+          {...register("product")}
+          {...fieldAria(id("product"), errors.product?.message)}
+        >
           <option value={GENERAL_ENQUIRY}>General enquiry / multiple products</option>
           <optgroup label="APS Enterprises – Adhesive Tapes & Packaging">
             {enterprises.map((p) => (
-              <option key={p.id} value={p.name}>{p.name}</option>
+              <option key={p.id} value={p.name}>
+                {p.name}
+              </option>
             ))}
           </optgroup>
           <optgroup label="APS Industries – Electrical Products">
             {industries.map((p) => (
-              <option key={p.id} value={p.name}>{p.name}</option>
+              <option key={p.id} value={p.name}>
+                {p.name}
+              </option>
             ))}
           </optgroup>
         </NativeSelect>
@@ -92,12 +112,21 @@ export function QuoteForm({
 
       <div className="grid grid-cols-[1fr_auto] gap-3">
         <FormField id={id("quantity")} label="Required quantity" error={errors.quantity?.message}>
-          <Input inputMode="numeric" placeholder="e.g. 100" autoComplete="off" maxLength={20} {...register("quantity")} {...fieldAria(id("quantity"), errors.quantity?.message)} />
+          <Input
+            inputMode="numeric"
+            placeholder="e.g. 100"
+            autoComplete="off"
+            maxLength={20}
+            {...register("quantity")}
+            {...fieldAria(id("quantity"), errors.quantity?.message)}
+          />
         </FormField>
         <FormField id={id("unit")} label="Unit" required className="w-32">
           <NativeSelect {...register("quantityUnit")} id={id("unit")}>
             {quantityUnits.map((u) => (
-              <option key={u} value={u}>{u}</option>
+              <option key={u} value={u}>
+                {u}
+              </option>
             ))}
           </NativeSelect>
         </FormField>
@@ -105,24 +134,58 @@ export function QuoteForm({
 
       <div className="grid gap-4 sm:grid-cols-2">
         <FormField id={id("name")} label="Your name" required error={errors.name?.message}>
-          <Input autoComplete="name" maxLength={80} {...register("name")} {...fieldAria(id("name"), errors.name?.message)} />
+          <Input
+            autoComplete="name"
+            maxLength={80}
+            {...register("name")}
+            {...fieldAria(id("name"), errors.name?.message)}
+          />
         </FormField>
         <FormField id={id("company")} label="Company name" error={errors.company?.message}>
-          <Input autoComplete="organization" maxLength={100} {...register("company")} {...fieldAria(id("company"), errors.company?.message)} />
+          <Input
+            autoComplete="organization"
+            maxLength={100}
+            {...register("company")}
+            {...fieldAria(id("company"), errors.company?.message)}
+          />
         </FormField>
       </div>
 
-      <FormField id={id("phone")} label="Phone number" required error={errors.phone?.message} hint="10-digit mobile or landline number">
-        <Input type="tel" inputMode="tel" autoComplete="tel" placeholder="98765 43210" maxLength={20} {...register("phone")} {...fieldAria(id("phone"), errors.phone?.message, "10-digit mobile or landline number")} />
+      <FormField
+        id={id("phone")}
+        label="Phone number"
+        required
+        error={errors.phone?.message}
+        hint="10-digit mobile or landline number"
+      >
+        <Input
+          type="tel"
+          inputMode="tel"
+          autoComplete="tel"
+          placeholder="98765 43210"
+          maxLength={20}
+          {...register("phone")}
+          {...fieldAria(id("phone"), errors.phone?.message, "10-digit mobile or landline number")}
+        />
       </FormField>
 
       <FormField id={id("message")} label="Message" error={errors.message?.message}>
-        <Textarea rows={3} placeholder="Colours, sizes or any other details" maxLength={600} {...register("message")} {...fieldAria(id("message"), errors.message?.message)} />
+        <Textarea
+          rows={3}
+          placeholder="Colours, sizes or any other details"
+          maxLength={600}
+          {...register("message")}
+          {...fieldAria(id("message"), errors.message?.message)}
+        />
       </FormField>
 
-      <p id={id("note")} className="rounded-lg bg-surface p-3 text-xs leading-relaxed text-slate-text">
+      <p
+        id={id("note")}
+        className="rounded-lg bg-surface p-3 text-xs leading-relaxed text-slate-text"
+      >
         This opens WhatsApp with your enquiry pre-filled. You complete the enquiry by pressing
-        <strong className="text-charcoal"> Send</strong> in WhatsApp. This website does not store your details.
+        <strong className="text-charcoal"> Send</strong> in WhatsApp. This website does not store
+        your details.
       </p>
 
       <Button type="submit" variant="whatsapp" size="lg" disabled={isSubmitting}>

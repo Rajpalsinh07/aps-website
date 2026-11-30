@@ -23,13 +23,29 @@ export const metadata = buildMetadata({
 });
 
 const approach = [
-  { step: "01", title: "Tell us what you need", text: "Share the products, quantities and any colour or size requirements by phone, WhatsApp or the enquiry form." },
-  { step: "02", title: "Get details and a quotation", text: "Our team replies with product details and a quotation for your requirement." },
-  { step: "03", title: "Confirm and receive supply", text: "Once you confirm, we coordinate your order and stay in touch for repeat requirements." },
+  {
+    step: "01",
+    title: "Tell us what you need",
+    text: "Share the products, quantities and any colour or size requirements by phone, WhatsApp or the enquiry form.",
+  },
+  {
+    step: "02",
+    title: "Get details and a quotation",
+    text: "Our team replies with product details and a quotation for your requirement.",
+  },
+  {
+    step: "03",
+    title: "Confirm and receive supply",
+    text: "Once you confirm, we coordinate your order and stay in touch for repeat requirements.",
+  },
 ];
 
 export default async function AboutPage() {
-  const [divisions, categories, products] = await Promise.all([getDivisions(), getCategories(), getAllProducts()]);
+  const [divisions, categories, products] = await Promise.all([
+    getDivisions(),
+    getCategories(),
+    getAllProducts(),
+  ]);
 
   return (
     <main id="main-content" className="flex-1">
@@ -44,7 +60,11 @@ export default async function AboutPage() {
       <section className="section-y" aria-labelledby="intro-heading">
         <div className="container-site grid items-center gap-12 lg:grid-cols-2">
           <div>
-            <SectionHeading id="intro-heading" eyebrow="Who we are" title="Everyday products, made in Ahmedabad" />
+            <SectionHeading
+              id="intro-heading"
+              eyebrow="Who we are"
+              title="Everyday products, made in Ahmedabad"
+            />
             <div className="mt-6 grid gap-4 text-lg leading-relaxed text-slate-text">
               {company.intro.map((p) => (
                 <p key={p}>{p}</p>
@@ -92,10 +112,21 @@ export default async function AboutPage() {
       {/* Values */}
       <section className="section-y" aria-labelledby="values-heading">
         <div className="container-site">
-          <SectionHeading id="values-heading" eyebrow="Our values" title="What we stand for" align="center" className="mx-auto" />
+          <SectionHeading
+            id="values-heading"
+            eyebrow="Our values"
+            title="What we stand for"
+            align="center"
+            className="mx-auto"
+          />
           <ul className="mt-10 grid gap-5 md:grid-cols-3">
             {company.values.map((v, i) => (
-              <Reveal as="li" key={v.title} delay={i * 80} className="rounded-xl border bg-white p-6 text-center shadow-card">
+              <Reveal
+                as="li"
+                key={v.title}
+                delay={i * 80}
+                className="rounded-xl border bg-white p-6 text-center shadow-card"
+              >
                 <span className="mx-auto inline-flex size-14 items-center justify-center rounded-full bg-navy-50 text-navy">
                   <Icon name={v.icon} className="size-7" />
                 </span>
@@ -118,9 +149,17 @@ export default async function AboutPage() {
           />
           <div className="mt-10 grid gap-6 lg:grid-cols-2">
             {divisions.map((d) => (
-              <div key={d.id} className={cn("rounded-xl border border-t-4 bg-white p-6 sm:p-8", d.accent === "red" ? "border-t-brand-red" : "border-t-navy")}>
+              <div
+                key={d.id}
+                className={cn(
+                  "rounded-xl border border-t-4 bg-white p-6 sm:p-8",
+                  d.accent === "red" ? "border-t-brand-red" : "border-t-navy",
+                )}
+              >
                 <h3 className="text-xl font-extrabold">
-                  <Link href={divisionPath(d.id)} className="hover:underline underline-offset-4">{d.name}</Link>
+                  <Link href={divisionPath(d.id)} className="underline-offset-4 hover:underline">
+                    {d.name}
+                  </Link>
                 </h3>
                 <p className="text-sm text-slate-text">{d.tagline}</p>
                 <dl className="mt-6 grid gap-5">
@@ -137,7 +176,11 @@ export default async function AboutPage() {
                           </dt>
                           <dd className="flex flex-wrap gap-x-4 gap-y-1">
                             {items.map((p) => (
-                              <Link key={p.id} href={productPath(p)} className="text-[15px] text-charcoal underline-offset-4 hover:text-brand-red-700 hover:underline">
+                              <Link
+                                key={p.id}
+                                href={productPath(p)}
+                                className="text-[15px] text-charcoal underline-offset-4 hover:text-brand-red-700 hover:underline"
+                              >
                                 {p.name.replace(/^APS /, "")}
                               </Link>
                             ))}
@@ -163,14 +206,27 @@ export default async function AboutPage() {
           />
           <ol className="mt-10 grid gap-5 md:grid-cols-3">
             {approach.map((a, i) => (
-              <Reveal as="li" key={a.step} delay={i * 80} className="relative rounded-xl border bg-white p-6 shadow-card">
-                <span className="font-heading text-4xl font-extrabold text-brand-red/20" aria-hidden="true">{a.step}</span>
+              <Reveal
+                as="li"
+                key={a.step}
+                delay={i * 80}
+                className="relative rounded-xl border bg-white p-6 shadow-card"
+              >
+                <span
+                  className="font-heading text-3xl font-extrabold text-brand-red"
+                  aria-hidden="true"
+                >
+                  {a.step}
+                </span>
                 <h3 className="mt-2 text-lg font-bold">{a.title}</h3>
                 <p className="mt-2 text-slate-text">{a.text}</p>
               </Reveal>
             ))}
           </ol>
-          <Link href="/contact/" className="mt-8 inline-flex items-center gap-1.5 font-heading font-bold text-navy hover:text-brand-red-700">
+          <Link
+            href="/contact/"
+            className="mt-8 inline-flex items-center gap-1.5 font-heading font-bold text-navy hover:text-brand-red-700"
+          >
             Contact our team <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
         </div>

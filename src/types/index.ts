@@ -14,8 +14,9 @@ export type PublishStatus = "draft" | "published";
 
 /**
  * - `approved`     real photograph approved by APS
- * - `illustrative` AI-generated visual approved by APS (30 Nov 2026); always
- *                  rendered with an "Illustrative image" caption
+ * - `illustrative` AI-generated visual approved by APS (30 Nov 2026). Shown
+ *                  without a caption (owner decision, 30 Nov 2026); the status
+ *                  marks which images to replace with real photos later
  * - `placeholder`  temporary image, rendered with an "Image coming soon" label
  */
 export type ImageStatus = "approved" | "illustrative" | "placeholder";

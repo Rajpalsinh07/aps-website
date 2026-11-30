@@ -41,17 +41,26 @@ export function DivisionCards({
                       <AppImage
                         image={d.logo}
                         sizes="180px"
-                        showStatusCaption={false}
                         className="h-16 w-44"
                         imgClassName="object-left"
                       />
                       <h3 className="mt-5 text-2xl font-extrabold">{d.name}</h3>
-                      <p className={cn("mt-1 font-heading font-bold", red ? "text-brand-red-700" : "text-navy-700")}>
+                      <p
+                        className={cn(
+                          "mt-1 font-heading font-bold",
+                          red ? "text-brand-red-700" : "text-navy-700",
+                        )}
+                      >
                         {d.tagline}
                       </p>
                     </div>
                   </div>
-                  <div className={cn("relative mx-6 overflow-hidden rounded-lg sm:mx-8", red ? "bg-brand-red-50" : "bg-navy-50")}>
+                  <div
+                    className={cn(
+                      "relative mx-6 overflow-hidden rounded-lg sm:mx-8",
+                      red ? "bg-brand-red-50" : "bg-navy-50",
+                    )}
+                  >
                     <AppImage
                       image={d.heroImage}
                       sizes="(min-width: 1024px) 40vw, 90vw"
@@ -61,10 +70,15 @@ export function DivisionCards({
                     />
                   </div>
                   <div className="flex flex-1 flex-col p-6 sm:p-8">
-                    <p className="text-[15px] leading-relaxed text-slate-text">{d.shortDescription}</p>
+                    <p className="text-[15px] leading-relaxed text-slate-text">
+                      {d.shortDescription}
+                    </p>
                     <ul className="mt-5 flex flex-wrap gap-2" aria-label={`${d.name} categories`}>
                       {cats.map((c) => (
-                        <li key={c.id} className="rounded-full border bg-surface px-3 py-1 text-xs font-medium text-charcoal">
+                        <li
+                          key={c.id}
+                          className="rounded-full border bg-surface px-3 py-1 text-xs font-medium text-charcoal"
+                        >
                           {c.name}
                         </li>
                       ))}

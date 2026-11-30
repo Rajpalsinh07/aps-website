@@ -11,9 +11,9 @@ import { buildMetadata } from "@/lib/seo/metadata";
 import { cn } from "@/lib/utils";
 
 export const metadata = buildMetadata({
-  title: "Products – Adhesive Tapes, Packaging & Electrical Accessories",
+  title: "All Products – Tapes, Packaging & Electrical",
   description:
-    "Browse all APS products: masking, packing, double-sided, foam, safety and PVC FR tapes, stretch film, plugs, bulb holders, gang boxes, cable clamps and conduit pipes.",
+    "Browse all APS products: masking, packing, foam, safety and PVC tapes, stretch film, plugs, bulb holders, gang boxes, cable clamps and conduit pipes.",
   path: "/products/",
 });
 
@@ -44,7 +44,7 @@ export default async function ProductsPage() {
                   d.accent === "red" ? "border-l-brand-red" : "border-l-navy",
                 )}
               >
-                <AppImage image={d.logo} sizes="96px" showStatusCaption={false} className="h-12 w-24 shrink-0" />
+                <AppImage image={d.logo} sizes="96px" className="h-12 w-24 shrink-0" />
                 <span className="min-w-0 flex-1">
                   <span className="block font-heading font-bold text-navy">{d.name}</span>
                   <span className="block text-sm text-slate-text">{d.tagline}</span>

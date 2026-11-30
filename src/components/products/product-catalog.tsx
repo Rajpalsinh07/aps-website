@@ -50,7 +50,10 @@ export function ProductCatalog({
   const divisionOrder = (id: string) => divisions.findIndex((d) => d.id === id);
   const categoryOptions: ListingOption[] = categories
     .filter((c) => products.some((p) => p.category === c.id))
-    .sort((a, b) => divisionOrder(a.divisionId) - divisionOrder(b.divisionId) || a.sortOrder - b.sortOrder)
+    .sort(
+      (a, b) =>
+        divisionOrder(a.divisionId) - divisionOrder(b.divisionId) || a.sortOrder - b.sortOrder,
+    )
     .map((c) => ({ id: c.id, name: c.name, divisionId: c.divisionId }));
   const divisionOptions: ListingOption[] | undefined = showDivisionFilter
     ? divisions.map((d) => ({ id: d.id, name: d.name }))

@@ -52,17 +52,28 @@ export function ProductCard({
             {product.name}
           </Link>
         </Heading>
-        <p className="mt-2 flex-1 text-[15px] leading-relaxed text-slate-text">{product.shortDescription}</p>
+        <p className="mt-2 flex-1 text-[15px] leading-relaxed text-slate-text">
+          {product.shortDescription}
+        </p>
         <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-3">
           <Link
             href={href}
             className="inline-flex min-h-11 items-center gap-1.5 font-heading text-sm font-bold text-navy hover:text-brand-red-700"
           >
             View Details
-            <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+            <ArrowRight
+              className="size-4 transition-transform group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
             <span className="sr-only">: {product.name}</span>
           </Link>
-          <QuoteButton productId={product.id} variant="outline" size="sm" icon={false} className="ml-auto">
+          <QuoteButton
+            productId={product.id}
+            variant="outline"
+            size="sm"
+            icon={false}
+            className="ml-auto"
+          >
             Enquire Now<span className="sr-only"> about {product.name}</span>
           </QuoteButton>
         </div>

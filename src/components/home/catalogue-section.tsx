@@ -4,7 +4,13 @@ import { SectionHeading } from "@/components/shared/section-heading";
 import type { Catalogue, Division } from "@/types";
 
 /** Section 7 – the two approved PDF catalogues. */
-export function CatalogueSection({ catalogues, divisions }: { catalogues: Catalogue[]; divisions: Division[] }) {
+export function CatalogueSection({
+  catalogues,
+  divisions,
+}: {
+  catalogues: Catalogue[];
+  divisions: Division[];
+}) {
   return (
     <section className="section-y bg-surface" aria-labelledby="catalogues-heading">
       <div className="container-site">

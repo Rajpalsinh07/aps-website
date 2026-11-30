@@ -19,7 +19,7 @@ const buttonVariants = cva(
         outline:
           "border-navy/25 bg-white text-navy hover:border-navy hover:bg-navy-50",
         ghost: "text-navy hover:bg-navy-50",
-        whatsapp: "bg-whatsapp text-white shadow-card hover:bg-[#0f7a41]",
+        whatsapp: "bg-whatsapp text-white shadow-card hover:bg-[#0d6e3a]",
         onDark: "bg-white text-navy hover:bg-navy-50",
         outlineOnDark: "border-white/40 bg-transparent text-white hover:border-white hover:bg-white/10",
         link: "h-auto px-0 text-navy underline-offset-4 hover:text-brand-red-700 hover:underline",

@@ -23,7 +23,11 @@ export function ContactCta() {
           <div className="mt-8 flex flex-wrap gap-3">
             <QuoteButton size="lg" />
             <Button asChild variant="whatsapp" size="lg">
-              <a href={buildWhatsAppUrl(buildContextMessage())} target="_blank" rel="noopener noreferrer">
+              <a
+                href={buildWhatsAppUrl(buildContextMessage())}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 <MessageCircle aria-hidden="true" /> WhatsApp Us
                 <span className="sr-only">(opens in a new tab)</span>
               </a>
@@ -36,7 +40,9 @@ export function ContactCta() {
               <Phone className="size-5" aria-hidden="true" />
             </span>
             <span>
-              <span className="block text-xs font-bold tracking-wider text-slate-text uppercase">Call us</span>
+              <span className="block text-xs font-bold tracking-wider text-slate-text uppercase">
+                Call us
+              </span>
               <span className="block font-heading text-xl font-extrabold text-navy group-hover:text-brand-red-700">
                 {contactConfig.phone.display}
               </span>
@@ -48,8 +54,12 @@ export function ContactCta() {
               <MapPin className="size-5" aria-hidden="true" />
             </span>
             <span>
-              <span className="block text-xs font-bold tracking-wider text-slate-text uppercase">Visit us</span>
-              <span className="mt-1 block text-[15px] leading-relaxed text-charcoal">{fullAddress}</span>
+              <span className="block text-xs font-bold tracking-wider text-slate-text uppercase">
+                Visit us
+              </span>
+              <span className="mt-1 block text-[15px] leading-relaxed text-charcoal">
+                {fullAddress}
+              </span>
               <a
                 href={contactConfig.mapsUrl}
                 target="_blank"

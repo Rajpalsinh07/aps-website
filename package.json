@@ -16,7 +16,9 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "check": "npm run validate && npm run typecheck && npm run lint && npm run test"
+    "check": "npm run validate && npm run typecheck && npm run lint && npm run test",
+    "test:perf": "PERF=1 playwright test perf --project=mobile-chrome --workers=1",
+    "check:links": "tsx scripts/check-links.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.10",

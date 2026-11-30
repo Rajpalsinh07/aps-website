@@ -20,16 +20,41 @@ export const metadata = buildMetadata({
 });
 
 const partners = [
-  { title: "Wholesalers", text: "Stock fast-moving tapes, film and electrical accessories for your trade customers.", icon: Truck },
-  { title: "Distributors", text: "Represent APS products in your city or region.", icon: Building2 },
-  { title: "Retailers", text: "Offer APS packaging, tape and electrical products in your shop.", icon: Store },
-  { title: "Dealers", text: "Supply APS products to contractors, workshops and businesses.", icon: Handshake },
+  {
+    title: "Wholesalers",
+    text: "Stock fast-moving tapes, film and electrical accessories for your trade customers.",
+    icon: Truck,
+  },
+  {
+    title: "Distributors",
+    text: "Represent APS products in your city or region.",
+    icon: Building2,
+  },
+  {
+    title: "Retailers",
+    text: "Offer APS packaging, tape and electrical products in your shop.",
+    icon: Store,
+  },
+  {
+    title: "Dealers",
+    text: "Supply APS products to contractors, workshops and businesses.",
+    icon: Handshake,
+  },
 ];
 
 const steps = [
-  { title: "Send your enquiry", text: "Fill in the form below. It opens WhatsApp with your details ready to send." },
-  { title: "Talk to our team", text: "We call or message you to understand your business and area." },
-  { title: "Product and terms details", text: "We share the product range, pricing and partnership terms." },
+  {
+    title: "Send your enquiry",
+    text: "Fill in the form below. It opens WhatsApp with your details ready to send.",
+  },
+  {
+    title: "Talk to our team",
+    text: "We call or message you to understand your business and area.",
+  },
+  {
+    title: "Product and terms details",
+    text: "We share the product range, pricing and partnership terms.",
+  },
   { title: "Start the partnership", text: "Place your first order and grow with APS." },
 ];
 
@@ -60,17 +85,30 @@ export default async function BecomeADealerPage() {
           />
           <div className="mt-10 grid gap-6 lg:grid-cols-2">
             {divisions.map((d) => (
-              <div key={d.id} className={cn("flex flex-col gap-5 rounded-xl border border-t-4 bg-white p-6 sm:flex-row sm:p-8", d.accent === "red" ? "border-t-brand-red" : "border-t-navy")}>
-                <AppImage image={d.logo} sizes="128px" showStatusCaption={false} className="h-16 w-32 shrink-0" />
+              <div
+                key={d.id}
+                className={cn(
+                  "flex flex-col gap-5 rounded-xl border border-t-4 bg-white p-6 sm:flex-row sm:p-8",
+                  d.accent === "red" ? "border-t-brand-red" : "border-t-navy",
+                )}
+              >
+                <AppImage image={d.logo} sizes="128px" className="h-16 w-32 shrink-0" />
                 <div>
                   <h3 className="text-xl font-extrabold">{d.name}</h3>
                   <p className="text-sm font-semibold text-slate-text">{d.tagline}</p>
                   <ul className="mt-4 flex flex-wrap gap-2">
-                    {categories.filter((c) => c.divisionId === d.id).map((c) => (
-                      <li key={c.id} className="rounded-full bg-surface px-3 py-1 text-sm">{c.name}</li>
-                    ))}
+                    {categories
+                      .filter((c) => c.divisionId === d.id)
+                      .map((c) => (
+                        <li key={c.id} className="rounded-full bg-surface px-3 py-1 text-sm">
+                          {c.name}
+                        </li>
+                      ))}
                   </ul>
-                  <Link href={divisionPath(d.id)} className="mt-4 inline-block font-heading text-sm font-bold text-navy underline-offset-4 hover:underline">
+                  <Link
+                    href={divisionPath(d.id)}
+                    className="mt-4 inline-block font-heading text-sm font-bold text-navy underline-offset-4 hover:underline"
+                  >
                     View {d.shortName} products
                   </Link>
                 </div>
@@ -83,10 +121,19 @@ export default async function BecomeADealerPage() {
       {/* Opportunities */}
       <section className="section-y bg-surface" aria-labelledby="opportunities-heading">
         <div className="container-site">
-          <SectionHeading id="opportunities-heading" eyebrow="Opportunities" title="Who we work with" />
+          <SectionHeading
+            id="opportunities-heading"
+            eyebrow="Opportunities"
+            title="Who we work with"
+          />
           <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {partners.map(({ title, text, icon: I }, i) => (
-              <Reveal as="li" key={title} delay={i * 60} className="rounded-xl border bg-white p-6 shadow-card">
+              <Reveal
+                as="li"
+                key={title}
+                delay={i * 60}
+                className="rounded-xl border bg-white p-6 shadow-card"
+              >
                 <span className="inline-flex size-12 items-center justify-center rounded-lg bg-navy text-white">
                   <I className="size-6" aria-hidden="true" />
                 </span>
@@ -104,8 +151,16 @@ export default async function BecomeADealerPage() {
           <SectionHeading id="process-heading" eyebrow="How it works" title="Four simple steps" />
           <ol className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
             {steps.map((s, i) => (
-              <Reveal as="li" key={s.title} delay={i * 60} className="relative rounded-xl border bg-white p-6">
-                <span className="inline-flex size-10 items-center justify-center rounded-full bg-brand-red font-heading font-extrabold text-white" aria-hidden="true">
+              <Reveal
+                as="li"
+                key={s.title}
+                delay={i * 60}
+                className="relative rounded-xl border bg-white p-6"
+              >
+                <span
+                  className="inline-flex size-10 items-center justify-center rounded-full bg-brand-red font-heading font-extrabold text-white"
+                  aria-hidden="true"
+                >
                   {i + 1}
                 </span>
                 <h3 className="mt-4 text-lg font-bold">
@@ -120,7 +175,11 @@ export default async function BecomeADealerPage() {
       </section>
 
       {/* Form */}
-      <section id="dealer-form" className="section-y scroll-mt-24 bg-surface" aria-labelledby="dealer-form-heading">
+      <section
+        id="dealer-form"
+        className="section-y scroll-mt-24 bg-surface"
+        aria-labelledby="dealer-form-heading"
+      >
         <div className="container-site grid gap-10 *:min-w-0 lg:grid-cols-[1fr_1.5fr]">
           <div>
             <SectionHeading
@@ -131,7 +190,10 @@ export default async function BecomeADealerPage() {
             />
             <p className="mt-6 text-slate-text">
               Prefer to talk?{" "}
-              <a href={`tel:${contactConfig.phone.e164}`} className="font-semibold text-navy underline underline-offset-4">
+              <a
+                href={`tel:${contactConfig.phone.e164}`}
+                className="font-semibold text-navy underline underline-offset-4"
+              >
                 Call {contactConfig.phone.display}
               </a>
             </p>

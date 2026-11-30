@@ -14,13 +14,25 @@ export function AboutIntro({ image }: { image: ImageAsset }) {
     <section className="section-y" aria-labelledby="about-heading">
       <div className="container-site grid items-center gap-12 lg:grid-cols-2">
         <Reveal className="relative order-last lg:order-first">
-          <div aria-hidden="true" className="absolute -bottom-4 -left-4 hidden h-2/3 w-2/3 rounded-xl bg-navy lg:block" />
+          <div
+            aria-hidden="true"
+            className="absolute -bottom-4 -left-4 hidden h-2/3 w-2/3 rounded-xl bg-navy lg:block"
+          />
           <div className="relative overflow-hidden rounded-xl border bg-white shadow-raised">
-            <AppImage image={image} sizes="(min-width: 1024px) 45vw, 90vw" fit="cover" className="aspect-[2/1]" />
+            <AppImage
+              image={image}
+              sizes="(min-width: 1024px) 45vw, 90vw"
+              fit="cover"
+              className="aspect-[2/1]"
+            />
           </div>
         </Reveal>
         <div>
-          <SectionHeading id="about-heading" eyebrow="About APS" title="Made in Ahmedabad for everyday business needs" />
+          <SectionHeading
+            id="about-heading"
+            eyebrow="About APS"
+            title="Made in Ahmedabad for everyday business needs"
+          />
           <div className="mt-5 grid gap-4 text-[17px] leading-relaxed text-slate-text">
             {company.intro.map((p) => (
               <p key={p}>{p}</p>

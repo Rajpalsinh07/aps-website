@@ -25,7 +25,13 @@ export function SectionHeading({
   return (
     <div className={cn("max-w-2xl", align === "center" && "mx-auto text-center", className)}>
       {eyebrow && (
-        <p className={cn("eyebrow mb-3 flex items-center gap-3", align === "center" && "justify-center", tone === "dark" && "text-white/80")}>
+        <p
+          className={cn(
+            "eyebrow mb-3 flex items-center gap-3",
+            align === "center" && "justify-center",
+            tone === "dark" && "text-white/80",
+          )}
+        >
           <span className="tape-strip" aria-hidden="true" />
           {eyebrow}
         </p>
@@ -34,7 +40,12 @@ export function SectionHeading({
         {title}
       </Tag>
       {description && (
-        <p className={cn("mt-4 text-base leading-relaxed sm:text-lg", tone === "dark" ? "text-white/80" : "text-slate-text")}>
+        <p
+          className={cn(
+            "mt-4 text-base leading-relaxed sm:text-lg",
+            tone === "dark" ? "text-white/80" : "text-slate-text",
+          )}
+        >
           {description}
         </p>
       )}

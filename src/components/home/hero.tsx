@@ -7,7 +7,7 @@ import type { Division, Product } from "@/types";
 
 /**
  * Homepage hero. The right-hand "product stage" arranges real APS product
- * cut-outs from both divisions (illustrative visuals, captioned once).
+ * cut-outs from both divisions.
  * Entrance motion is CSS-only (transform, no opacity:0), so the LCP image and
  * headline paint immediately even without JavaScript.
  */
@@ -79,17 +79,20 @@ export function Hero({ divisions, stage }: { divisions: Division[]; stage: Produ
                   image={main.featuredImage}
                   sizes="(min-width: 1024px) 30vw, (min-width: 640px) 60vw, 90vw"
                   priority
-                  showStatusCaption={false}
                   className="aspect-square"
                 />
-                <p className="mt-2 text-center font-heading text-sm font-bold text-navy">{main.name}</p>
+                <p className="mt-2 text-center font-heading text-sm font-bold text-navy">
+                  {main.name}
+                </p>
               </div>
               {rest.slice(0, 2).map((p) => (
-                <div key={p.id} className="col-span-3 rounded-xl border bg-white p-3 shadow-card sm:col-span-2">
+                <div
+                  key={p.id}
+                  className="col-span-3 rounded-xl border bg-white p-3 shadow-card sm:col-span-2"
+                >
                   <AppImage
                     image={p.featuredImage}
                     sizes="(min-width: 1024px) 14vw, (min-width: 640px) 28vw, 45vw"
-                    showStatusCaption={false}
                     className="aspect-square"
                   />
                   <p className="mt-1 truncate text-center text-xs font-semibold text-charcoal">
@@ -100,20 +103,17 @@ export function Hero({ divisions, stage }: { divisions: Division[]; stage: Produ
             </div>
             <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-4">
               {rest.slice(2, 4).map((p) => (
-                <div key={p.id} className="flex items-center gap-3 rounded-xl border bg-white p-3 shadow-card">
-                  <AppImage
-                    image={p.featuredImage}
-                    sizes="80px"
-                    showStatusCaption={false}
-                    className="size-16 shrink-0"
-                  />
-                  <p className="text-xs font-semibold text-charcoal sm:text-sm">{p.name.replace(/^APS /, "")}</p>
+                <div
+                  key={p.id}
+                  className="flex items-center gap-3 rounded-xl border bg-white p-3 shadow-card"
+                >
+                  <AppImage image={p.featuredImage} sizes="80px" className="size-16 shrink-0" />
+                  <p className="text-xs font-semibold text-charcoal sm:text-sm">
+                    {p.name.replace(/^APS /, "")}
+                  </p>
                 </div>
               ))}
             </div>
-            <figcaption className="mt-3 text-right text-xs text-slate-text lg:text-white/70">
-              Illustrative product images
-            </figcaption>
           </figure>
         )}
       </div>

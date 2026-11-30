@@ -108,7 +108,6 @@ export default async function ApplicationsPage() {
                               <AppImage
                                 image={p.featuredImage}
                                 sizes="48px"
-                                showStatusCaption={false}
                                 className="size-12 shrink-0 rounded-md bg-white"
                               />
                               <span className="min-w-0 text-sm font-semibold text-navy group-hover:underline">

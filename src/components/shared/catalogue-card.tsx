@@ -30,15 +30,24 @@ export function CatalogueCard({
         aria-hidden="true"
         className="block w-36 shrink-0 self-center overflow-hidden rounded-md border shadow-raised transition-transform hover:-rotate-1 sm:w-40 sm:self-start"
       >
-        <AppImage image={catalogue.cover} sizes="160px" fit="cover" className="aspect-[595/842]" showStatusCaption={false} />
+        <AppImage image={catalogue.cover} sizes="160px" fit="cover" className="aspect-[595/842]" />
       </a>
       <div className="flex flex-1 flex-col">
-        <AppImage image={division.logo} sizes="120px" showStatusCaption={false} className="h-10 w-28" imgClassName="object-left" />
+        <AppImage
+          image={division.logo}
+          sizes="120px"
+          className="h-10 w-28"
+          imgClassName="object-left"
+        />
         <Heading className="mt-4 text-xl font-extrabold">{catalogue.title}</Heading>
-        <p className={cn("mt-1 text-sm font-semibold", red ? "text-brand-red-700" : "text-navy-700")}>
+        <p
+          className={cn("mt-1 text-sm font-semibold", red ? "text-brand-red-700" : "text-navy-700")}
+        >
           {division.tagline}
         </p>
-        <p className="mt-3 flex-1 text-[15px] leading-relaxed text-slate-text">{catalogue.description}</p>
+        <p className="mt-3 flex-1 text-[15px] leading-relaxed text-slate-text">
+          {catalogue.description}
+        </p>
         <p className="mt-3 text-xs text-slate-text">
           {catalogue.pages} pages · {catalogue.fileSizeLabel}
         </p>

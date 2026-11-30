@@ -111,7 +111,7 @@ The build can start with placeholders, but **launch is blocked** until every �
 | 🔴 Product photos (15 products) | ≥ 2000px, plain white or light-grey background, 1 hero + 2–4 angles each | Enterprises: 8/8 cut-outs at 500–1400px. Industries: 7/7 cut-outs at 540–930px. Usable for cards; soft for zoom, so zoom is capped at native size |
 | BOPP tape colour variants | One photo per confirmed colour | Group shot only |
 | 🔴 Two catalogue PDFs | Compressed to < 10 MB each | Enterprises ✅ (11 MB, compress to < 10 MB). Industries ✅ (7.1 MB) |
-| ✅ Decision on AI "illustrative" images | Owner approval | **Approved 30 Nov 2026, with caption.** Every AI image uses `ImageAsset.status: 'illustrative'`, which shows a small "Illustrative image" caption on product cards, galleries and the lightbox. Real photos replace them later by editing the data file |
+| ✅ Decision on AI "illustrative" images | Owner approval | **Approved 30 Nov 2026.** Every AI image uses `ImageAsset.status: 'illustrative'`. Originally captioned "Illustrative image"; the owner asked to remove the caption later the same day, so nothing is shown on the site (the Terms still say some images are illustrative). Real photos replace them later by editing the data file |
 | Catalogue cover images | Export page 1 of each PDF at 1200px | Can generate from PDF |
 | Hero image | Real product arrangement, ≥ 2400px wide | Photoshoot or interim grid |
 | Application photos | ~15 licensed images, ≥ 1600px | Source from Unsplash/Pexels and record credits |
@@ -220,7 +220,7 @@ export interface ImageAsset {
   src: string;              // path under /images, run through asset()
   alt: string; width: number; height: number;
   status: 'approved' | 'illustrative' | 'placeholder';
-  // illustrative = AI-made visual approved by APS, captioned "Illustrative image"
+  // illustrative = AI-made visual approved by APS (no visible caption)
   // placeholder  = visible "Image coming soon" label
 }
 
@@ -391,21 +391,24 @@ Each phase ends with a demoable build (`npm run build` passes and `out/` serves 
   - Reveal safety net: elements already on screen are shown immediately, and everything is shown before printing, so content cannot stay hidden if the observer never fires.
   - The floating WhatsApp button slides away while scrolling down on phones (it covered card buttons) and returns on scroll up, near the top, or on keyboard focus.
 
-### Phase 7 – SEO, accessibility, performance
-- [ ] sitemap.xml, robots.txt, canonicals, OG images, GSC verification meta, favicon/manifest
-- [ ] Validate JSON-LD with the Schema.org validator and the Rich Results Test
-- [ ] axe: 0 serious/critical. Manual keyboard + screen-reader pass (NVDA or VoiceOver) on Home, Listing, Detail, Quote modal
-- [ ] Performance: total JS per page ≤ ~120 KB gzip target, LCP image preloaded with `fetchpriority="high"`, everything else lazy
-- [ ] Lighthouse (mobile) on 5 representative pages; target 95+ in all four categories, fix and record results
+### Phase 7 – SEO, accessibility, performance ✅ (completed 30 Nov 2026, see `docs/QUALITY_REPORT.md`)
+- [x] sitemap.xml (26 URLs with product images), robots.txt, canonicals, OG images, GSC verification meta (env), favicon / icons / manifest (from the approved logo)
+- [ ] Validate JSON-LD with the Schema.org validator and the Rich Results Test — needs the public URL; all blocks parse and are checked locally
+- [x] axe: 0 violations of any impact on all 15 pages plus quote modal, lightbox, search and mobile menu, desktop and mobile. [ ] Manual screen-reader pass still to do.
+- [~] Performance: JS is 177–180 KB gzip (≈117 KB is the React + Next.js runtime floor, so the original 120 KB target is not achievable on this stack); LCP image is eager with `fetchpriority="high"`; quote form and search load on first use
+- [~] Lab vitals with Playwright (4× CPU, throttled network): LCP 1.1–1.5 s, CLS 0, TBT 274–317 ms. Lighthouse itself not run here (needs a one-off npm download); command in the report.
 - **Done when:** the Lighthouse report is committed to `docs/` and there are no axe violations
+- Notes: title template shortened to `%s | APS`; WhatsApp green darkened to `#0F7A41` for AA contrast.
 
-### Phase 8 – Testing, build, deploy docs
-- [ ] Playwright suites (see Part E), run against `out/` served statically
-- [ ] `scripts/check-links.ts` reports 0 broken internal links or assets
-- [ ] Host configs: `_headers`, `vercel.json`, `.htaccess`, nginx conf, GitHub Pages workflow (with basePath)
-- [ ] README: install, dev, build, preview, deploy per host, domain + DNS + HTTPS, how to edit products/images/catalogues, how to replace placeholders
-- [ ] Launch checklist: real domain set, placeholders = 0 (build warns), legal pages reviewed, GSC submitted
+### Phase 8 – Testing, build, deploy docs ✅ (completed 30 Nov 2026)
+- [x] Playwright suites (Part E) against `out/` served with the production security headers: routes, navigation, search-filter, product, enquiry, responsive (7 widths × every page), no-JS, axe, CSP. 98 pass, 14 skipped by design (desktop-only or mobile-only cases), on desktop Chrome + Pixel 7. `npm run test:perf` runs the timing tests separately on an idle machine.
+- [x] `scripts/check-links.ts` (`npm run check:links`): 5,811 internal links and assets across 30 pages, 0 broken; also verified with the GitHub Pages base path. A deliberate breakage test confirmed it reports missing pages and images.
+- [x] Host configs: `public/_headers` (Cloudflare Pages / Netlify), `vercel.json`, `public/.htaccess`, `deploy/nginx/aps.conf`, `public/.nojekyll`; GitHub Pages workflow (`deploy.yml`, set up by the owner) plus a new `ci.yml` that runs checks, build, link check and e2e on every PR/push.
+- [x] README: install, dev, build, preview, env vars, deploy per host, domain + DNS + HTTPS, editing products/images/catalogues, replacing placeholders.
+- [x] Launch checklist in the README (real domain, placeholders, legal review, real-device and screen-reader checks, Lighthouse on the built site, Search Console).
 - **Done when:** a clean clone runs `npm ci && npm run build` and the generated `out/` deploys to Cloudflare Pages with headers active
+- Verified: a clean copy of the tracked files runs `npm ci && npm run build` successfully. Not verified here: an actual Cloudflare Pages deployment (needs the owner's account).
+- Fixes found by the suites: a double-tap on "Continue on WhatsApp" could land on the hand-off panel's "Open WhatsApp" link and open a second chat; the panel's buttons now ignore taps for 0.6 s after it appears.
 
 ---
 

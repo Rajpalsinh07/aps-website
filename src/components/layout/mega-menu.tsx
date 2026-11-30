@@ -27,12 +27,7 @@ export function MegaMenuPanel({
             <section key={d.id} aria-labelledby={`mega-${d.id}`}>
               <div className="mb-4 flex items-end justify-between gap-4 border-b pb-3">
                 <div>
-                  <p
-                    className={cn(
-                      "eyebrow",
-                      d.accent === "navy" && "text-navy-700",
-                    )}
-                  >
+                  <p className={cn("eyebrow", d.accent === "navy" && "text-navy-700")}>
                     {d.tagline}
                   </p>
                   <h2 id={`mega-${d.id}`} className="mt-1 text-lg font-extrabold">

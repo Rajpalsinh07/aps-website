@@ -24,7 +24,8 @@ export function LegalPage({
             {!legalConfig.reviewed && (
               <p className="flex gap-3 rounded-lg border border-navy/15 bg-navy-50 p-4 text-sm text-navy">
                 <Info className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-                This document is being finalised and may be updated. For any question, please contact us.
+                This document is being finalised and may be updated. For any question, please
+                contact us.
               </p>
             )}
             {children}

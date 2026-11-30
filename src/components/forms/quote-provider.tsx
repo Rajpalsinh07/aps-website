@@ -43,7 +43,8 @@ export function QuoteProvider({
   const returnFocusTo = useRef<HTMLElement | null>(null);
 
   const open = useCallback((options?: { productId?: string }) => {
-    returnFocusTo.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    returnFocusTo.current =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
     setProductId(options?.productId);
     setFormKey((k) => k + 1);
     setIsOpen(true);
@@ -65,9 +66,12 @@ export function QuoteProvider({
           }}
         >
           <DialogHeader className="pr-10">
-            <DialogTitle className="font-heading text-xl font-extrabold text-navy">Request a Quote</DialogTitle>
+            <DialogTitle className="font-heading text-xl font-extrabold text-navy">
+              Request a Quote
+            </DialogTitle>
             <DialogDescription className="text-sm text-slate-text">
-              Tell us what you need. We&apos;ll prepare a WhatsApp message for you to send to our team.
+              Tell us what you need. We&apos;ll prepare a WhatsApp message for you to send to our
+              team.
             </DialogDescription>
           </DialogHeader>
           {isOpen && <QuoteForm key={formKey} products={products} defaultProductId={productId} />}

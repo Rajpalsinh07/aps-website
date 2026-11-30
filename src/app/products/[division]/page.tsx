@@ -57,7 +57,7 @@ export default async function DivisionPage({ params }: PageProps<"/products/[div
         ]}
         aside={
           <div className="rounded-xl bg-white p-5 shadow-overlay">
-            <AppImage image={division.logo} sizes="240px" showStatusCaption={false} className="h-24 w-56" />
+            <AppImage image={division.logo} sizes="240px" className="h-24 w-56" />
           </div>
         }
       >
@@ -88,7 +88,11 @@ export default async function DivisionPage({ params }: PageProps<"/products/[div
       </section>
 
       {catalogue && (
-        <section id="catalogue" className="section-y scroll-mt-28 bg-white" aria-labelledby="catalogue-heading">
+        <section
+          id="catalogue"
+          className="section-y scroll-mt-28 bg-white"
+          aria-labelledby="catalogue-heading"
+        >
           <div className="container-site grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:items-center">
             <div>
               <p className="eyebrow mb-3 flex items-center gap-3">

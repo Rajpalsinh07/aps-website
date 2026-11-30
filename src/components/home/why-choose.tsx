@@ -23,7 +23,9 @@ export function WhyChoose({ features }: { features: Feature[] }) {
               </span>
               <div>
                 <h3 className="text-lg font-bold">{f.title}</h3>
-                <p className="mt-1.5 text-[15px] leading-relaxed text-slate-text">{f.description}</p>
+                <p className="mt-1.5 text-[15px] leading-relaxed text-slate-text">
+                  {f.description}
+                </p>
               </div>
             </Reveal>
           ))}

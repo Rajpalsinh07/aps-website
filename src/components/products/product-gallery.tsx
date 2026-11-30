@@ -24,7 +24,13 @@ export interface GalleryImage {
   resolved: ResolvedImage | null;
 }
 
-export function ProductGallery({ images, productName }: { images: GalleryImage[]; productName: string }) {
+export function ProductGallery({
+  images,
+  productName,
+}: {
+  images: GalleryImage[];
+  productName: string;
+}) {
   const [index, setIndex] = useState(0);
   const [lightbox, setLightbox] = useState(false);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -61,8 +67,10 @@ export function ProductGallery({ images, productName }: { images: GalleryImage[]
         <div
           ref={trackRef}
           onScroll={onScroll}
-          className="flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="flex snap-x snap-mandatory [scrollbar-width:none] overflow-x-auto [&::-webkit-scrollbar]:hidden"
           aria-roledescription={multiple ? "carousel" : undefined}
+          // Focusable so keyboard users can scroll the images with the arrow keys.
+          tabIndex={multiple ? 0 : undefined}
           aria-label={multiple ? `${productName} images` : undefined}
         >
           {images.map((img, i) => (
@@ -75,16 +83,15 @@ export function ProductGallery({ images, productName }: { images: GalleryImage[]
               aria-hidden={multiple && i !== index ? true : undefined}
               inert={multiple && i !== index ? true : undefined}
             >
-              <Picture image={img} sizes="(min-width: 1024px) 560px, 100vw" priority={i === 0} className="p-6 sm:p-10" />
+              <Picture
+                image={img}
+                sizes="(min-width: 1024px) 560px, 100vw"
+                priority={i === 0}
+                className="p-6 sm:p-10"
+              />
             </div>
           ))}
         </div>
-
-        {current?.resolved?.status === "illustrative" && (
-          <span className="pointer-events-none absolute bottom-3 left-3 rounded-sm bg-white/90 px-1.5 py-0.5 text-[10px] leading-none font-medium text-slate-text shadow-card">
-            Illustrative image
-          </span>
-        )}
 
         {current?.resolved && (
           <button
@@ -143,7 +150,15 @@ export function ProductGallery({ images, productName }: { images: GalleryImage[]
   );
 }
 
-function StageArrow({ side, onClick, label }: { side: "left" | "right"; onClick: () => void; label: string }) {
+function StageArrow({
+  side,
+  onClick,
+  label,
+}: {
+  side: "left" | "right";
+  onClick: () => void;
+  label: string;
+}) {
   const Icon = side === "left" ? ChevronLeft : ChevronRight;
   return (
     <button
@@ -189,7 +204,10 @@ function Lightbox({
     setZoom(null);
   }
 
-  const step = useCallback((d: number) => onIndexChange((index + d + count) % count), [count, index, onIndexChange]);
+  const step = useCallback(
+    (d: number) => onIndexChange((index + d + count) % count),
+    [count, index, onIndexChange],
+  );
 
   useEffect(() => {
     if (!open || count < 2) return;
@@ -253,7 +271,11 @@ function Lightbox({
                   sizes="100vw"
                   className="size-full p-4 sm:p-8"
                   imgClassName="transition-transform duration-200 ease-(--ease-brand)"
-                  imgStyle={zoom ? { transform: "scale(2.2)", transformOrigin: `${zoom.x}% ${zoom.y}%` } : undefined}
+                  imgStyle={
+                    zoom
+                      ? { transform: "scale(2.2)", transformOrigin: `${zoom.x}% ${zoom.y}%` }
+                      : undefined
+                  }
                 />
                 <span
                   aria-hidden="true"
@@ -286,7 +308,11 @@ function Lightbox({
               </>
             )}
           </div>
-          {image && <p className="sr-only" aria-live="polite">{image.alt}</p>}
+          {image && (
+            <p className="sr-only" aria-live="polite">
+              {image.alt}
+            </p>
+          )}
         </DialogPrimitive.Content>
       </DialogPrimitive.Portal>
     </DialogPrimitive.Root>
@@ -316,10 +342,15 @@ function Picture({
       <div
         role={decorative ? undefined : "img"}
         aria-label={decorative ? undefined : `${image.alt} (image coming soon)`}
-        className={cn("flex size-full flex-col items-center justify-center gap-2 bg-navy-50 text-navy/60", className)}
+        className={cn(
+          "flex size-full flex-col items-center justify-center gap-2 bg-navy-50 text-navy/60",
+          className,
+        )}
       >
         <ImageOff className="size-6" aria-hidden="true" />
-        {!decorative && <span className="text-xs font-medium tracking-wide uppercase">Image coming soon</span>}
+        {!decorative && (
+          <span className="text-xs font-medium tracking-wide uppercase">Image coming soon</span>
+        )}
       </div>
     );
   }

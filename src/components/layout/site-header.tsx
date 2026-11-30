@@ -8,12 +8,20 @@ import { useEffect, useState } from "react";
 import { QuoteButton } from "@/components/forms/quote-button";
 import { MegaMenuPanel } from "@/components/layout/mega-menu";
 import { MobileNav } from "@/components/layout/mobile-nav";
-import { ProductSearch } from "@/components/layout/product-search";
 import { Button } from "@/components/ui/button";
+import dynamic from "next/dynamic";
 import { mainNav } from "@/config/navigation";
 import type { NavigationData } from "@/lib/data/navigation";
 import { isActivePath } from "@/lib/paths";
 import { cn } from "@/lib/utils";
+
+// cmdk + the search index load on first use (Ctrl/⌘ K or the search button).
+const ProductSearch = dynamic(
+  () => import("@/components/layout/product-search").then((m) => m.ProductSearch),
+  {
+    ssr: false,
+  },
+);
 
 const linkBase =
   "relative inline-flex h-11 items-center px-2.5 font-heading text-[14px] font-semibold whitespace-nowrap text-charcoal transition-colors hover:text-navy xl:px-3 xl:text-[15px] after:absolute after:inset-x-2.5 xl:after:inset-x-3 after:-bottom-px after:h-0.5 after:origin-left after:scale-x-0 after:bg-brand-red after:transition-transform after:duration-200 hover:after:scale-x-100 data-[active=true]:text-navy data-[active=true]:after:scale-x-100";
@@ -26,6 +34,9 @@ export function SiteHeader({ nav, brand }: { nav: NavigationData; brand: React.R
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  // Mount the search (and download cmdk) only after it is first opened.
+  const [searchUsed, setSearchUsed] = useState(false);
+  if (searchOpen && !searchUsed) setSearchUsed(true);
   const [menuValue, setMenuValue] = useState("");
 
   useEffect(() => {
@@ -79,7 +90,10 @@ export function SiteHeader({ nav, brand }: { nav: NavigationData; brand: React.R
                 <NM.Item key={item.href} value="products">
                   <NM.Trigger
                     data-active={isActivePath(pathname, item.href)}
-                    className={cn(linkBase, "group gap-1 data-[state=open]:text-navy data-[state=open]:after:scale-x-100")}
+                    className={cn(
+                      linkBase,
+                      "group gap-1 data-[state=open]:text-navy data-[state=open]:after:scale-x-100",
+                    )}
                   >
                     {item.label}
                     <ChevronDown
@@ -126,7 +140,9 @@ export function SiteHeader({ nav, brand }: { nav: NavigationData; brand: React.R
         </div>
       </div>
 
-      <ProductSearch open={searchOpen} onOpenChange={setSearchOpen} products={nav.products} />
+      {searchUsed && (
+        <ProductSearch open={searchOpen} onOpenChange={setSearchOpen} products={nav.products} />
+      )}
     </header>
   );
 }

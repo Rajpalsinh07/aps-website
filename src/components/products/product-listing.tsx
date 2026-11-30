@@ -58,7 +58,11 @@ function readState(params: URLSearchParams, props: ListingProps): ListingState {
   )
     ? category
     : null;
-  return { q: (params.get("q") ?? "").slice(0, 80), division: validDivision, category: validCategory };
+  return {
+    q: (params.get("q") ?? "").slice(0, 80),
+    division: validDivision,
+    category: validCategory,
+  };
 }
 
 function writeUrl(state: ListingState) {
@@ -99,7 +103,9 @@ export function ProductListing({
     if (syncUrl) writeUrl(next);
   };
 
-  const visibleCategories = categories.filter((c) => !state.division || c.divisionId === state.division);
+  const visibleCategories = categories.filter(
+    (c) => !state.division || c.divisionId === state.division,
+  );
 
   const results = useMemo(() => {
     const filtered = items.filter(
@@ -178,7 +184,8 @@ export function ProductListing({
         <p role="status" aria-live="polite" className="text-sm text-slate-text">
           {filtered ? (
             <>
-              Showing <strong className="text-charcoal">{results.length}</strong> of {items.length} {label}
+              Showing <strong className="text-charcoal">{results.length}</strong> of {items.length}{" "}
+              {label}
             </>
           ) : (
             <>
@@ -194,7 +201,10 @@ export function ProductListing({
       </div>
 
       {results.length > 0 ? (
-        <ul aria-labelledby={headingId} className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <ul
+          aria-labelledby={headingId}
+          className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+        >
           {results.map((p) => (
             <li key={p.id}>{p.card}</li>
           ))}
@@ -206,9 +216,10 @@ export function ProductListing({
           <p className="mt-2 max-w-md text-slate-text">
             {state.q.trim() ? (
               <>
-                Nothing found for “<span className="font-semibold text-charcoal">{state.q.trim()}</span>”
-                {state.category || state.division ? " with the selected filters" : ""}. Try a shorter word such as
-                “tape”, “film” or “conduit”, or tell us what you need.
+                Nothing found for “
+                <span className="font-semibold text-charcoal">{state.q.trim()}</span>”
+                {state.category || state.division ? " with the selected filters" : ""}. Try a
+                shorter word such as “tape”, “film” or “conduit”, or tell us what you need.
               </>
             ) : (
               "Try another category, or tell us what you need."
@@ -248,11 +259,19 @@ function ChipGroup({
     );
   return (
     <div role="group" aria-label={label} className="flex min-w-0 items-center gap-3">
-      <span className="hidden w-20 shrink-0 text-xs font-bold tracking-wider text-slate-text uppercase md:block" aria-hidden="true">
+      <span
+        className="hidden w-20 shrink-0 text-xs font-bold tracking-wider text-slate-text uppercase md:block"
+        aria-hidden="true"
+      >
         {label}
       </span>
-      <div className="-mx-1 flex min-w-0 gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:thin] md:flex-wrap md:overflow-visible md:pb-0">
-        <button type="button" aria-pressed={value === null} onClick={() => onChange(null)} className={chip(value === null)}>
+      <div className="-mx-1 flex min-w-0 [scrollbar-width:thin] gap-2 overflow-x-auto px-1 pb-1 md:flex-wrap md:overflow-visible md:pb-0">
+        <button
+          type="button"
+          aria-pressed={value === null}
+          onClick={() => onChange(null)}
+          className={chip(value === null)}
+        >
           {allLabel}
         </button>
         {options.map((o) => (

@@ -14,7 +14,6 @@ export function BrandLogos({ divisions }: { divisions: Division[] }) {
           image={enterprises.logo}
           sizes="140px"
           priority
-          showStatusCaption={false}
           className="h-11 w-[116px] lg:h-12 lg:w-[126px]"
         />
       )}
@@ -25,7 +24,6 @@ export function BrandLogos({ divisions }: { divisions: Division[] }) {
             image={industries.logo}
             sizes="110px"
             priority
-            showStatusCaption={false}
             className="hidden h-12 w-[104px] xl:block"
           />
         </>

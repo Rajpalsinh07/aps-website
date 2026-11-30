@@ -1,0 +1,54 @@
+name: CI
+
+# Runs on every pull request and on pushes to main. Deployment stays in
+# deploy.yml; this workflow only checks that the site builds and works.
+on:
+  pull_request:
+  push:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - run: npm ci
+
+      # Data validation, types, lint, unit tests
+      - run: npm run check
+
+      - name: Build
+        run: npm run build
+
+      - name: Internal links and assets
+        run: npm run check:links
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: End-to-end tests (routes, navigation, filters, product, enquiry, responsive, no-JS, axe, CSP)
+        run: npm run test:e2e
+
+      - name: Upload Playwright report on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7

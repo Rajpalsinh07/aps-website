@@ -26,7 +26,7 @@
   --color-slate-text: #5b6472;
   --color-surface: #f4f6f8;
   --color-line: #e2e6eb;
-  --color-whatsapp: #128c4b;
+  --color-whatsapp: #0f7a41; /* 5.4:1 with white text (WhatsApp’s own #128c4b is 4.3:1, below AA) */
 
   /* Typography */
   --font-heading: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
@@ -191,11 +191,7 @@
   /* Brand device: angled tape strip used as a section accent */
   .tape-strip {
     @apply relative inline-block h-1.5 w-16 overflow-hidden rounded-[1px];
-    background: linear-gradient(
-      90deg,
-      var(--color-brand-red) 0 60%,
-      var(--color-navy) 60% 100%
-    );
+    background: linear-gradient(90deg, var(--color-brand-red) 0 60%, var(--color-navy) 60% 100%);
     transform: skewX(-20deg);
   }
 }
