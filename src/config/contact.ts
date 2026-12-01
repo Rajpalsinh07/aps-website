@@ -33,15 +33,8 @@ export const contactConfig = {
   },
   /** Short form for the top bar. */
   locationShort: "Ahmedabad, Gujarat, India",
-  /**
-   * Google Maps search link built from the address. Replace with the official
-   * place URL once APS confirms its Google Business Profile.
-   */
-  mapsUrl:
-    "https://www.google.com/maps/search/?api=1&query=" +
-    encodeURIComponent(
-      "3-H, Part-1, Amarnath Estate, Dehgam Road, Nava Naroda, Ahmedabad 382330, Gujarat, India",
-    ),
+  /** Official Google Maps place link for APS (used by every "Get directions" link and JSON-LD `hasMap`). */
+  mapsUrl: "https://maps.app.goo.gl/JPL2AdJiRKg926Q1A",
   /** Optional, not yet confirmed. Leave empty to hide. */
   email: "" as string,
   /** Optional, not yet confirmed. Leave empty to hide. e.g. "Mo-Sa 09:30-18:30" */
