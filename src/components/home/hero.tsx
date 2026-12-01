@@ -3,7 +3,7 @@ import Link from "next/link";
 import { QuoteButton } from "@/components/forms/quote-button";
 import { AppImage } from "@/components/shared/app-image";
 import { Button } from "@/components/ui/button";
-import type { Division, Product } from "@/types";
+import type { Product } from "@/types";
 
 /**
  * Homepage hero. The right-hand "product stage" arranges real APS product
@@ -11,7 +11,7 @@ import type { Division, Product } from "@/types";
  * Entrance motion is CSS-only (transform, no opacity:0), so the LCP image and
  * headline paint immediately even without JavaScript.
  */
-export function Hero({ divisions, stage }: { divisions: Division[]; stage: Product[] }) {
+export function Hero({ stage }: { stage: Product[] }) {
   const [main, ...rest] = stage;
   return (
     <section className="relative overflow-hidden bg-surface" aria-labelledby="hero-heading">
@@ -44,30 +44,6 @@ export function Hero({ divisions, stage }: { divisions: Division[]; stage: Produ
             </Button>
             <QuoteButton size="lg" variant="secondary" />
           </div>
-
-          <ul className="mt-10 grid max-w-xl gap-3 max-sm:pr-16 sm:grid-cols-2" aria-label="Our divisions">
-            {divisions.map((d) => (
-              <li key={d.id}>
-                <Link
-                  href={`/products/${d.id}/`}
-                  className="group flex h-full items-center gap-3 rounded-lg border bg-white px-4 py-3 shadow-card transition-colors hover:border-navy/25"
-                >
-                  <span
-                    aria-hidden="true"
-                    className={`h-9 w-1 shrink-0 rounded-full ${d.accent === "red" ? "bg-brand-red" : "bg-navy"}`}
-                  />
-                  <span className="min-w-0">
-                    <span className="block font-heading text-sm font-bold text-navy">{d.name}</span>
-                    <span className="block text-xs text-slate-text">{d.tagline}</span>
-                  </span>
-                  <ArrowRight
-                    className="ml-auto size-4 shrink-0 text-navy transition-transform group-hover:translate-x-0.5"
-                    aria-hidden="true"
-                  />
-                </Link>
-              </li>
-            ))}
-          </ul>
         </div>
 
         {/* Product stage */}

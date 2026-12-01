@@ -52,7 +52,7 @@ export default async function HomePage() {
 
   return (
     <main id="main-content" className="flex-1">
-      <Hero divisions={divisions} stage={stage.filter((p): p is Product => Boolean(p))} />
+      <Hero stage={stage.filter((p): p is Product => Boolean(p))} />
       <DivisionCards divisions={divisions} categories={categories} />
       <FeaturedProducts products={featured} divisions={divisions} />
       <AboutIntro
