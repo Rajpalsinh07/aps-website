@@ -14,6 +14,16 @@ const phone = z
   .min(1, "Please enter your phone number")
   .refine(isValidIndianPhone, "Enter a valid 10-digit Indian phone number");
 
+/**
+ * Quote and contact forms hand off to WhatsApp, which already shows APS the
+ * sender's number, so a phone number there is optional (still validated if given).
+ * The dealer form keeps it required.
+ */
+const optionalPhone = z
+  .string()
+  .trim()
+  .refine((v) => v === "" || isValidIndianPhone(v), "Enter a valid 10-digit Indian phone number");
+
 const optionalText = (max: number) => z.string().trim().max(max, `Maximum ${max} characters`).optional().or(z.literal(""));
 
 export const quantityUnits = ["Rolls", "Boxes", "Cartons", "Pieces", "Metres", "Other"] as const;
@@ -21,7 +31,7 @@ export const quantityUnits = ["Rolls", "Boxes", "Cartons", "Pieces", "Metres", "
 export const quoteFormSchema = z.object({
   name,
   company: optionalText(100),
-  phone,
+  phone: optionalPhone,
   product: z.string().trim().min(1, "Please choose a product"),
   quantity: z
     .string()
@@ -54,7 +64,7 @@ export type DealerFormValues = z.infer<typeof dealerFormSchema>;
 export const contactFormSchema = z.object({
   name,
   company: optionalText(100),
-  phone,
+  phone: optionalPhone,
   division: z.enum(divisionOptions, { message: "Please choose a division" }),
   product: optionalText(100),
   message: z.string().trim().min(5, "Please enter a short message").max(800),

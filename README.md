@@ -91,7 +91,7 @@ assets-source/   raw inputs (ChatGPT images, catalogue PDFs)
 
 ## Enquiries
 
-There is no backend. Request a Quote, dealer and contact forms validate on the client, then open WhatsApp (`wa.me`) with a pre-filled, URL-encoded message. Visitors are told clearly that they must press **Send** in WhatsApp; nothing is stored. Copy-message and Call fallbacks cover devices without WhatsApp. The WhatsApp number is `contactConfig.whatsapp.number`.
+There is no backend. Get a Quote, dealer and contact forms validate on the client, then open WhatsApp (`wa.me`) with a pre-filled, URL-encoded message. Visitors are told clearly that they must press **Send** in WhatsApp; nothing is stored. Copy-message and Call fallbacks cover devices without WhatsApp. The WhatsApp number is `contactConfig.whatsapp.number`.
 
 ## Deployment
 

@@ -56,3 +56,14 @@ describe("form edge cases", () => {
     expect(msg).toContain("Division: APS Industries");
   });
 });
+
+describe("optional phone on quote and contact forms", () => {
+  const base = { name: "Asha", product: "Masking Tape", unit: "Rolls" };
+  it("accepts an empty phone but rejects an invalid one", async () => {
+    const { quoteFormSchema, dealerFormSchema } = await import("@/lib/schemas/forms");
+    expect(quoteFormSchema.safeParse({ ...base, phone: "" }).success).toBe(true);
+    expect(quoteFormSchema.safeParse({ ...base, phone: "123" }).success).toBe(false);
+    // The dealer form still requires it.
+    expect(dealerFormSchema.shape.phone.safeParse("").success).toBe(false);
+  });
+});

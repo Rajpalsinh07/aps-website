@@ -28,7 +28,7 @@ const linkBase =
 
 /**
  * Sticky main header: logos, primary navigation with a Products mega menu,
- * product search, Request a Quote, and the mobile menu below `lg`.
+ * product search, Get a Quote, and the mobile menu below `lg`.
  */
 export function SiteHeader({ nav, brand }: { nav: NavigationData; brand: React.ReactNode }) {
   const pathname = usePathname();

@@ -62,7 +62,7 @@ export default async function DivisionPage({ params }: PageProps<"/products/[div
         }
       >
         <div className="flex flex-wrap gap-3">
-          <QuoteButton>Request a Quote</QuoteButton>
+          <QuoteButton />
           {catalogue && (
             <Button asChild variant="outlineOnDark">
               <a href="#catalogue">Product catalogue</a>

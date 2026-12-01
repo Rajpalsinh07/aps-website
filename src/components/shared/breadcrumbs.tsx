@@ -1,4 +1,4 @@
-import { ChevronRight, House } from "lucide-react";
+import { ChevronLeft, ChevronRight, House } from "lucide-react";
 import Link from "next/link";
 import { JsonLd } from "@/components/shared/json-ld";
 import { breadcrumbJsonLd } from "@/lib/seo/jsonld";
@@ -9,7 +9,11 @@ export interface Crumb {
   href: string;
 }
 
-/** Visible breadcrumb trail + BreadcrumbList JSON-LD. "Home" is added automatically. */
+/**
+ * Visible breadcrumb trail + BreadcrumbList JSON-LD. "Home" is added automatically.
+ * On phones the full trail wraps onto two lines, so it collapses to a single
+ * "‹ Parent" back link; the full trail shows from `sm` up.
+ */
 export function Breadcrumbs({
   items,
   className,
@@ -20,11 +24,25 @@ export function Breadcrumbs({
   tone?: "light" | "dark";
 }) {
   const trail: Crumb[] = [{ name: "Home", href: "/" }, ...items];
+  const parent = trail[trail.length - 2];
   return (
     <nav aria-label="Breadcrumb" className={cn("text-sm", className)}>
+      {parent && (
+        <Link
+          href={parent.href}
+          className={cn(
+            "-my-2 inline-flex min-h-11 items-center gap-1 font-medium underline-offset-4 hover:underline sm:hidden",
+            tone === "dark" ? "text-white/85 hover:text-white" : "text-slate-text hover:text-navy",
+          )}
+        >
+          <ChevronLeft className="size-4" aria-hidden="true" />
+          <span className="sr-only">Back to </span>
+          {parent.name}
+        </Link>
+      )}
       <ol
         className={cn(
-          "flex flex-wrap items-center gap-1.5",
+          "hidden flex-wrap items-center gap-1.5 sm:flex",
           tone === "dark" ? "text-white/75" : "text-slate-text",
         )}
       >

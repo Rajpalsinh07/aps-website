@@ -9,7 +9,7 @@ type ButtonProps = React.ComponentProps<typeof Button>;
 /** Opens the site-wide quote modal, optionally pre-selecting a product. */
 export function QuoteButton({
   productId,
-  children = "Request a Quote",
+  children = "Get a Quote",
   icon = true,
   ...props
 }: Omit<ButtonProps, "onClick" | "asChild"> & { productId?: string; icon?: boolean }) {

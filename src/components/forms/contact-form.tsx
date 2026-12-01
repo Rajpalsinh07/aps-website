@@ -70,9 +70,8 @@ export function ContactForm() {
         <FormField
           id={id("phone")}
           label="Phone number"
-          required
           error={err("phone")}
-          hint="10-digit mobile or landline number"
+          hint="Only if you want a call on a number other than your WhatsApp"
         >
           <Input
             type="tel"
@@ -81,7 +80,7 @@ export function ContactForm() {
             placeholder="98765 43210"
             maxLength={20}
             {...register("phone")}
-            {...fieldAria(id("phone"), err("phone"), "10-digit mobile or landline number")}
+            {...fieldAria(id("phone"), err("phone"), "Only if you want a call on a number other than your WhatsApp")}
           />
         </FormField>
         <FormField id={id("division")} label="Division" required error={err("division")}>
@@ -127,7 +126,7 @@ export function ContactForm() {
         className="h-auto min-h-12 py-2.5 whitespace-normal sm:justify-self-start"
       >
         <MessageCircle aria-hidden="true" />
-        Send message on WhatsApp
+        Continue on WhatsApp
       </Button>
     </form>
   );

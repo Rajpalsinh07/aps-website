@@ -2,6 +2,7 @@ import { ArrowRight, Check, Download, MessageCircle, Phone } from "lucide-react"
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { QuoteButton } from "@/components/forms/quote-button";
+import { EnquiryBar } from "@/components/products/enquiry-bar";
 import { ProductCard } from "@/components/products/product-card";
 import { type GalleryImage, ProductGallery } from "@/components/products/product-gallery";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
@@ -130,9 +131,9 @@ export default async function ProductPage({ params }: PageProps<"/products/[divi
                 </dl>
               )}
 
-              <div className="mt-8 grid gap-3 sm:flex sm:flex-wrap">
+              <div id="product-actions" className="mt-8 grid gap-3 sm:flex sm:flex-wrap">
                 <QuoteButton productId={product.id} size="lg">
-                  Request a Quote
+                  Get a Quote
                 </QuoteButton>
                 <Button asChild variant="whatsapp" size="lg">
                   <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
@@ -291,7 +292,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[divi
                 Tell us what you need and our team will confirm availability, packing and pricing.
               </p>
               <QuoteButton productId={product.id} className="mt-5 w-full sm:w-auto">
-                Enquire about this product
+                Get a Quote
               </QuoteButton>
             </div>
           </div>
@@ -325,14 +326,10 @@ export default async function ProductPage({ params }: PageProps<"/products/[divi
       )}
 
       {/* Mobile enquiry bar */}
-      <div
-        data-enquiry-bar
-        className="fixed inset-x-0 bottom-0 z-40 border-t bg-white/95 px-3 py-2.5 shadow-overlay backdrop-blur lg:hidden print:hidden"
-        style={{ paddingBottom: "max(0.625rem, env(safe-area-inset-bottom))" }}
-      >
+      <EnquiryBar>
         <div className="mx-auto flex max-w-xl gap-2">
           <QuoteButton productId={product.id} className="flex-1" icon={false}>
-            Request Quote
+            Get a Quote
           </QuoteButton>
           <Button asChild variant="whatsapp" size="icon" className="size-11">
             <a
@@ -353,7 +350,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[divi
             </a>
           </Button>
         </div>
-      </div>
+      </EnquiryBar>
 
       <JsonLd data={productJsonLd(product, division, category?.name ?? "")} />
     </main>

@@ -24,7 +24,7 @@ interface QuoteContextValue {
 const QuoteContext = createContext<QuoteContextValue | null>(null);
 
 /**
- * Single, site-wide Request a Quote modal. Mounted once in the root layout;
+ * Single, site-wide "Get a Quote" modal. Mounted once in the root layout;
  * any component can open it with `useQuote().open({ productId })`.
  */
 export function QuoteProvider({
@@ -67,7 +67,7 @@ export function QuoteProvider({
         >
           <DialogHeader className="pr-10">
             <DialogTitle className="font-heading text-xl font-extrabold text-navy">
-              Request a Quote
+              Get a Quote
             </DialogTitle>
             <DialogDescription className="text-sm text-slate-text">
               Tell us what you need. We&apos;ll prepare a WhatsApp message for you to send to our

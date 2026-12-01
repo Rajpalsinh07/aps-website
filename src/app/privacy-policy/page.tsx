@@ -30,7 +30,7 @@ export default function PrivacyPolicyPage() {
       <ul>
         <li>This website has no user accounts and no login.</li>
         <li>
-          The enquiry forms (Request a Quote, Become a Dealer and Contact) do <strong>not</strong>{" "}
+          The enquiry forms (Get a Quote, Become a Dealer and Contact) do <strong>not</strong>{" "}
           send your details to any server operated by APS and do not store them on this website.
         </li>
         <li>

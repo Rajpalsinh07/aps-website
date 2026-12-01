@@ -154,9 +154,8 @@ export function QuoteForm({
       <FormField
         id={id("phone")}
         label="Phone number"
-        required
         error={errors.phone?.message}
-        hint="10-digit mobile or landline number"
+        hint="Only if you want a call on a number other than your WhatsApp"
       >
         <Input
           type="tel"
@@ -165,7 +164,7 @@ export function QuoteForm({
           placeholder="98765 43210"
           maxLength={20}
           {...register("phone")}
-          {...fieldAria(id("phone"), errors.phone?.message, "10-digit mobile or landline number")}
+          {...fieldAria(id("phone"), errors.phone?.message, "Only if you want a call on a number other than your WhatsApp")}
         />
       </FormField>
 

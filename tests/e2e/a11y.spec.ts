@@ -44,7 +44,7 @@ for (const path of PAGES) {
 test("axe: quote modal open", async ({ page }) => {
   await settle(page);
   await page.goto("/products/aps-enterprises/masking-tape/");
-  await page.getByRole("button", { name: "Request a Quote" }).first().click();
+  await page.getByRole("button", { name: "Get a Quote" }).first().click();
   await expect(page.getByRole("dialog")).toBeVisible();
   const { violations } = await scan(page).include('[role="dialog"]').analyze();
   expect(violations, report(violations)).toEqual([]);

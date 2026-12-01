@@ -1,4 +1,4 @@
-import { MapPin, MessageCircle, Navigation, Phone } from "lucide-react";
+import { ChevronDown, MapPin, MessageCircle, Navigation, Phone } from "lucide-react";
 import Link from "next/link";
 import { AppImage } from "@/components/shared/app-image";
 import { contactConfig, fullAddress } from "@/config/contact";
@@ -93,27 +93,55 @@ export async function SiteFooter() {
           )}
         </div>
 
-        {/* Product columns */}
-        {divisions.map((d) => (
-          <nav key={d.id} aria-label={`${d.name} products`}>
-            <p className={heading}>
-              <Link href={`/products/${d.id}/`} className="underline-offset-4 hover:underline">
-                {d.name}
-              </Link>
-            </p>
-            <ul className="grid gap-2.5">
-              {products
-                .filter((p) => p.division === d.id)
-                .map((p) => (
-                  <li key={p.id}>
-                    <Link href={productPath(p)} className={link}>
-                      {p.name.replace(/^APS /, "")}
+        {/* Product columns. Phones: two tap-to-open lists (they were ~1 screen
+            tall); from md up the wrapper dissolves into the footer grid. */}
+        <div className="-my-4 divide-y divide-white/15 border-y border-white/15 md:contents">
+          {divisions.map((d) => {
+            const list = (
+              <ul className="grid gap-2.5">
+                {products
+                  .filter((p) => p.division === d.id)
+                  .map((p) => (
+                    <li key={p.id}>
+                      <Link href={productPath(p)} className={link}>
+                        {p.name.replace(/^APS /, "")}
+                      </Link>
+                    </li>
+                  ))}
+              </ul>
+            );
+            return (
+              <nav key={d.id} aria-label={`${d.name} products`}>
+                <details className="group md:hidden">
+                  <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between font-heading text-sm font-bold tracking-wider text-white uppercase [&::-webkit-details-marker]:hidden">
+                    {d.name}
+                    <ChevronDown
+                      className="size-5 text-white/70 transition-transform group-open:rotate-180"
+                      aria-hidden="true"
+                    />
+                  </summary>
+                  <div className="pb-5">
+                    <Link
+                      href={`/products/${d.id}/`}
+                      className={`${link} mb-3 inline-block font-semibold text-white`}
+                    >
+                      All {d.name} products
                     </Link>
-                  </li>
-                ))}
-            </ul>
-          </nav>
-        ))}
+                    {list}
+                  </div>
+                </details>
+                <div className="hidden md:block">
+                  <p className={heading}>
+                    <Link href={`/products/${d.id}/`} className="underline-offset-4 hover:underline">
+                      {d.name}
+                    </Link>
+                  </p>
+                  {list}
+                </div>
+              </nav>
+            );
+          })}
+        </div>
 
         {/* Quick links (catalogues are one of them) */}
         <div className="grid content-start gap-10">

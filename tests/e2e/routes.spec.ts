@@ -46,7 +46,7 @@ test("no Content-Security-Policy violations on any page", async ({ page }) => {
   for (const p of sitemapPaths()) await page.goto(p, { waitUntil: "networkidle" });
   // Interactive paths that lazy-load code.
   await page.goto("/products/aps-enterprises/bopp-packing-tape/");
-  await page.getByRole("main").getByRole("button", { name: "Request a Quote" }).first().click();
+  await page.getByRole("main").getByRole("button", { name: "Get a Quote" }).first().click();
   await expect(page.getByRole("dialog").getByLabel("Your name")).toBeVisible();
   expect(violations).toEqual([]);
 });

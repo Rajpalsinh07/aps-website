@@ -7,11 +7,12 @@ test.beforeEach(async ({ page }) => {
 
 test("quote modal shows validation errors and opens nothing", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "Request a Quote" }).first().click();
+  await page.getByRole("button", { name: "Get a Quote" }).first().click();
   const dialog = page.getByRole("dialog");
   await dialog.getByRole("button", { name: "Continue on WhatsApp" }).click();
   await expect(dialog.getByText("Please enter your name")).toBeVisible();
-  await expect(dialog.getByText("Please enter your phone number")).toBeVisible();
+  // Phone is optional (WhatsApp shows the number) but still validated if given.
+  await expect(dialog.getByText("Please enter your phone number")).toHaveCount(0);
   await dialog.getByLabel("Phone number").fill("12345");
   await dialog.getByLabel("Your name").click();
   await expect(dialog.getByText("Enter a valid 10-digit Indian phone number")).toBeVisible();
@@ -21,7 +22,7 @@ test("quote modal shows validation errors and opens nothing", async ({ page }) =
 test("quote from a product page: preselected product and the exact WhatsApp message", async ({ page }) => {
   await page.goto("/products/aps-enterprises/masking-tape/");
   // The product's own button (the header has a general one too).
-  await page.getByRole("main").getByRole("button", { name: "Request a Quote" }).first().click();
+  await page.getByRole("main").getByRole("button", { name: "Get a Quote" }).first().click();
   const dialog = page.getByRole("dialog");
   await expect(dialog.getByLabel("Product")).toHaveValue("APS Masking Tape");
   await dialog.getByLabel("Required quantity").fill("100");
@@ -56,7 +57,7 @@ test("quote from a product page: preselected product and the exact WhatsApp mess
 
 test("double-clicking Continue opens WhatsApp only once", async ({ page }) => {
   await page.goto("/products/aps-enterprises/masking-tape/");
-  await page.getByRole("main").getByRole("button", { name: "Request a Quote" }).first().click();
+  await page.getByRole("main").getByRole("button", { name: "Get a Quote" }).first().click();
   const dialog = page.getByRole("dialog");
   await dialog.getByLabel("Your name").fill("Customer Name");
   await dialog.getByLabel("Phone number").fill("9876543210");
@@ -69,7 +70,7 @@ test("double-clicking Continue opens WhatsApp only once", async ({ page }) => {
 
 test("electrical products default the unit to Pieces", async ({ page }) => {
   await page.goto("/products/aps-industries/gang-box/");
-  await page.getByRole("main").getByRole("button", { name: "Request a Quote" }).first().click();
+  await page.getByRole("main").getByRole("button", { name: "Get a Quote" }).first().click();
   await expect(page.getByRole("dialog").getByLabel("Unit")).toHaveValue("Pieces");
 });
 
@@ -94,13 +95,13 @@ test("dealer form builds the dealer message, including Gujarati text", async ({ 
 test("contact form requires a division and a message", async ({ page }) => {
   await page.goto("/contact/");
   const form = page.locator("main form");
-  await form.getByRole("button", { name: /Send message/ }).click();
+  await form.getByRole("button", { name: "Continue on WhatsApp" }).click();
   await expect(form.getByText("Please choose a division")).toBeVisible();
   await expect(form.getByText("Please enter a short message")).toBeVisible();
   await form.getByLabel("Your name").fill("Asha");
   await form.getByLabel("Phone number").fill("9876543210");
   await form.getByLabel("Division").selectOption("APS Industries");
   await form.getByLabel("Message").fill("Need 500 gang boxes");
-  await form.getByRole("button", { name: /Send message/ }).click();
+  await form.getByRole("button", { name: "Continue on WhatsApp" }).click();
   expect(whatsappText((await openedUrls(page))[0]!)).toContain("Division: APS Industries");
 });
