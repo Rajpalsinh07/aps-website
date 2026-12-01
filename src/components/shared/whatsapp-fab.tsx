@@ -3,6 +3,7 @@
 import { MessageCircle } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
+import { useI18n } from "@/i18n/client";
 import { cn } from "@/lib/utils";
 import { buildContextMessage, buildWhatsAppUrl } from "@/lib/whatsapp";
 
@@ -16,6 +17,7 @@ import { buildContextMessage, buildWhatsAppUrl } from "@/lib/whatsapp";
  */
 export function WhatsAppFab({ productNames }: { productNames: Record<string, string> }) {
   const pathname = usePathname();
+  const { t } = useI18n();
   const [hidden, setHidden] = useState(false);
 
   const href = useMemo(() => {
@@ -51,7 +53,7 @@ export function WhatsAppFab({ productNames }: { productNames: Record<string, str
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Chat with APS on WhatsApp (opens in a new tab)"
+      aria-label={t.whatsapp.fabLabel}
       data-whatsapp-fab
       className={cn(
         "group fixed right-4 bottom-4 z-40 inline-flex size-14 items-center justify-center rounded-full bg-whatsapp text-white shadow-overlay transition-[transform,opacity] duration-200 ease-(--ease-brand) hover:scale-105 focus-visible:scale-105 sm:right-6 sm:bottom-6 print:hidden",

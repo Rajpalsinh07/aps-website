@@ -6,6 +6,7 @@ import {
   ProductListing,
   ProductListingFromUrl,
 } from "@/components/products/product-listing";
+import type { Locale } from "@/i18n/config";
 import type { Category, Division, Product } from "@/types";
 
 /**
@@ -19,12 +20,14 @@ export function ProductCatalog({
   categories,
   showDivisionFilter = false,
   label,
+  locale = "en",
 }: {
   products: Product[];
   divisions: Division[];
   categories: Category[];
   showDivisionFilter?: boolean;
   label?: string;
+  locale?: Locale;
 }) {
   const division = (id: string) => divisions.find((d) => d.id === id)!;
   const items: ListingItem[] = products.map((p, i) => ({
@@ -43,6 +46,7 @@ export function ProductCatalog({
         accent={division(p.division).accent}
         headingLevel="h3"
         priority={i < 2}
+        locale={locale}
       />
     ),
   }));

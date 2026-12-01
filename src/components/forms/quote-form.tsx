@@ -5,12 +5,15 @@ import { MessageCircle } from "lucide-react";
 import { useEffect, useId } from "react";
 import { useForm } from "react-hook-form";
 import { FormField, NativeSelect, fieldAria } from "@/components/forms/form-field";
+import { FormNote } from "@/components/forms/form-note";
 import { useWhatsAppHandoff } from "@/components/forms/use-whatsapp-handoff";
 import { WhatsAppHandoff } from "@/components/forms/whatsapp-handoff";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { type QuoteFormValues, quantityUnits, quoteFormSchema } from "@/lib/schemas/forms";
+import { useI18n } from "@/i18n/client";
+import { errorText } from "@/i18n/errors";
 import { buildQuoteMessage } from "@/lib/whatsapp";
 
 export interface QuoteProductOption {
@@ -34,6 +37,9 @@ export function QuoteForm({
   defaultProductId?: string;
 }) {
   const uid = useId();
+  const { t } = useI18n();
+  const f = t.form;
+  const e = (code?: string) => errorText(t, code);
   const id = (name: string) => `${uid}-${name}`;
   const selected = products.find((p) => p.id === defaultProductId);
   const defaultProduct = selected?.name ?? GENERAL_ENQUIRY;
@@ -87,20 +93,20 @@ export function QuoteForm({
       className="grid gap-4"
       aria-describedby={id("note")}
     >
-      <FormField id={id("product")} label="Product" required error={errors.product?.message}>
+      <FormField id={id("product")} label={f.product} required error={e(errors.product?.message)}>
         <NativeSelect
           {...register("product")}
-          {...fieldAria(id("product"), errors.product?.message)}
+          {...fieldAria(id("product"), e(errors.product?.message))}
         >
-          <option value={GENERAL_ENQUIRY}>General enquiry / multiple products</option>
-          <optgroup label="APS Enterprises – Adhesive Tapes & Packaging">
+          <option value={GENERAL_ENQUIRY}>{f.generalEnquiry}</option>
+          <optgroup label={f.enterprisesGroup}>
             {enterprises.map((p) => (
               <option key={p.id} value={p.name}>
                 {p.name}
               </option>
             ))}
           </optgroup>
-          <optgroup label="APS Industries – Electrical Products">
+          <optgroup label={f.industriesGroup}>
             {industries.map((p) => (
               <option key={p.id} value={p.name}>
                 {p.name}
@@ -111,21 +117,21 @@ export function QuoteForm({
       </FormField>
 
       <div className="grid grid-cols-[1fr_auto] gap-3">
-        <FormField id={id("quantity")} label="Required quantity" error={errors.quantity?.message}>
+        <FormField id={id("quantity")} label={f.quantity} error={e(errors.quantity?.message)}>
           <Input
             inputMode="numeric"
-            placeholder="e.g. 100"
+            placeholder={f.quantityPlaceholder}
             autoComplete="off"
             maxLength={20}
             {...register("quantity")}
-            {...fieldAria(id("quantity"), errors.quantity?.message)}
+            {...fieldAria(id("quantity"), e(errors.quantity?.message))}
           />
         </FormField>
-        <FormField id={id("unit")} label="Unit" required className="w-32">
+        <FormField id={id("unit")} label={f.unit} required className="w-32">
           <NativeSelect {...register("quantityUnit")} id={id("unit")}>
             {quantityUnits.map((u) => (
               <option key={u} value={u}>
-                {u}
+                {f.units[u]}
               </option>
             ))}
           </NativeSelect>
@@ -133,29 +139,29 @@ export function QuoteForm({
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <FormField id={id("name")} label="Your name" required error={errors.name?.message}>
+        <FormField id={id("name")} label={f.name} required error={e(errors.name?.message)}>
           <Input
             autoComplete="name"
             maxLength={80}
             {...register("name")}
-            {...fieldAria(id("name"), errors.name?.message)}
+            {...fieldAria(id("name"), e(errors.name?.message))}
           />
         </FormField>
-        <FormField id={id("company")} label="Company name" error={errors.company?.message}>
+        <FormField id={id("company")} label={f.company} error={e(errors.company?.message)}>
           <Input
             autoComplete="organization"
             maxLength={100}
             {...register("company")}
-            {...fieldAria(id("company"), errors.company?.message)}
+            {...fieldAria(id("company"), e(errors.company?.message))}
           />
         </FormField>
       </div>
 
       <FormField
         id={id("phone")}
-        label="Phone number"
-        error={errors.phone?.message}
-        hint="Only if you want a call on a number other than your WhatsApp"
+        label={f.phone}
+        error={e(errors.phone?.message)}
+        hint={f.phoneOptionalHint}
       >
         <Input
           type="tel"
@@ -164,32 +170,25 @@ export function QuoteForm({
           placeholder="98765 43210"
           maxLength={20}
           {...register("phone")}
-          {...fieldAria(id("phone"), errors.phone?.message, "Only if you want a call on a number other than your WhatsApp")}
+          {...fieldAria(id("phone"), e(errors.phone?.message), f.phoneOptionalHint)}
         />
       </FormField>
 
-      <FormField id={id("message")} label="Message" error={errors.message?.message}>
+      <FormField id={id("message")} label={f.message} error={e(errors.message?.message)}>
         <Textarea
           rows={3}
-          placeholder="Colours, sizes or any other details"
+          placeholder={f.quoteMessagePlaceholder}
           maxLength={600}
           {...register("message")}
-          {...fieldAria(id("message"), errors.message?.message)}
+          {...fieldAria(id("message"), e(errors.message?.message))}
         />
       </FormField>
 
-      <p
-        id={id("note")}
-        className="rounded-lg bg-surface p-3 text-xs leading-relaxed text-slate-text"
-      >
-        This opens WhatsApp with your enquiry pre-filled. You complete the enquiry by pressing
-        <strong className="text-charcoal"> Send</strong> in WhatsApp. This website does not store
-        your details.
-      </p>
+      <FormNote id={id("note")} />
 
       <Button type="submit" variant="whatsapp" size="lg" disabled={isSubmitting}>
         <MessageCircle aria-hidden="true" />
-        Continue on WhatsApp
+        {f.continueOnWhatsApp}
       </Button>
     </form>
   );

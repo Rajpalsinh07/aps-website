@@ -11,6 +11,7 @@ import { MobileNav } from "@/components/layout/mobile-nav";
 import { Button } from "@/components/ui/button";
 import dynamic from "next/dynamic";
 import { mainNav } from "@/config/navigation";
+import { useI18n } from "@/i18n/client";
 import type { NavigationData } from "@/lib/data/navigation";
 import { isActivePath } from "@/lib/paths";
 import { cn } from "@/lib/utils";
@@ -32,6 +33,7 @@ const linkBase =
  */
 export function SiteHeader({ nav, brand }: { nav: NavigationData; brand: React.ReactNode }) {
   const pathname = usePathname();
+  const { t, href } = useI18n();
   const [scrolled, setScrolled] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   // Mount the search (and download cmdk) only after it is first opened.
@@ -73,14 +75,18 @@ export function SiteHeader({ nav, brand }: { nav: NavigationData; brand: React.R
       )}
     >
       <div className="container-site flex h-18 items-center gap-4 lg:h-20">
-        <Link href="/" className="flex shrink-0 items-center gap-3" aria-label="APS home">
+        <Link
+          href={href("/")}
+          className="flex shrink-0 items-center gap-3"
+          aria-label={t.nav.homeLogoLabel}
+        >
           {brand}
         </Link>
 
         <NM.Root
           value={menuValue}
           onValueChange={setMenuValue}
-          aria-label="Main"
+          aria-label={t.nav.mainLabel}
           className="ml-auto hidden lg:block [&>div]:static!"
           delayDuration={80}
         >
@@ -89,13 +95,13 @@ export function SiteHeader({ nav, brand }: { nav: NavigationData; brand: React.R
               item.href === "/products/" ? (
                 <NM.Item key={item.href} value="products">
                   <NM.Trigger
-                    data-active={isActivePath(pathname, item.href)}
+                    data-active={isActivePath(pathname, href(item.href))}
                     className={cn(
                       linkBase,
                       "group gap-1 data-[state=open]:text-navy data-[state=open]:after:scale-x-100",
                     )}
                   >
-                    {item.label}
+                    {t.nav[item.key]}
                     <ChevronDown
                       className="size-3.5 transition-transform duration-200 group-data-[state=open]:rotate-180"
                       aria-hidden="true"
@@ -108,14 +114,14 @@ export function SiteHeader({ nav, brand }: { nav: NavigationData; brand: React.R
                 </NM.Item>
               ) : (
                 <NM.Item key={item.href}>
-                  <NM.Link asChild active={isActivePath(pathname, item.href)}>
+                  <NM.Link asChild active={isActivePath(pathname, href(item.href))}>
                     <Link
-                      href={item.href}
-                      data-active={isActivePath(pathname, item.href)}
-                      aria-current={isActivePath(pathname, item.href) ? "page" : undefined}
+                      href={href(item.href)}
+                      data-active={isActivePath(pathname, href(item.href))}
+                      aria-current={isActivePath(pathname, href(item.href)) ? "page" : undefined}
                       className={linkBase}
                     >
-                      {item.label}
+                      {t.nav[item.key]}
                     </Link>
                   </NM.Link>
                 </NM.Item>
@@ -130,7 +136,7 @@ export function SiteHeader({ nav, brand }: { nav: NavigationData; brand: React.R
             variant="ghost"
             size="icon"
             onClick={() => setSearchOpen(true)}
-            aria-label="Search products"
+            aria-label={t.header.searchProducts}
             aria-keyshortcuts="Control+K Meta+K"
           >
             <Search className="size-5" aria-hidden="true" />

@@ -1,17 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Manrope } from "next/font/google";
+import { Inter, Manrope, Noto_Sans_Devanagari, Noto_Sans_Gujarati } from "next/font/google";
 import { QuoteProvider } from "@/components/forms/quote-provider";
-import { BrandLogos } from "@/components/layout/brand-logos";
-import { SiteFooter } from "@/components/layout/site-footer";
-import { SiteHeader } from "@/components/layout/site-header";
 import { SkipLink } from "@/components/layout/skip-link";
-import { TopBar } from "@/components/layout/top-bar";
+import { HtmlLang } from "@/components/shared/html-lang";
 import { JsonLd } from "@/components/shared/json-ld";
 import { RevealObserver } from "@/components/shared/reveal-observer";
 import { WhatsAppFab } from "@/components/shared/whatsapp-fab";
 import { siteConfig } from "@/config/site";
 import { getDivisions } from "@/lib/data/catalog";
-import { getNavigationData } from "@/lib/data/navigation";
 import { getAllProducts } from "@/lib/data/products";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/seo/jsonld";
 import "./globals.css";
@@ -28,6 +24,22 @@ const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
   display: "swap",
+});
+
+// Gujarati and Hindi script. Each @font-face is limited to its script's
+// unicode-range, so English pages never download these files.
+const notoGujarati = Noto_Sans_Gujarati({
+  subsets: ["gujarati"],
+  variable: "--font-gujarati",
+  display: "swap",
+  preload: false,
+});
+
+const notoDevanagari = Noto_Sans_Devanagari({
+  subsets: ["devanagari"],
+  variable: "--font-devanagari",
+  display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -74,15 +86,15 @@ const contentSecurityPolicy = [
   "upgrade-insecure-requests",
 ].join("; ");
 
-/** Adds `js` to <html> before paint (CSS reveals only apply with JS) and `smooth-scroll` after load. */
-const jsFlag = `(function(d){d.classList.add("js");addEventListener("load",function(){setTimeout(function(){d.classList.add("smooth-scroll")},0)})})(document.documentElement)`;
+/**
+ * Before paint: adds `js` to <html> (CSS reveals only apply with JS), sets
+ * <html lang> on /gu/ and /hi/ pages (one root layout serves all languages),
+ * and adds `smooth-scroll` after load.
+ */
+const jsFlag = `(function(d){d.classList.add("js");var m=location.pathname.match(/\\/(gu|hi)(\\/|$)/);if(m)d.lang=m[1]+"-IN";addEventListener("load",function(){setTimeout(function(){d.classList.add("smooth-scroll")},0)})})(document.documentElement)`;
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
-  const [products, divisions, nav] = await Promise.all([
-    getAllProducts(),
-    getDivisions(),
-    getNavigationData(),
-  ]);
+  const [products, divisions] = await Promise.all([getAllProducts(), getDivisions()]);
   const divisionName = (id: string) => divisions.find((d) => d.id === id)?.name ?? "";
 
   const quoteProducts = products.map((p) => ({
@@ -96,7 +108,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en-IN"
       data-scroll-behavior="smooth"
-      className={`${manrope.variable} ${inter.variable}`}
+      className={`${manrope.variable} ${inter.variable} ${notoGujarati.variable} ${notoDevanagari.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -106,12 +118,11 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-dvh flex-col">
         <SkipLink />
         <QuoteProvider products={quoteProducts}>
-          <TopBar />
-          <SiteHeader nav={nav} brand={<BrandLogos divisions={divisions} />} />
+          {/* Header and footer come from the (en) and [lang] layouts, in their language. */}
           {children}
-          <SiteFooter />
           <WhatsAppFab productNames={productNames} />
         </QuoteProvider>
+        <HtmlLang />
         <RevealObserver />
         <JsonLd data={[organizationJsonLd(divisions), websiteJsonLd()]} />
       </body>

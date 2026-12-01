@@ -1,3 +1,6 @@
+"use client";
+
+import { useI18n } from "@/i18n/client";
 import { cn } from "@/lib/utils";
 
 /**
@@ -21,6 +24,7 @@ export function FormField({
   children: React.ReactNode;
   className?: string;
 }) {
+  const { t } = useI18n();
   return (
     <div className={cn("grid gap-1.5", className)}>
       <label htmlFor={id} className="text-sm font-semibold text-charcoal">
@@ -30,7 +34,7 @@ export function FormField({
             *
           </span>
         ) : (
-          <span className="ml-1.5 text-xs font-normal text-slate-text">(optional)</span>
+          <span className="ml-1.5 text-xs font-normal text-slate-text">{t.form.optional}</span>
         )}
       </label>
       {children}

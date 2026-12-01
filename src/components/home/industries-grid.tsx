@@ -4,6 +4,8 @@ import { AppImage } from "@/components/shared/app-image";
 import { Icon } from "@/components/shared/icon";
 import { Reveal } from "@/components/shared/reveal";
 import { SectionHeading } from "@/components/shared/section-heading";
+import type { Locale } from "@/i18n/config";
+import { getPages } from "@/i18n/pages";
 import type { Application, Industry } from "@/types";
 
 /**
@@ -14,10 +16,13 @@ import type { Application, Industry } from "@/types";
 export function IndustriesGrid({
   industries,
   applications,
+  locale,
 }: {
   industries: Industry[];
   applications: Application[];
+  locale: Locale;
 }) {
+  const t = getPages(locale).home;
   return (
     <section
       className="on-dark section-y relative overflow-hidden bg-navy"
@@ -34,9 +39,9 @@ export function IndustriesGrid({
         <SectionHeading
           id="industries-heading"
           tone="dark"
-          eyebrow="Applications & industries"
-          title="Where APS products are used"
-          description="From sealing cartons to wiring buildings, our products support packaging, construction, electrical and industrial work."
+          eyebrow={t.industriesEyebrow}
+          title={t.industriesTitle}
+          description={t.industriesDescription}
         />
         <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {industries.map((ind, i) => {

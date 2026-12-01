@@ -10,67 +10,42 @@ import { contactConfig } from "@/config/contact";
 import { getCategories, getDivisions } from "@/lib/data/catalog";
 import { divisionPath } from "@/lib/paths";
 import { buildMetadata } from "@/lib/seo/metadata";
+import { fmt, type Locale, localePath } from "@/i18n/config";
+import { getPages } from "@/i18n/pages";
 import { cn } from "@/lib/utils";
 
-export const metadata = buildMetadata({
-  title: "Become an APS Dealer or Distributor",
-  description:
-    "Partner with APS as a dealer, distributor, wholesaler or retailer for adhesive tapes, packaging film and electrical accessories. Send your enquiry on WhatsApp.",
-  path: "/become-a-dealer/",
-});
+export function dealerMetadata(locale: Locale) {
+  const t = getPages(locale).meta;
+  return buildMetadata({
+    title: t.dealerTitle,
+    description: t.dealerDescription,
+    path: "/become-a-dealer/",
+    locale,
+  });
+}
 
-const partners = [
-  {
-    title: "Wholesalers",
-    text: "Stock fast-moving tapes, film and electrical accessories for your trade customers.",
-    icon: Truck,
-  },
-  {
-    title: "Distributors",
-    text: "Represent APS products in your city or region.",
-    icon: Building2,
-  },
-  {
-    title: "Retailers",
-    text: "Offer APS packaging, tape and electrical products in your shop.",
-    icon: Store,
-  },
-  {
-    title: "Dealers",
-    text: "Supply APS products to contractors, workshops and businesses.",
-    icon: Handshake,
-  },
-];
+const partnerIcons = [Truck, Building2, Store, Handshake];
 
-const steps = [
-  {
-    title: "Send your enquiry",
-    text: "Fill in the form below. It opens WhatsApp with your details ready to send.",
-  },
-  {
-    title: "Talk to our team",
-    text: "We call or message you to understand your business and area.",
-  },
-  {
-    title: "Product and terms details",
-    text: "We share the product range, pricing and partnership terms.",
-  },
-  { title: "Start the partnership", text: "Place your first order and grow with APS." },
-];
-
-export default async function BecomeADealerPage() {
-  const [divisions, categories] = await Promise.all([getDivisions(), getCategories()]);
+/** Become a Dealer, shared by English and the /gu, /hi versions. */
+export async function DealerPage({ locale }: { locale: Locale }) {
+  const t = getPages(locale).dealer;
+  const [divisions, categories] = await Promise.all([
+    getDivisions(locale),
+    getCategories(undefined, locale),
+  ]);
+  const partners = t.partners.map((p, i) => ({ ...p, icon: partnerIcons[i] ?? Handshake }));
 
   return (
     <main id="main-content" className="flex-1">
       <PageBanner
-        eyebrow="Partner with us"
-        title="Become an APS Dealer"
-        description="We welcome wholesalers, retailers, distributors and dealers who want to offer APS adhesive tapes, packaging and electrical products to their customers."
-        breadcrumbs={[{ name: "Become a Dealer", href: "/become-a-dealer/" }]}
+        eyebrow={t.eyebrow}
+        title={t.title}
+        description={t.description}
+        breadcrumbs={[{ name: t.title, href: localePath(locale, "/become-a-dealer/") }]}
+        locale={locale}
       >
         <Button asChild>
-          <a href="#dealer-form">Send a dealer enquiry</a>
+          <a href="#dealer-form">{t.sendEnquiry}</a>
         </Button>
       </PageBanner>
 
@@ -79,9 +54,9 @@ export default async function BecomeADealerPage() {
         <div className="container-site">
           <SectionHeading
             id="portfolio-heading"
-            eyebrow="Product portfolio"
-            title="Two ranges for your customers"
-            description="Partner for one division or both."
+            eyebrow={t.portfolioEyebrow}
+            title={t.portfolioTitle}
+            description={t.portfolioDescription}
           />
           <div className="mt-10 grid gap-6 lg:grid-cols-2">
             {divisions.map((d) => (
@@ -106,10 +81,10 @@ export default async function BecomeADealerPage() {
                       ))}
                   </ul>
                   <Link
-                    href={divisionPath(d.id)}
+                    href={localePath(locale, divisionPath(d.id))}
                     className="mt-4 inline-block font-heading text-sm font-bold text-navy underline-offset-4 hover:underline"
                   >
-                    View {d.shortName} products
+                    {fmt(t.viewDivisionProducts, { division: d.shortName })}
                   </Link>
                 </div>
               </div>
@@ -123,8 +98,8 @@ export default async function BecomeADealerPage() {
         <div className="container-site">
           <SectionHeading
             id="opportunities-heading"
-            eyebrow="Opportunities"
-            title="Who we work with"
+            eyebrow={t.opportunitiesEyebrow}
+            title={t.opportunitiesTitle}
           />
           <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {partners.map(({ title, text, icon: I }, i) => (
@@ -148,9 +123,9 @@ export default async function BecomeADealerPage() {
       {/* Process */}
       <section className="section-y" aria-labelledby="process-heading">
         <div className="container-site">
-          <SectionHeading id="process-heading" eyebrow="How it works" title="Four simple steps" />
+          <SectionHeading id="process-heading" eyebrow={t.processEyebrow} title={t.processTitle} />
           <ol className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-            {steps.map((s, i) => (
+            {t.steps.map((s, i) => (
               <Reveal
                 as="li"
                 key={s.title}
@@ -164,7 +139,7 @@ export default async function BecomeADealerPage() {
                   {i + 1}
                 </span>
                 <h3 className="mt-4 text-lg font-bold">
-                  <span className="sr-only">Step {i + 1}: </span>
+                  <span className="sr-only">{fmt(t.step, { n: i + 1 })}</span>
                   {s.title}
                 </h3>
                 <p className="mt-2 text-slate-text">{s.text}</p>
@@ -184,17 +159,17 @@ export default async function BecomeADealerPage() {
           <div>
             <SectionHeading
               id="dealer-form-heading"
-              eyebrow="Dealer enquiry"
-              title="Tell us about your business"
-              description="Fields marked * are required. Your details go straight to our WhatsApp; nothing is stored on this website."
+              eyebrow={t.formEyebrow}
+              title={t.formTitle}
+              description={t.formDescription}
             />
             <p className="mt-6 text-slate-text">
-              Prefer to talk?{" "}
+              {t.preferToTalk}{" "}
               <a
                 href={`tel:${contactConfig.phone.e164}`}
                 className="font-semibold text-navy underline underline-offset-4"
               >
-                Call {contactConfig.phone.display}
+                {fmt(t.call, { phone: contactConfig.phone.display })}
               </a>
             </p>
           </div>

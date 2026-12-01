@@ -7,27 +7,37 @@ import { Button } from "@/components/ui/button";
 import { contactConfig } from "@/config/contact";
 import { localBusinessJsonLd } from "@/lib/seo/jsonld";
 import { buildMetadata } from "@/lib/seo/metadata";
+import { type Locale, localePath } from "@/i18n/config";
+import { getPages } from "@/i18n/pages";
+import { getUi } from "@/i18n/ui";
 import { buildContextMessage, buildWhatsAppUrl } from "@/lib/whatsapp";
 
-export const metadata = buildMetadata({
-  title: "Contact APS – Nava Naroda, Ahmedabad",
-  description:
-    "Call, WhatsApp or visit APS at Amarnath Estate, Dehgam Road, Nava Naroda, Ahmedabad 382330. Send a product or bulk enquiry.",
-  path: "/contact/",
-});
+export function contactMetadata(locale: Locale) {
+  const t = getPages(locale).meta;
+  return buildMetadata({
+    title: t.contactTitle,
+    description: t.contactDescription,
+    path: "/contact/",
+    locale,
+  });
+}
 
-export default function ContactPage() {
+/** Contact page, shared by English and the /gu, /hi versions. */
+export function ContactPage({ locale }: { locale: Locale }) {
+  const t = getPages(locale).contact;
+  const ui = getUi(locale);
   const { address } = contactConfig;
   return (
     <main id="main-content" className="flex-1">
       <PageBanner
-        eyebrow="Contact us"
-        title="Contact APS"
-        description="Call, WhatsApp or send us a message about products, quotations or dealership."
-        breadcrumbs={[{ name: "Contact Us", href: "/contact/" }]}
+        eyebrow={t.eyebrow}
+        title={t.title}
+        description={t.description}
+        breadcrumbs={[{ name: t.title, href: localePath(locale, "/contact/") }]}
+        locale={locale}
       />
 
-      <section className="section-y bg-surface" aria-label="Contact details and form">
+      <section className="section-y bg-surface" aria-label={t.detailsLabel}>
         <div className="container-site grid gap-8 *:min-w-0 lg:grid-cols-[1fr_1.5fr]">
           <div className="grid content-start gap-4">
             <a
@@ -38,7 +48,7 @@ export default function ContactPage() {
                 <Phone className="size-5" aria-hidden="true" />
               </span>
               <span>
-                <span className="block text-sm font-semibold text-slate-text">Call us</span>
+                <span className="block text-sm font-semibold text-slate-text">{t.callUs}</span>
                 <span className="block font-heading text-xl font-bold text-navy group-hover:underline">
                   {contactConfig.phone.display}
                 </span>
@@ -54,11 +64,11 @@ export default function ContactPage() {
                 <MessageCircle className="size-5" aria-hidden="true" />
               </span>
               <span>
-                <span className="block text-sm font-semibold text-slate-text">WhatsApp</span>
+                <span className="block text-sm font-semibold text-slate-text">{t.whatsapp}</span>
                 <span className="block font-heading text-xl font-bold text-navy group-hover:underline">
-                  Chat with our team
+                  {t.chat}
                 </span>
-                <span className="sr-only">(opens in a new tab)</span>
+                <span className="sr-only">{ui.whatsapp.newTab}</span>
               </span>
             </a>
             {contactConfig.email && (
@@ -70,7 +80,7 @@ export default function ContactPage() {
                   <Mail className="size-5" aria-hidden="true" />
                 </span>
                 <span>
-                  <span className="block text-sm font-semibold text-slate-text">Email</span>
+                  <span className="block text-sm font-semibold text-slate-text">{t.email}</span>
                   <span className="block font-semibold break-all text-navy group-hover:underline">
                     {contactConfig.email}
                   </span>
@@ -83,7 +93,7 @@ export default function ContactPage() {
                   <MapPin className="size-5" aria-hidden="true" />
                 </span>
                 <div>
-                  <h2 className="text-sm font-semibold text-slate-text">Our address</h2>
+                  <h2 className="text-sm font-semibold text-slate-text">{t.address}</h2>
                   <address className="mt-1 leading-relaxed text-charcoal not-italic">
                     APS
                     <br />
@@ -99,8 +109,8 @@ export default function ContactPage() {
               </div>
               <Button asChild variant="secondary" className="mt-5 w-full">
                 <a href={contactConfig.mapsUrl} target="_blank" rel="noopener noreferrer">
-                  <Navigation aria-hidden="true" /> Get directions
-                  <span className="sr-only">(opens Google Maps in a new tab)</span>
+                  <Navigation aria-hidden="true" /> {t.getDirections}
+                  <span className="sr-only">{ui.whatsapp.mapsNewTab}</span>
                 </a>
               </Button>
             </div>
@@ -110,9 +120,7 @@ export default function ContactPage() {
                   <Clock className="size-5" aria-hidden="true" />
                 </span>
                 <span>
-                  <span className="block text-sm font-semibold text-slate-text">
-                    Business hours
-                  </span>
+                  <span className="block text-sm font-semibold text-slate-text">{t.hours}</span>
                   <span className="block font-semibold text-navy">
                     {contactConfig.openingHours}
                   </span>
@@ -123,9 +131,9 @@ export default function ContactPage() {
 
           <div className="rounded-xl border bg-white p-5 shadow-card sm:p-8">
             <SectionHeading
-              eyebrow="Send a message"
-              title="How can we help?"
-              description="Fields marked * are required."
+              eyebrow={t.formEyebrow}
+              title={t.formTitle}
+              description={ui.form.requiredNote}
               className="mb-8"
             />
             <ContactForm />

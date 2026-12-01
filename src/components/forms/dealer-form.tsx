@@ -17,11 +17,15 @@ import {
   dealerFormSchema,
   divisionOptions,
 } from "@/lib/schemas/forms";
+import { useI18n } from "@/i18n/client";
+import { errorText } from "@/i18n/errors";
 import { buildDealerMessage } from "@/lib/whatsapp";
 
 /** Dealer / distributor enquiry → WhatsApp. */
 export function DealerForm() {
   const uid = useId();
+  const { t } = useI18n();
+  const f = t.form;
   const id = (name: string) => `${uid}-${name}`;
   const { handoff, send, reset } = useWhatsAppHandoff(id("handoff-heading"));
 
@@ -54,7 +58,7 @@ export function DealerForm() {
     );
   }
 
-  const err = (k: keyof DealerFormValues) => errors[k]?.message;
+  const err = (k: keyof DealerFormValues) => errorText(t, errors[k]?.message);
 
   return (
     <form
@@ -64,7 +68,7 @@ export function DealerForm() {
       aria-describedby={id("note")}
     >
       <div className="grid gap-4 sm:grid-cols-2">
-        <FormField id={id("name")} label="Your name" required error={err("name")}>
+        <FormField id={id("name")} label={f.name} required error={err("name")}>
           <Input
             autoComplete="name"
             maxLength={80}
@@ -72,7 +76,7 @@ export function DealerForm() {
             {...fieldAria(id("name"), err("name"))}
           />
         </FormField>
-        <FormField id={id("company")} label="Company / shop name" required error={err("company")}>
+        <FormField id={id("company")} label={f.companyShop} required error={err("company")}>
           <Input
             autoComplete="organization"
             maxLength={100}
@@ -82,10 +86,10 @@ export function DealerForm() {
         </FormField>
         <FormField
           id={id("phone")}
-          label="Phone number"
+          label={f.phone}
           required
           error={err("phone")}
-          hint="10-digit mobile or landline number"
+          hint={f.phoneHint}
         >
           <Input
             type="tel"
@@ -94,10 +98,10 @@ export function DealerForm() {
             placeholder="98765 43210"
             maxLength={20}
             {...register("phone")}
-            {...fieldAria(id("phone"), err("phone"), "10-digit mobile or landline number")}
+            {...fieldAria(id("phone"), err("phone"), f.phoneHint)}
           />
         </FormField>
-        <FormField id={id("email")} label="Email" error={err("email")}>
+        <FormField id={id("email")} label={f.email} error={err("email")}>
           <Input
             type="email"
             autoComplete="email"
@@ -106,7 +110,7 @@ export function DealerForm() {
             {...fieldAria(id("email"), err("email"))}
           />
         </FormField>
-        <FormField id={id("city")} label="City" required error={err("city")}>
+        <FormField id={id("city")} label={f.city} required error={err("city")}>
           <Input
             autoComplete="address-level2"
             maxLength={60}
@@ -114,7 +118,7 @@ export function DealerForm() {
             {...fieldAria(id("city"), err("city"))}
           />
         </FormField>
-        <FormField id={id("state")} label="State" required error={err("state")}>
+        <FormField id={id("state")} label={f.state} required error={err("state")}>
           <Input
             autoComplete="address-level1"
             maxLength={60}
@@ -122,25 +126,30 @@ export function DealerForm() {
             {...fieldAria(id("state"), err("state"))}
           />
         </FormField>
-        <FormField id={id("division")} label="Interested division" required error={err("division")}>
+        <FormField
+          id={id("division")}
+          label={f.interestedDivision}
+          required
+          error={err("division")}
+        >
           <NativeSelect
             defaultValue=""
             {...register("division")}
             {...fieldAria(id("division"), err("division"))}
           >
             <option value="" disabled>
-              Choose a division
+              {f.chooseDivision}
             </option>
             {divisionOptions.map((d) => (
               <option key={d} value={d}>
-                {d}
+                {f.divisions[d]}
               </option>
             ))}
           </NativeSelect>
         </FormField>
         <FormField
           id={id("businessType")}
-          label="Business type"
+          label={f.businessType}
           required
           error={err("businessType")}
         >
@@ -150,20 +159,20 @@ export function DealerForm() {
             {...fieldAria(id("businessType"), err("businessType"))}
           >
             <option value="" disabled>
-              Choose a business type
+              {f.chooseBusinessType}
             </option>
             {businessTypes.map((b) => (
               <option key={b} value={b}>
-                {b}
+                {f.businessTypes[b]}
               </option>
             ))}
           </NativeSelect>
         </FormField>
       </div>
-      <FormField id={id("message")} label="Message" error={err("message")}>
+      <FormField id={id("message")} label={f.message} error={err("message")}>
         <Textarea
           rows={4}
-          placeholder="Products you are interested in, your area or current business"
+          placeholder={f.dealerMessagePlaceholder}
           maxLength={600}
           {...register("message")}
           {...fieldAria(id("message"), err("message"))}
@@ -178,7 +187,7 @@ export function DealerForm() {
         className="h-auto min-h-12 py-2.5 whitespace-normal sm:justify-self-start"
       >
         <MessageCircle aria-hidden="true" />
-        Send dealer enquiry on WhatsApp
+        {f.sendDealerEnquiry}
       </Button>
     </form>
   );

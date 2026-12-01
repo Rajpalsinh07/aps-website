@@ -3,6 +3,8 @@ import Link from "next/link";
 import { AppImage } from "@/components/shared/app-image";
 import { productPath } from "@/lib/paths";
 import { cn } from "@/lib/utils";
+import { type Locale, localePath } from "@/i18n/config";
+import { getUi } from "@/i18n/ui";
 import type { Product } from "@/types";
 
 /**
@@ -17,6 +19,7 @@ export function ProductCard({
   headingLevel: Heading = "h3",
   sizes = "(min-width: 1280px) 22vw, (min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw",
   priority = false,
+  locale = "en",
 }: {
   product: Product;
   divisionName: string;
@@ -24,10 +27,11 @@ export function ProductCard({
   headingLevel?: "h2" | "h3";
   sizes?: string;
   priority?: boolean;
+  locale?: Locale;
 }) {
-  const href = productPath(product);
+  const href = localePath(locale, productPath(product));
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-xl border bg-white shadow-card transition-[box-shadow,border-color,transform] duration-200 ease-(--ease-brand) hover:-translate-y-0.5 hover:border-navy/20 hover:shadow-raised focus-within:ring-2 focus-within:ring-navy focus-within:ring-offset-2">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-xl border bg-white shadow-card transition-[box-shadow,border-color,transform] duration-200 ease-(--ease-brand) focus-within:ring-2 focus-within:ring-navy focus-within:ring-offset-2 hover:-translate-y-0.5 hover:border-navy/20 hover:shadow-raised">
       <div className="border-b bg-white">
         <AppImage
           image={product.featuredImage}
@@ -49,7 +53,7 @@ export function ProductCard({
         <Heading className="mt-1.5 text-lg leading-snug font-bold">
           <Link
             href={href}
-            className="after:absolute after:inset-0 after:rounded-xl group-hover:text-brand-red-700 focus-visible:underline"
+            className="group-hover:text-brand-red-700 after:absolute after:inset-0 after:rounded-xl focus-visible:underline"
           >
             {product.name}
           </Link>
@@ -61,7 +65,7 @@ export function ProductCard({
           aria-hidden="true"
           className="mt-4 inline-flex items-center gap-1.5 font-heading text-sm font-bold text-navy group-hover:text-brand-red-700"
         >
-          View Details
+          {getUi(locale).productCard.viewDetails}
           <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
         </span>
       </div>

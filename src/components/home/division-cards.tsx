@@ -5,24 +5,30 @@ import { Reveal } from "@/components/shared/reveal";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import type { Locale } from "@/i18n/config";
+import { fmt, localePath } from "@/i18n/config";
+import { getPages } from "@/i18n/pages";
 import type { Category, Division } from "@/types";
 
 /** Section 2 – the two business divisions, red (Enterprises) and navy (Industries). */
 export function DivisionCards({
   divisions,
   categories,
+  locale,
 }: {
   divisions: Division[];
   categories: Category[];
+  locale: Locale;
 }) {
+  const t = getPages(locale).home;
   return (
     <section className="section-y" aria-labelledby="divisions-heading">
       <div className="container-site">
         <SectionHeading
           id="divisions-heading"
-          eyebrow="Our business divisions"
-          title="Two divisions. One trusted name."
-          description="APS works through two focused divisions, each with its own product range, brand and catalogue."
+          eyebrow={t.divisionsEyebrow}
+          title={t.divisionsTitle}
+          description={t.divisionsDescription}
         />
         <div className="mt-10 grid gap-6 lg:grid-cols-2">
           {divisions.map((d, i) => {
@@ -73,7 +79,10 @@ export function DivisionCards({
                     <p className="text-[15px] leading-relaxed text-slate-text">
                       {d.shortDescription}
                     </p>
-                    <ul className="mt-5 flex flex-wrap gap-2" aria-label={`${d.name} categories`}>
+                    <ul
+                      className="mt-5 flex flex-wrap gap-2"
+                      aria-label={fmt(t.divisionCategories, { division: d.name })}
+                    >
                       {cats.map((c) => (
                         <li
                           key={c.id}
@@ -85,8 +94,11 @@ export function DivisionCards({
                     </ul>
                     <div className="mt-auto pt-7">
                       <Button asChild variant={red ? "default" : "secondary"}>
-                        <Link href={`/products/${d.id}/`}>
-                          Explore Products <span className="sr-only">from {d.name}</span>
+                        <Link href={localePath(locale, `/products/${d.id}/`)}>
+                          {t.exploreProducts}{" "}
+                          <span className="sr-only">
+                            {fmt(t.exploreFrom, { division: d.name })}
+                          </span>
                           <ArrowRight aria-hidden="true" />
                         </Link>
                       </Button>

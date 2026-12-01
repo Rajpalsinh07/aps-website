@@ -3,24 +3,26 @@ import Link from "next/link";
 import { QuoteButton } from "@/components/forms/quote-button";
 import { Button } from "@/components/ui/button";
 import { contactConfig, fullAddress } from "@/config/contact";
+import { type Locale, localePath } from "@/i18n/config";
+import { getPages } from "@/i18n/pages";
+import { getUi } from "@/i18n/ui";
 import { buildContextMessage, buildWhatsAppUrl } from "@/lib/whatsapp";
 
 /** Section 9 – final call to action before the footer (also points dealers to their page). */
-export function ContactCta() {
+export function ContactCta({ locale }: { locale: Locale }) {
+  const t = getPages(locale).home;
+  const ui = getUi(locale);
   return (
     <section className="border-t bg-surface" aria-labelledby="contact-cta-heading">
       <div className="container-site grid gap-10 py-16 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:py-20">
         <div>
           <p className="eyebrow flex items-center gap-3">
-            <span className="tape-strip" aria-hidden="true" /> Let&apos;s talk
+            <span className="tape-strip" aria-hidden="true" /> {t.ctaEyebrow}
           </p>
           <h2 id="contact-cta-heading" className="type-h2 mt-3 font-extrabold">
-            Need tapes, packaging or electrical accessories?
+            {t.ctaTitle}
           </h2>
-          <p className="mt-4 max-w-xl text-lg leading-relaxed text-slate-text">
-            Tell us the products and quantities you need. Our team will share product details and a
-            quotation on WhatsApp or by phone.
-          </p>
+          <p className="mt-4 max-w-xl text-lg leading-relaxed text-slate-text">{t.ctaText}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <QuoteButton size="lg" />
             <Button asChild variant="whatsapp" size="lg">
@@ -29,18 +31,18 @@ export function ContactCta() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <MessageCircle aria-hidden="true" /> WhatsApp Us
-                <span className="sr-only">(opens in a new tab)</span>
+                <MessageCircle aria-hidden="true" /> {t.whatsappUs}
+                <span className="sr-only">{ui.whatsapp.newTab}</span>
               </a>
             </Button>
           </div>
           <p className="mt-6 text-slate-text">
-            Wholesaler, retailer or distributor?{" "}
+            {t.dealerLine}{" "}
             <Link
-              href="/become-a-dealer/"
+              href={localePath(locale, "/become-a-dealer/")}
               className="inline-flex items-center gap-1 font-semibold text-navy underline underline-offset-4 hover:text-brand-red-700"
             >
-              Become an APS dealer <ArrowRight className="size-4" aria-hidden="true" />
+              {t.dealerLink} <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
           </p>
         </div>
@@ -51,7 +53,7 @@ export function ContactCta() {
             </span>
             <span>
               <span className="block text-xs font-bold tracking-wider text-slate-text uppercase">
-                Call us
+                {t.callUs}
               </span>
               <span className="block font-heading text-xl font-extrabold text-navy group-hover:text-brand-red-700">
                 {contactConfig.phone.display}
@@ -65,7 +67,7 @@ export function ContactCta() {
             </span>
             <span>
               <span className="block text-xs font-bold tracking-wider text-slate-text uppercase">
-                Visit us
+                {t.visitUs}
               </span>
               <span className="mt-1 block text-[15px] leading-relaxed text-charcoal">
                 {fullAddress}
@@ -76,7 +78,8 @@ export function ContactCta() {
                 rel="noopener noreferrer"
                 className="mt-2 inline-block text-sm font-semibold text-navy underline underline-offset-4 hover:text-brand-red-700"
               >
-                Get directions<span className="sr-only"> (opens Google Maps in a new tab)</span>
+                {t.getDirections}
+                <span className="sr-only"> {ui.whatsapp.mapsNewTab}</span>
               </a>
             </span>
           </div>

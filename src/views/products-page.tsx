@@ -7,37 +7,45 @@ import { getCategories, getDivisions } from "@/lib/data/catalog";
 import { getAllProducts } from "@/lib/data/products";
 import { divisionPath } from "@/lib/paths";
 import { buildMetadata } from "@/lib/seo/metadata";
+import { type Locale, localePath } from "@/i18n/config";
+import { getPages } from "@/i18n/pages";
 import { cn } from "@/lib/utils";
 
-export const metadata = buildMetadata({
-  title: "All Products – Tapes, Packaging & Electrical",
-  description:
-    "Browse all APS products: masking, packing, foam, safety and PVC tapes, stretch film, plugs, bulb holders, gang boxes, cable clamps and conduit pipes.",
-  path: "/products/",
-});
+export function productsMetadata(locale: Locale) {
+  const t = getPages(locale).meta;
+  return buildMetadata({
+    title: t.productsTitle,
+    description: t.productsDescription,
+    path: "/products/",
+    locale,
+  });
+}
 
-export default async function ProductsPage() {
+/** All products, shared by /products/ and /gu|hi/products/. */
+export async function ProductsPage({ locale }: { locale: Locale }) {
+  const t = getPages(locale).products;
   const [divisions, categories, products] = await Promise.all([
-    getDivisions(),
-    getCategories(),
-    getAllProducts(),
+    getDivisions(locale),
+    getCategories(undefined, locale),
+    getAllProducts(locale),
   ]);
 
   return (
     <main id="main-content" className="flex-1">
       <PageBanner
-        eyebrow="Our products"
-        title="Products"
-        description="Adhesive tapes and packaging from APS Enterprises, and electrical products and accessories from APS Industries. Search the full range or filter by division and category."
-        breadcrumbs={[{ name: "Products", href: "/products/" }]}
+        eyebrow={t.eyebrow}
+        title={t.title}
+        description={t.description}
+        breadcrumbs={[{ name: t.title, href: localePath(locale, "/products/") }]}
+        locale={locale}
       />
 
-      <section aria-label="Browse by division" className="border-b bg-white">
+      <section aria-label={t.browseByDivision} className="border-b bg-white">
         <ul className="container-site grid gap-4 py-6 sm:grid-cols-2">
           {divisions.map((d) => (
             <li key={d.id}>
               <Link
-                href={divisionPath(d.id)}
+                href={localePath(locale, divisionPath(d.id))}
                 className={cn(
                   "group flex items-center gap-4 rounded-xl border border-l-4 bg-white p-4 transition-shadow hover:shadow-raised",
                   d.accent === "red" ? "border-l-brand-red" : "border-l-navy",
@@ -65,7 +73,8 @@ export default async function ProductsPage() {
             divisions={divisions}
             categories={categories}
             showDivisionFilter
-            label="products"
+            label={t.listingLabel}
+            locale={locale}
           />
         </div>
       </section>

@@ -1,6 +1,8 @@
 import { ChevronLeft, ChevronRight, House } from "lucide-react";
 import Link from "next/link";
 import { JsonLd } from "@/components/shared/json-ld";
+import { type Locale, localePath } from "@/i18n/config";
+import { getUi } from "@/i18n/ui";
 import { breadcrumbJsonLd } from "@/lib/seo/jsonld";
 import { cn } from "@/lib/utils";
 
@@ -18,15 +20,18 @@ export function Breadcrumbs({
   items,
   className,
   tone = "light",
+  locale = "en",
 }: {
   items: Crumb[];
   className?: string;
   tone?: "light" | "dark";
+  locale?: Locale;
 }) {
-  const trail: Crumb[] = [{ name: "Home", href: "/" }, ...items];
+  const t = getUi(locale).breadcrumb;
+  const trail: Crumb[] = [{ name: t.home, href: localePath(locale, "/") }, ...items];
   const parent = trail[trail.length - 2];
   return (
-    <nav aria-label="Breadcrumb" className={cn("text-sm", className)}>
+    <nav aria-label={t.label} className={cn("text-sm", className)}>
       {parent && (
         <Link
           href={parent.href}
@@ -36,7 +41,7 @@ export function Breadcrumbs({
           )}
         >
           <ChevronLeft className="size-4" aria-hidden="true" />
-          <span className="sr-only">Back to </span>
+          <span className="sr-only">{t.backTo}</span>
           {parent.name}
         </Link>
       )}

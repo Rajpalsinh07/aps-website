@@ -78,6 +78,25 @@ Image `status`: `approved` (real photo), `illustrative` (AI visual approved by A
 
 Overwrite the PDF in `public/catalogues/` (keep the file name, or update `src/data/catalogues.ts`), update `pages` in the data file, and rebuild. The file size label is read from the PDF at build time. Keep PDFs small (compress with Ghostscript `-dPDFSETTINGS=/ebook`).
 
+### Gujarati and Hindi pages
+
+The pages dealers use most also exist in Gujarati (`/gu/…`) and Hindi (`/hi/…`): Home, Products, both division pages, every product page, Become a Dealer and Contact. About, Applications, Catalogues and the legal pages stay in English, and links to them from a translated page go to the English version.
+
+| What | Where |
+| --- | --- |
+| Interface text (menus, buttons, forms, errors) | `src/i18n/ui/{en,gu,hi}.ts` |
+| Page text (headings, intros, metadata) | `src/i18n/pages/{en,gu,hi}.ts` |
+| Product, division, category and application text | `src/i18n/content/{gu,hi}.ts`, keyed by the ids in `src/data/` |
+| Languages, URL rules and the draft switch | `src/i18n/config.ts` |
+
+- **Same keys everywhere.** `npm test` fails if a translation misses a key, leaves a value empty, changes a `{placeholder}`, or misses a product. When you add English text, add the Gujarati and Hindi versions as well.
+- **Untranslated words.** Product names, APS division names and trade terms (BOPP, PVC, FR, G-20) stay in English on purpose.
+- **Draft until reviewed.** While `publishedLocales.gu` or `.hi` is `false`, that language's pages are still built and can be reviewed at their URL, but:
+  - they carry `noindex`, are left out of the sitemap, and show a "draft translation" notice;
+  - search engines get no hreflang links to them.
+
+  The header's language switcher lists them anyway while `showDraftLanguagesInSwitcher` is `true`; set it to `false` to hide draft languages from the English site. After a native speaker at APS has checked the wording, set the `publishedLocales` flag to `true` and rebuild. That removes the notice and adds hreflang links and sitemap entries.
+
 ## Image pipeline
 
 ```
@@ -122,6 +141,7 @@ Note for GitHub Pages project sites: crawlers only read `robots.txt` at the doma
 ## Before launch
 
 - [ ] Set the real `NEXT_PUBLIC_SITE_URL` (currently a placeholder) and rebuild.
+- [ ] Have a native speaker at APS review the Gujarati (`/gu/`) and Hindi (`/hi/`) pages, then set `publishedLocales` in `src/i18n/config.ts`.
 - [ ] Replace placeholder application images (the build warns with a count).
 - [ ] Have APS (ideally a lawyer) review the Privacy Policy and Terms, including the legal entity names, then set `reviewed: true` and the date in `src/config/legal.ts` to remove the "being finalised" notice.
 - [ ] Add the official email and business hours in `src/config/contact.ts` if APS wants them shown (they stay hidden while empty).

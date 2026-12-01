@@ -7,6 +7,7 @@ import { getAllProducts } from "@/lib/data/products";
 import { asset } from "@/lib/asset";
 import { imageUrl } from "@/lib/images";
 import { divisionPath, productPath } from "@/lib/paths";
+import { type Locale, localePath } from "@/i18n/config";
 import type { DivisionId } from "@/types";
 
 export interface NavProduct {
@@ -39,11 +40,12 @@ export interface NavigationData {
   products: NavProduct[];
 }
 
-export async function getNavigationData(): Promise<NavigationData> {
+/** Navigation data in one language; hrefs point at that language's pages. */
+export async function getNavigationData(locale: Locale = "en"): Promise<NavigationData> {
   const [divisions, products, categories] = await Promise.all([
-    getDivisions(),
-    getAllProducts(),
-    getCategories(),
+    getDivisions(locale),
+    getAllProducts(locale),
+    getCategories(undefined, locale),
   ]);
   const thumb = (src: string) => {
     const url = imageUrl(src, 160);
@@ -54,7 +56,7 @@ export async function getNavigationData(): Promise<NavigationData> {
       id: d.id,
       name: d.name,
       tagline: d.tagline,
-      href: divisionPath(d.id),
+      href: localePath(locale, divisionPath(d.id)),
       accent: d.accent,
       logo: (() => {
         const url = imageUrl(d.logo.src, 320);
@@ -66,7 +68,7 @@ export async function getNavigationData(): Promise<NavigationData> {
       id: p.id,
       slug: p.slug,
       name: p.name,
-      href: productPath(p),
+      href: localePath(locale, productPath(p)),
       division: p.division,
       divisionName: divisions.find((d) => d.id === p.division)?.name ?? "",
       category: p.category,

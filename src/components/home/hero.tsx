@@ -3,6 +3,9 @@ import Link from "next/link";
 import { QuoteButton } from "@/components/forms/quote-button";
 import { AppImage } from "@/components/shared/app-image";
 import { Button } from "@/components/ui/button";
+import type { Locale } from "@/i18n/config";
+import { localePath } from "@/i18n/config";
+import { getPages } from "@/i18n/pages";
 import type { Product } from "@/types";
 
 /**
@@ -11,7 +14,8 @@ import type { Product } from "@/types";
  * Entrance motion is CSS-only (transform, no opacity:0), so the LCP image and
  * headline paint immediately even without JavaScript.
  */
-export function Hero({ stage }: { stage: Product[] }) {
+export function Hero({ stage, locale }: { stage: Product[]; locale: Locale }) {
+  const t = getPages(locale).home;
   const [main, ...rest] = stage;
   return (
     <section className="relative overflow-hidden bg-surface" aria-labelledby="hero-heading">
@@ -25,21 +29,18 @@ export function Hero({ stage }: { stage: Product[] }) {
         <div className="hero-rise">
           <p className="eyebrow mb-4 flex items-center gap-3">
             <span className="tape-strip" aria-hidden="true" />
-            Manufacturer · Ahmedabad, Gujarat
+            {t.eyebrow}
           </p>
           <h1 id="hero-heading" className="type-display font-extrabold">
-            Reliable Products.
+            {t.titleLine1}
             <br />
-            <span className="text-brand-red">Stronger Connections.</span>
+            <span className="text-brand-red">{t.titleLine2}</span>
           </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-text">
-            Discover adhesive tapes, packaging solutions and electrical accessories for everyday,
-            commercial and industrial applications.
-          </p>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-text">{t.intro}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button asChild size="lg">
-              <Link href="/products/">
-                Explore Products <ArrowRight aria-hidden="true" />
+              <Link href={localePath(locale, "/products/")}>
+                {t.exploreProducts} <ArrowRight aria-hidden="true" />
               </Link>
             </Button>
             <QuoteButton size="lg" variant="secondary" />

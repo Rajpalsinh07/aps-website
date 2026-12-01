@@ -2,6 +2,8 @@ import { ArrowRight, Download } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { asset } from "@/lib/asset";
+import type { Locale } from "@/i18n/config";
+import { getPages } from "@/i18n/pages";
 import type { Catalogue, Division } from "@/types";
 
 /**
@@ -11,23 +13,26 @@ import type { Catalogue, Division } from "@/types";
 export function CatalogueSection({
   catalogues,
   divisions,
+  locale,
 }: {
   catalogues: Catalogue[];
   divisions: Division[];
+  locale: Locale;
 }) {
+  const t = getPages(locale).home;
   return (
     <section className="bg-surface py-12 sm:py-14" aria-labelledby="catalogues-heading">
       <div className="container-site flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
         <div>
-          <p className="eyebrow">Product catalogues</p>
+          <p className="eyebrow">{t.cataloguesEyebrow}</p>
           <h2 id="catalogues-heading" className="mt-2 text-2xl font-extrabold sm:text-3xl">
-            Download the full range as PDF
+            {t.cataloguesTitle}
           </h2>
           <Link
             href="/catalogues/"
             className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-navy underline-offset-4 hover:text-brand-red-700 hover:underline"
           >
-            View all catalogues <ArrowRight className="size-4" aria-hidden="true" />
+            {t.viewAllCatalogues} <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
         </div>
         <ul className="flex flex-col gap-3 sm:flex-row">
@@ -39,9 +44,7 @@ export function CatalogueSection({
                 <Button asChild variant="outline" size="lg" className="w-full bg-white sm:w-auto">
                   <a href={asset(c.file)} download>
                     <Download aria-hidden="true" /> {division.name}
-                    <span className="text-xs font-normal text-slate-text">
-                      {c.fileSizeLabel}
-                    </span>
+                    <span className="text-xs font-normal text-slate-text">{c.fileSizeLabel}</span>
                   </a>
                 </Button>
               </li>

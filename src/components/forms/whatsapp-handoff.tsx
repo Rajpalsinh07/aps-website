@@ -4,6 +4,7 @@ import { Check, Copy, MessageCircle, Phone } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { contactConfig } from "@/config/contact";
+import { useI18n } from "@/i18n/client";
 import { cn } from "@/lib/utils";
 
 /**
@@ -23,6 +24,8 @@ export function WhatsAppHandoff({
   onEdit: () => void;
   headingId?: string;
 }) {
+  const { t: ui } = useI18n();
+  const t = ui.handoff;
   const [copyState, setCopyState] = useState<"idle" | "copied" | "manual">("idle");
   const previewRef = useRef<HTMLPreElement>(null);
   const copied = copyState === "copied";
@@ -86,17 +89,16 @@ export function WhatsAppHandoff({
           tabIndex={-1}
         >
           <MessageCircle className="size-5 text-whatsapp" aria-hidden="true" />
-          Your WhatsApp message is ready
+          {t.ready}
         </h3>
         <p className="mt-1.5 text-sm text-charcoal">
-          WhatsApp should have opened in a new tab or app. <strong>Press Send in WhatsApp</strong>{" "}
-          to complete your enquiry. We have not received it yet.
+          {t.openedIntro} <strong>{t.pressSend}</strong> {t.notReceived}
         </p>
       </div>
 
       <div>
         <p className="mb-1.5 text-xs font-semibold tracking-wide text-slate-text uppercase">
-          Message preview
+          {t.preview}
         </p>
         <pre
           ref={previewRef}
@@ -110,37 +112,31 @@ export function WhatsAppHandoff({
         <Button asChild variant="whatsapp" className="sm:col-span-2">
           <a href={url} target="_blank" rel="noopener noreferrer">
             <MessageCircle aria-hidden="true" />
-            Open WhatsApp
+            {t.openWhatsApp}
           </a>
         </Button>
         <Button type="button" variant="outline" onClick={copy}>
           {copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
-          {copied ? "Copied" : "Copy message"}
+          {copied ? t.copied : t.copy}
         </Button>
         <Button asChild variant="outline">
           <a href={`tel:${contactConfig.phone.e164}`}>
             <Phone aria-hidden="true" />
-            Call {contactConfig.phone.display}
+            {t.callPrefix}
+            {contactConfig.phone.display}
           </a>
         </Button>
       </div>
-      {copyState === "manual" && (
-        <p className="text-sm text-charcoal">
-          Your browser blocked automatic copying. The message above is selected: press{" "}
-          <kbd className="rounded border bg-surface px-1">Ctrl</kbd>+
-          <kbd className="rounded border bg-surface px-1">C</kbd> (or long-press and choose Copy on
-          a phone).
-        </p>
-      )}
+      {copyState === "manual" && <p className="text-sm text-charcoal">{t.manualCopy}</p>}
       <p className="sr-only" aria-live="polite">
-        {copied ? "Message copied to clipboard" : ""}
+        {copied ? t.copiedAnnouncement : ""}
       </p>
       <button
         type="button"
         onClick={onEdit}
         className="justify-self-start text-sm font-medium text-navy underline underline-offset-4 hover:text-brand-red-700"
       >
-        Edit details
+        {t.edit}
       </button>
     </div>
   );

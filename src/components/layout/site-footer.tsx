@@ -3,8 +3,10 @@ import Link from "next/link";
 import { AppImage } from "@/components/shared/app-image";
 import { contactConfig, fullAddress } from "@/config/contact";
 import { footerQuickLinks, legalLinks } from "@/config/navigation";
-import { company } from "@/data/company";
+import { fmt, type Locale, localePath } from "@/i18n/config";
+import { getUi } from "@/i18n/ui";
 import { getDivisions } from "@/lib/data/catalog";
+import { getCompany } from "@/lib/data/localize";
 import { getAllProducts } from "@/lib/data/products";
 import { productPath } from "@/lib/paths";
 import { buildContextMessage, buildWhatsAppUrl } from "@/lib/whatsapp";
@@ -13,8 +15,12 @@ const heading = "mb-4 font-heading text-sm font-bold tracking-wider text-white u
 const link =
   "text-[15px] text-white/75 transition-colors hover:text-white hover:underline underline-offset-4";
 
-export async function SiteFooter() {
-  const [divisions, products] = await Promise.all([getDivisions(), getAllProducts()]);
+/** Site footer in one language; links stay inside that language where a translation exists. */
+export async function SiteFooter({ locale = "en" }: { locale?: Locale }) {
+  const t = getUi(locale);
+  const company = getCompany(locale);
+  const href = (path: string) => localePath(locale, path);
+  const [divisions, products] = await Promise.all([getDivisions(locale), getAllProducts(locale)]);
   const year = new Date().getFullYear();
 
   return (
@@ -23,7 +29,7 @@ export async function SiteFooter() {
       aria-labelledby="footer-heading"
     >
       <h2 id="footer-heading" className="sr-only">
-        Site footer
+        {t.footer.heading}
       </h2>
       <div aria-hidden="true" className="h-1 bg-brand-red" />
 
@@ -67,8 +73,8 @@ export async function SiteFooter() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 font-semibold text-white hover:underline"
             >
-              <MessageCircle className="size-4" aria-hidden="true" /> WhatsApp us
-              <span className="sr-only">(opens in a new tab)</span>
+              <MessageCircle className="size-4" aria-hidden="true" /> {t.footer.whatsappUs}
+              <span className="sr-only">{t.whatsapp.newTab}</span>
             </a>
             <a
               href={contactConfig.mapsUrl}
@@ -76,12 +82,12 @@ export async function SiteFooter() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 font-semibold text-white hover:underline"
             >
-              <Navigation className="size-4" aria-hidden="true" /> Get directions
-              <span className="sr-only">(opens Google Maps in a new tab)</span>
+              <Navigation className="size-4" aria-hidden="true" /> {t.footer.directions}
+              <span className="sr-only">{t.whatsapp.mapsNewTab}</span>
             </a>
           </div>
           {contactConfig.social.length > 0 && (
-            <ul className="mt-5 flex gap-3" aria-label="Social media">
+            <ul className="mt-5 flex gap-3" aria-label={t.footer.social}>
               {contactConfig.social.map((s) => (
                 <li key={s.href}>
                   <a href={s.href} target="_blank" rel="noopener noreferrer" className={link}>
@@ -103,7 +109,7 @@ export async function SiteFooter() {
                   .filter((p) => p.division === d.id)
                   .map((p) => (
                     <li key={p.id}>
-                      <Link href={productPath(p)} className={link}>
+                      <Link href={href(productPath(p))} className={link}>
                         {p.name.replace(/^APS /, "")}
                       </Link>
                     </li>
@@ -111,7 +117,7 @@ export async function SiteFooter() {
               </ul>
             );
             return (
-              <nav key={d.id} aria-label={`${d.name} products`}>
+              <nav key={d.id} aria-label={fmt(t.footer.divisionProducts, { division: d.name })}>
                 <details className="group md:hidden">
                   <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between font-heading text-sm font-bold tracking-wider text-white uppercase [&::-webkit-details-marker]:hidden">
                     {d.name}
@@ -122,17 +128,20 @@ export async function SiteFooter() {
                   </summary>
                   <div className="pb-5">
                     <Link
-                      href={`/products/${d.id}/`}
+                      href={href(`/products/${d.id}/`)}
                       className={`${link} mb-3 inline-block font-semibold text-white`}
                     >
-                      All {d.name} products
+                      {fmt(t.footer.allDivisionProducts, { division: d.name })}
                     </Link>
                     {list}
                   </div>
                 </details>
                 <div className="hidden md:block">
                   <p className={heading}>
-                    <Link href={`/products/${d.id}/`} className="underline-offset-4 hover:underline">
+                    <Link
+                      href={href(`/products/${d.id}/`)}
+                      className="underline-offset-4 hover:underline"
+                    >
                       {d.name}
                     </Link>
                   </p>
@@ -145,13 +154,13 @@ export async function SiteFooter() {
 
         {/* Quick links (catalogues are one of them) */}
         <div className="grid content-start gap-10">
-          <nav aria-label="Quick links">
-            <p className={heading}>Quick Links</p>
+          <nav aria-label={t.footer.quickLinks}>
+            <p className={heading}>{t.footer.quickLinks}</p>
             <ul className="grid gap-2.5">
               {footerQuickLinks.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className={link}>
-                    {l.label}
+                  <Link href={href(l.href)} className={link}>
+                    {t.nav[l.key]}
                   </Link>
                 </li>
               ))}
@@ -162,12 +171,12 @@ export async function SiteFooter() {
 
       <div className="border-t border-white/10">
         <div className="container-site flex flex-col gap-3 pt-6 pb-24 text-sm text-white/60 sm:flex-row sm:items-center sm:justify-between sm:pr-24 sm:pb-6">
-          <p>© {year} APS. All rights reserved.</p>
+          <p>{fmt(t.footer.rights, { year })}</p>
           <ul className="flex flex-wrap gap-x-5 gap-y-2">
             {legalLinks.map((l) => (
               <li key={l.href}>
                 <Link href={l.href} className="underline-offset-4 hover:text-white hover:underline">
-                  {l.label}
+                  {t.nav[l.key]}
                 </Link>
               </li>
             ))}

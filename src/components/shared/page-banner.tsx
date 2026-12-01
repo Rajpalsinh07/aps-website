@@ -1,4 +1,5 @@
 import { Breadcrumbs, type Crumb } from "@/components/shared/breadcrumbs";
+import type { Locale } from "@/i18n/config";
 import { cn } from "@/lib/utils";
 
 interface PageBannerProps {
@@ -10,6 +11,7 @@ interface PageBannerProps {
   children?: React.ReactNode;
   /** Optional media (logo, image) shown on the right on large screens. */
   aside?: React.ReactNode;
+  locale?: Locale;
 }
 
 /** Inner-page header: navy band, breadcrumb, H1, short intro. */
@@ -21,6 +23,7 @@ export function PageBanner({
   accent = "red",
   children,
   aside,
+  locale = "en",
 }: PageBannerProps) {
   return (
     <section className="on-dark relative overflow-hidden bg-navy text-white">
@@ -34,7 +37,7 @@ export function PageBanner({
       <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1 bg-brand-red" />
       <div className="container-site relative grid gap-8 py-12 lg:grid-cols-[1fr_auto] lg:items-center lg:py-16">
         <div className="max-w-3xl">
-          <Breadcrumbs items={breadcrumbs} tone="dark" className="mb-6" />
+          <Breadcrumbs items={breadcrumbs} tone="dark" className="mb-6" locale={locale} />
           {eyebrow && <p className="eyebrow mb-3 text-white/80">{eyebrow}</p>}
           <h1 className="type-display font-extrabold text-white">{title}</h1>
           {description && (

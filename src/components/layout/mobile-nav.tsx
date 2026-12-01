@@ -12,7 +12,9 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import { LanguageSwitcher } from "@/components/layout/language-switcher";
 import { contactConfig } from "@/config/contact";
+import { useI18n } from "@/i18n/client";
 import { mainNav, secondaryNav } from "@/config/navigation";
 import type { NavigationData } from "@/lib/data/navigation";
 import { isActivePath } from "@/lib/paths";
@@ -30,6 +32,7 @@ export function MobileNav({
   onOpenSearch: () => void;
 }) {
   const [open, setOpen] = useState(false);
+  const { t, href } = useI18n();
 
   // Close after navigation (state adjusted during render, not in an effect).
   const [lastPath, setLastPath] = useState(pathname);
@@ -47,7 +50,7 @@ export function MobileNav({
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Button variant="ghost" size="icon" className="lg:hidden" aria-label="Open menu">
+        <Button variant="ghost" size="icon" className="lg:hidden" aria-label={t.header.openMenu}>
           <Menu className="size-6" aria-hidden="true" />
         </Button>
       </SheetTrigger>
@@ -56,10 +59,10 @@ export function MobileNav({
         className="w-[min(88vw,24rem)] gap-0 overflow-y-auto p-0 sm:max-w-sm"
       >
         <div className="border-b px-5 pt-5 pb-4">
-          <SheetTitle className="font-heading text-lg font-extrabold text-navy">Menu</SheetTitle>
-          <SheetDescription className="sr-only">
-            Site navigation and contact options
-          </SheetDescription>
+          <SheetTitle className="font-heading text-lg font-extrabold text-navy">
+            {t.header.menuTitle}
+          </SheetTitle>
+          <SheetDescription className="sr-only">{t.header.menuDescription}</SheetDescription>
         </div>
 
         <div className="px-3 py-3">
@@ -72,23 +75,23 @@ export function MobileNav({
             className="flex h-12 w-full items-center gap-3 rounded-lg border bg-surface px-3 text-left text-slate-text"
           >
             <Search className="size-5" aria-hidden="true" />
-            Search products
+            {t.header.searchProducts}
           </button>
         </div>
 
-        <nav aria-label="Mobile" className="px-3 pb-3">
+        <nav aria-label={t.nav.mobileLabel} className="px-3 pb-3">
           <ul className="grid gap-0.5">
             {mainNav.map((item) =>
               item.href === "/products/" ? (
                 <li key={item.href}>
-                  <details className="group" open={isActivePath(pathname, "/products/")}>
+                  <details className="group" open={isActivePath(pathname, href("/products/"))}>
                     <summary
                       className={cn(
-                        linkClass(item.href),
+                        linkClass(href(item.href)),
                         "cursor-pointer list-none justify-between [&::-webkit-details-marker]:hidden",
                       )}
                     >
-                      {item.label}
+                      {t.nav[item.key]}
                       <ChevronDown
                         className="size-4 transition-transform group-open:rotate-180"
                         aria-hidden="true"
@@ -96,10 +99,10 @@ export function MobileNav({
                     </summary>
                     <div className="mt-1 mb-2 grid gap-3 pl-3">
                       <Link
-                        href="/products/"
+                        href={href("/products/")}
                         className="px-3 py-1 text-sm font-semibold text-navy underline underline-offset-4"
                       >
-                        All products
+                        {t.header.allProducts}
                       </Link>
                       {nav.divisions.map((d) => (
                         <div key={d.id}>
@@ -137,19 +140,19 @@ export function MobileNav({
               ) : (
                 <li key={item.href}>
                   <Link
-                    href={item.href}
-                    aria-current={isActivePath(pathname, item.href) ? "page" : undefined}
-                    className={linkClass(item.href)}
+                    href={href(item.href)}
+                    aria-current={isActivePath(pathname, href(item.href)) ? "page" : undefined}
+                    className={linkClass(href(item.href))}
                   >
-                    {item.label}
+                    {t.nav[item.key]}
                   </Link>
                 </li>
               ),
             )}
             {secondaryNav.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className={linkClass(item.href)}>
-                  {item.label}
+                <Link href={href(item.href)} className={linkClass(href(item.href))}>
+                  {t.nav[item.key]}
                 </Link>
               </li>
             ))}
@@ -157,6 +160,7 @@ export function MobileNav({
         </nav>
 
         <div className="mt-auto grid gap-2 border-t bg-surface p-4">
+          <LanguageSwitcher tone="light" className="mb-1 justify-center text-sm text-charcoal" />
           <QuoteButton className="w-full" onClickCapture={() => setOpen(false)} />
           <div className="grid grid-cols-2 gap-2">
             <Button asChild variant="whatsapp">
@@ -170,7 +174,7 @@ export function MobileNav({
             </Button>
             <Button asChild variant="outline">
               <a href={`tel:${contactConfig.phone.e164}`}>
-                <Phone aria-hidden="true" /> Call
+                <Phone aria-hidden="true" /> {t.header.call}
               </a>
             </Button>
           </div>

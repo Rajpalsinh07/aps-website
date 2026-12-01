@@ -19,37 +19,47 @@ import { applicationPath, divisionPath, productPath } from "@/lib/paths";
 import { productJsonLd } from "@/lib/seo/jsonld";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { cn } from "@/lib/utils";
+import { fmt, type Locale, localePath } from "@/i18n/config";
+import { getPages } from "@/i18n/pages";
+import { getUi } from "@/i18n/ui";
 import { buildContextMessage, buildWhatsAppUrl } from "@/lib/whatsapp";
 
-export const dynamicParams = false;
+export const productStaticParams = getProductStaticParams;
 
-export async function generateStaticParams() {
-  return getProductStaticParams();
-}
-
-export async function generateMetadata({ params }: PageProps<"/products/[division]/[slug]">) {
-  const { division, slug } = await params;
-  const product = await getProduct(division, slug);
+export async function productMetadata(division: string, slug: string, locale: Locale) {
+  const product = await getProduct(division, slug, locale);
   if (!product) return {};
   return buildMetadata({
     title: product.seo.title,
     description: product.seo.description,
     path: productPath(product),
+    locale,
     image: `/images/og/products/${product.slug}.jpg`,
   });
 }
 
-export default async function ProductPage({ params }: PageProps<"/products/[division]/[slug]">) {
-  const { division: divisionId, slug } = await params;
-  const product = await getProduct(divisionId, slug);
-  const division = await getDivision(divisionId);
+/** Product detail page, shared by English and the /gu, /hi versions. */
+export async function ProductPage({
+  divisionId,
+  slug,
+  locale,
+}: {
+  divisionId: string;
+  slug: string;
+  locale: Locale;
+}) {
+  const t = getPages(locale).product;
+  const ui = getUi(locale);
+  const nav = getPages(locale).products;
+  const product = await getProduct(divisionId, slug, locale);
+  const division = await getDivision(divisionId, locale);
   if (!product || !division) notFound();
 
   const [categories, applications, related, catalogue] = await Promise.all([
-    getCategories(division.id),
-    getApplicationsByIds(product.applications),
-    getRelatedProducts(product, 4),
-    getCatalogue(division.catalogueId),
+    getCategories(division.id, locale),
+    getApplicationsByIds(product.applications, locale),
+    getRelatedProducts(product, 4, locale),
+    getCatalogue(division.catalogueId, locale),
   ]);
   const category = categories.find((c) => c.id === product.category);
   const red = division.accent === "red";
@@ -60,7 +70,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[divi
   }));
   const whatsappHref = buildWhatsAppUrl(buildContextMessage(product.name));
   const relatedDivision = async (id: string) =>
-    id === division.id ? division : await getDivision(id);
+    id === division.id ? division : await getDivision(id, locale);
   const relatedWithDivision = await Promise.all(
     related.map(async (p) => ({ p, d: (await relatedDivision(p.division))! })),
   );
@@ -72,10 +82,11 @@ export default async function ProductPage({ params }: PageProps<"/products/[divi
         <div className="container-site py-6 lg:py-8">
           <Breadcrumbs
             items={[
-              { name: "Products", href: "/products/" },
-              { name: division.name, href: divisionPath(division.id) },
-              { name: product.name, href: productPath(product) },
+              { name: nav.title, href: localePath(locale, "/products/") },
+              { name: division.name, href: localePath(locale, divisionPath(division.id)) },
+              { name: product.name, href: localePath(locale, productPath(product)) },
             ]}
+            locale={locale}
           />
           <div className="mt-6 grid gap-8 lg:mt-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-14">
             <ProductGallery images={gallery} productName={product.name} />
@@ -83,7 +94,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[divi
             <div className="lg:py-4">
               <div className="flex flex-wrap items-center gap-2 text-xs font-bold tracking-wider uppercase">
                 <Link
-                  href={divisionPath(division.id)}
+                  href={localePath(locale, divisionPath(division.id))}
                   className={cn(
                     "rounded-full px-3 py-1.5 hover:underline",
                     red ? "bg-brand-red-50 text-brand-red-700" : "bg-navy-50 text-navy-700",
@@ -93,7 +104,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[divi
                 </Link>
                 {category && (
                   <Link
-                    href={`${divisionPath(division.id)}?category=${category.id}`}
+                    href={`${localePath(locale, divisionPath(division.id))}?category=${category.id}`}
                     className="rounded-full border px-3 py-1.5 text-slate-text hover:text-navy hover:underline"
                   >
                     {category.name}
@@ -106,7 +117,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[divi
               </p>
 
               {product.features.length > 0 && (
-                <ul className="mt-6 grid gap-2.5 sm:grid-cols-2" aria-label="Key features">
+                <ul className="mt-6 grid gap-2.5 sm:grid-cols-2" aria-label={t.keyFeatures}>
                   {product.features.map((f) => (
                     <li key={f} className="flex items-start gap-2.5 font-medium text-charcoal">
                       <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-navy text-white">
@@ -132,13 +143,11 @@ export default async function ProductPage({ params }: PageProps<"/products/[divi
               )}
 
               <div id="product-actions" className="mt-8 grid gap-3 sm:flex sm:flex-wrap">
-                <QuoteButton productId={product.id} size="lg">
-                  Get a Quote
-                </QuoteButton>
+                <QuoteButton productId={product.id} size="lg" />
                 <Button asChild variant="whatsapp" size="lg">
                   <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
-                    <MessageCircle aria-hidden="true" /> WhatsApp
-                    <span className="sr-only">(opens in a new tab)</span>
+                    <MessageCircle aria-hidden="true" /> {t.whatsapp}
+                    <span className="sr-only">{ui.whatsapp.newTab}</span>
                   </a>
                 </Button>
                 <Button asChild variant="outline" size="lg">
@@ -147,9 +156,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[divi
                   </a>
                 </Button>
               </div>
-              <p className="mt-4 text-sm text-slate-text">
-                Wholesale, dealer and bulk enquiries welcome. Prices are shared on request.
-              </p>
+              <p className="mt-4 text-sm text-slate-text">{t.bulkNote}</p>
               {catalogue && (
                 <a
                   href={asset(catalogue.file)}
@@ -157,7 +164,10 @@ export default async function ProductPage({ params }: PageProps<"/products/[divi
                   className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-navy underline-offset-4 hover:underline"
                 >
                   <Download className="size-4" aria-hidden="true" />
-                  Download the {division.name} catalogue ({catalogue.fileSizeLabel})
+                  {fmt(t.downloadCatalogue, {
+                    division: division.name,
+                    size: catalogue.fileSizeLabel,
+                  })}
                 </a>
               )}
             </div>
@@ -170,7 +180,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[divi
         <div className="container-site grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-14">
           <div>
             <h2 id="overview-heading" className="type-h2 font-extrabold">
-              Product overview
+              {t.overview}
             </h2>
             <div className="mt-5 grid gap-4 text-[17px] leading-relaxed text-charcoal">
               {product.description.map((para) => (
@@ -180,7 +190,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[divi
 
             {product.benefits.length > 0 && (
               <>
-                <h3 className="mt-10 text-xl font-bold">Why choose it</h3>
+                <h3 className="mt-10 text-xl font-bold">{t.whyChooseIt}</h3>
                 <ul className="mt-4 grid gap-3">
                   {product.benefits.map((b) => (
                     <li
@@ -199,29 +209,29 @@ export default async function ProductPage({ params }: PageProps<"/products/[divi
           <div className="grid content-start gap-6">
             {product.specifications.length > 0 && (
               <div className="rounded-xl border bg-white p-5 sm:p-6">
-                <h2 className="text-xl font-bold">Specifications</h2>
+                <h2 className="text-xl font-bold">{t.specifications}</h2>
                 <table className="mt-4 w-full text-left text-[15px]">
-                  <caption className="sr-only">{product.name} specifications</caption>
+                  <caption className="sr-only">
+                    {fmt(t.specificationsCaption, { name: product.name })}
+                  </caption>
                   <tbody>
                     {product.specifications.map((s) => (
                       <tr key={s.label} className="border-t first:border-t-0">
                         <th scope="row" className="py-2.5 pr-4 font-semibold text-slate-text">
-                          {s.label}
+                          {t.specLabels[s.label] ?? s.label}
                         </th>
                         <td className="py-2.5 font-semibold text-charcoal">{s.value}</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
-                <p className="mt-3 text-xs text-slate-text">
-                  As listed in the APS product catalogue.
-                </p>
+                <p className="mt-3 text-xs text-slate-text">{t.specsSource}</p>
               </div>
             )}
 
             {product.colours.length > 0 && (
               <div className="rounded-xl border bg-white p-5 sm:p-6">
-                <h2 className="text-xl font-bold">Colours</h2>
+                <h2 className="text-xl font-bold">{t.colours}</h2>
                 <ul className="mt-4 flex flex-wrap gap-2">
                   {product.colours.map((c) => (
                     <li
@@ -244,7 +254,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[divi
 
             {product.sizes.length > 0 && (
               <div className="rounded-xl border bg-white p-5 sm:p-6">
-                <h2 className="text-xl font-bold">Sizes</h2>
+                <h2 className="text-xl font-bold">{t.sizes}</h2>
                 <ul className="mt-4 flex flex-wrap gap-2">
                   {product.sizes.map((s) => (
                     <li
@@ -260,7 +270,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[divi
 
             {applications.length > 0 && (
               <div className="rounded-xl border bg-white p-5 sm:p-6">
-                <h2 className="text-xl font-bold">Applications</h2>
+                <h2 className="text-xl font-bold">{t.applications}</h2>
                 <ul className="mt-4 grid gap-2">
                   {applications.map((a) => (
                     <li key={a.id}>
@@ -287,13 +297,9 @@ export default async function ProductPage({ params }: PageProps<"/products/[divi
             )}
 
             <div className="on-dark rounded-xl bg-navy p-5 text-white sm:p-6">
-              <h2 className="text-xl font-bold text-white">Need a specific size or quantity?</h2>
-              <p className="mt-2 text-white/80">
-                Tell us what you need and our team will confirm availability, packing and pricing.
-              </p>
-              <QuoteButton productId={product.id} className="mt-5 w-full sm:w-auto">
-                Get a Quote
-              </QuoteButton>
+              <h2 className="text-xl font-bold text-white">{t.needSizeTitle}</h2>
+              <p className="mt-2 text-white/80">{t.needSizeText}</p>
+              <QuoteButton productId={product.id} className="mt-5 w-full sm:w-auto" />
             </div>
           </div>
         </div>
@@ -305,19 +311,25 @@ export default async function ProductPage({ params }: PageProps<"/products/[divi
             <div className="flex flex-wrap items-end justify-between gap-6">
               <SectionHeading
                 id="related-heading"
-                eyebrow="You may also need"
-                title="Related products"
+                eyebrow={t.relatedEyebrow}
+                title={t.relatedTitle}
               />
               <Button asChild variant="outline">
-                <Link href={divisionPath(division.id)}>
-                  All {division.shortName} products <ArrowRight aria-hidden="true" />
+                <Link href={localePath(locale, divisionPath(division.id))}>
+                  {fmt(t.allDivisionProducts, { division: division.shortName })}{" "}
+                  <ArrowRight aria-hidden="true" />
                 </Link>
               </Button>
             </div>
             <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {relatedWithDivision.map(({ p, d }) => (
                 <li key={p.id}>
-                  <ProductCard product={p} divisionName={d.name} accent={d.accent} />
+                  <ProductCard
+                    product={p}
+                    divisionName={d.name}
+                    accent={d.accent}
+                    locale={locale}
+                  />
                 </li>
               ))}
             </ul>
@@ -328,15 +340,13 @@ export default async function ProductPage({ params }: PageProps<"/products/[divi
       {/* Mobile enquiry bar */}
       <EnquiryBar>
         <div className="mx-auto flex max-w-xl gap-2">
-          <QuoteButton productId={product.id} className="flex-1" icon={false}>
-            Get a Quote
-          </QuoteButton>
+          <QuoteButton productId={product.id} className="flex-1" icon={false} />
           <Button asChild variant="whatsapp" size="icon" className="size-11">
             <a
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="WhatsApp APS about this product (opens in a new tab)"
+              aria-label={ui.whatsapp.productLabel}
             >
               <MessageCircle aria-hidden="true" />
             </a>
@@ -344,7 +354,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[divi
           <Button asChild variant="outline" size="icon" className="size-11">
             <a
               href={`tel:${contactConfig.phone.e164}`}
-              aria-label={`Call APS on ${contactConfig.phone.display}`}
+              aria-label={fmt(ui.whatsapp.callLabel, { phone: contactConfig.phone.display })}
             >
               <Phone aria-hidden="true" />
             </a>

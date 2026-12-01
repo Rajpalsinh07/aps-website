@@ -7,36 +7,49 @@
  */
 import { enterprisesProducts } from "@/data/products/enterprises";
 import { industriesProducts } from "@/data/products/industries";
+import type { Locale } from "@/i18n/config";
+import { localizeProduct } from "@/lib/data/localize";
 import type { DivisionId, Product } from "@/types";
 
 const allProducts: Product[] = [...enterprisesProducts, ...industriesProducts];
 
-const published = () =>
+const published = (locale: Locale = "en") =>
   allProducts
     .filter((p) => p.status === "published")
     .sort((a, b) =>
       a.division === b.division ? a.sortOrder - b.sortOrder : a.division.localeCompare(b.division),
-    );
+    )
+    .map((p) => localizeProduct(p, locale));
 
-export async function getAllProducts(): Promise<Product[]> {
-  return published();
+export async function getAllProducts(locale: Locale = "en"): Promise<Product[]> {
+  return published(locale);
 }
 
-export async function getProductsByDivision(division: DivisionId): Promise<Product[]> {
-  return published().filter((p) => p.division === division);
+export async function getProductsByDivision(
+  division: DivisionId,
+  locale: Locale = "en",
+): Promise<Product[]> {
+  return published(locale).filter((p) => p.division === division);
 }
 
-export async function getProduct(division: string, slug: string): Promise<Product | undefined> {
-  return published().find((p) => p.division === division && p.slug === slug);
+export async function getProduct(
+  division: string,
+  slug: string,
+  locale: Locale = "en",
+): Promise<Product | undefined> {
+  return published(locale).find((p) => p.division === division && p.slug === slug);
 }
 
-export async function getProductById(id: string): Promise<Product | undefined> {
-  return published().find((p) => p.id === id);
+export async function getProductById(
+  id: string,
+  locale: Locale = "en",
+): Promise<Product | undefined> {
+  return published(locale).find((p) => p.id === id);
 }
 
-export async function getFeaturedProducts(limit = 8): Promise<Product[]> {
+export async function getFeaturedProducts(limit = 8, locale: Locale = "en"): Promise<Product[]> {
   // Alternate divisions so the homepage shows both ranges evenly.
-  const featured = published().filter((p) => p.featured);
+  const featured = published(locale).filter((p) => p.featured);
   const a = featured.filter((p) => p.division === "aps-enterprises");
   const b = featured.filter((p) => p.division === "aps-industries");
   const mixed: Product[] = [];
@@ -48,8 +61,12 @@ export async function getFeaturedProducts(limit = 8): Promise<Product[]> {
 }
 
 /** Explicit related ids first, then same-category, then same-division products. */
-export async function getRelatedProducts(product: Product, limit = 4): Promise<Product[]> {
-  const pool = published().filter((p) => p.id !== product.id);
+export async function getRelatedProducts(
+  product: Product,
+  limit = 4,
+  locale: Locale = "en",
+): Promise<Product[]> {
+  const pool = published(locale).filter((p) => p.id !== product.id);
   const picked: Product[] = [];
   const add = (p?: Product) => {
     if (p && !picked.some((x) => x.id === p.id) && picked.length < limit) picked.push(p);
@@ -67,4 +84,3 @@ export async function getProductsForApplication(applicationId: string): Promise<
 export async function getProductStaticParams(): Promise<{ division: string; slug: string }[]> {
   return published().map((p) => ({ division: p.division, slug: p.slug }));
 }
-

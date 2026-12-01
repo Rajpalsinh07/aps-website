@@ -1,6 +1,8 @@
 "use client";
 
 import { ChevronLeft, ChevronRight, Expand, ImageOff, X, ZoomIn, ZoomOut } from "lucide-react";
+import { useI18n } from "@/i18n/client";
+import { fmt } from "@/i18n/config";
 import { Dialog as DialogPrimitive } from "radix-ui";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ResolvedImage } from "@/lib/images";
@@ -32,6 +34,7 @@ export function ProductGallery({
   productName: string;
 }) {
   const [index, setIndex] = useState(0);
+  const t = useI18n().t.gallery;
   const [lightbox, setLightbox] = useState(false);
   const trackRef = useRef<HTMLDivElement>(null);
   const openerRef = useRef<HTMLButtonElement>(null);
@@ -71,7 +74,7 @@ export function ProductGallery({
           aria-roledescription={multiple ? "carousel" : undefined}
           // Focusable so keyboard users can scroll the images with the arrow keys.
           tabIndex={multiple ? 0 : undefined}
-          aria-label={multiple ? `${productName} images` : undefined}
+          aria-label={multiple ? fmt(t.images, { name: productName }) : undefined}
         >
           {images.map((img, i) => (
             <div
@@ -79,7 +82,7 @@ export function ProductGallery({
               className="relative aspect-square w-full shrink-0 snap-center"
               role={multiple ? "group" : undefined}
               aria-roledescription={multiple ? "slide" : undefined}
-              aria-label={multiple ? `Image ${i + 1} of ${count}` : undefined}
+              aria-label={multiple ? fmt(t.imageOf, { n: i + 1, count }) : undefined}
               aria-hidden={multiple && i !== index ? true : undefined}
               inert={multiple && i !== index ? true : undefined}
             >
@@ -102,20 +105,20 @@ export function ProductGallery({
             className="absolute top-3 right-3 inline-flex size-11 items-center justify-center rounded-full border bg-white/95 text-navy shadow-card transition-colors hover:bg-navy hover:text-white"
           >
             <Expand className="size-5" aria-hidden="true" />
-            <span className="sr-only">View larger image</span>
+            <span className="sr-only">{t.viewLarger}</span>
           </button>
         )}
 
         {multiple && (
           <>
-            <StageArrow side="left" onClick={() => goTo(index - 1)} label="Previous image" />
-            <StageArrow side="right" onClick={() => goTo(index + 1)} label="Next image" />
+            <StageArrow side="left" onClick={() => goTo(index - 1)} label={t.previous} />
+            <StageArrow side="right" onClick={() => goTo(index + 1)} label={t.next} />
           </>
         )}
       </div>
 
       {multiple && (
-        <ul className="flex gap-3 overflow-x-auto pb-1" aria-label="Choose image">
+        <ul className="flex gap-3 overflow-x-auto pb-1" aria-label={t.chooseImage}>
           {images.map((img, i) => (
             <li key={i} className="shrink-0">
               <button
@@ -128,7 +131,7 @@ export function ProductGallery({
                 )}
               >
                 <span className="sr-only">
-                  Show image {i + 1} of {count}: {img.alt}
+                  {fmt(t.showImage, { n: i + 1, count, alt: img.alt })}
                 </span>
                 <Picture image={img} sizes="96px" decorative />
               </button>
@@ -193,6 +196,7 @@ function Lightbox({
   productName: string;
 }) {
   const [zoom, setZoom] = useState<{ x: number; y: number } | null>(null);
+  const t = useI18n().t.gallery;
   const count = images.length;
   const image = images[index];
 
@@ -251,7 +255,7 @@ function Lightbox({
             </DialogPrimitive.Title>
             <DialogPrimitive.Close className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-white/10 hover:bg-white/20">
               <X className="size-5" aria-hidden="true" />
-              <span className="sr-only">Close</span>
+              <span className="sr-only">{t.close}</span>
             </DialogPrimitive.Close>
           </div>
 
@@ -265,7 +269,7 @@ function Lightbox({
                   zoom ? "cursor-zoom-out" : "cursor-zoom-in",
                 )}
               >
-                <span className="sr-only">{zoom ? "Zoom out" : "Zoom in"}</span>
+                <span className="sr-only">{zoom ? t.zoomOut : t.zoomIn}</span>
                 <Picture
                   image={image}
                   sizes="100vw"
@@ -282,7 +286,7 @@ function Lightbox({
                   className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full bg-navy/80 px-3 py-1.5 text-xs font-semibold text-white"
                 >
                   {zoom ? <ZoomOut className="size-4" /> : <ZoomIn className="size-4" />}
-                  {zoom ? "Click to zoom out" : "Click to zoom"}
+                  {zoom ? t.clickToZoomOut : t.clickToZoom}
                 </span>
               </button>
             ) : null}
@@ -295,7 +299,7 @@ function Lightbox({
                   className="absolute top-1/2 left-6 inline-flex size-12 -translate-y-1/2 items-center justify-center rounded-full bg-navy/80 text-white hover:bg-navy sm:left-4"
                 >
                   <ChevronLeft className="size-6" aria-hidden="true" />
-                  <span className="sr-only">Previous image</span>
+                  <span className="sr-only">{t.previous}</span>
                 </button>
                 <button
                   type="button"
@@ -303,7 +307,7 @@ function Lightbox({
                   className="absolute top-1/2 right-6 inline-flex size-12 -translate-y-1/2 items-center justify-center rounded-full bg-navy/80 text-white hover:bg-navy sm:right-4"
                 >
                   <ChevronRight className="size-6" aria-hidden="true" />
-                  <span className="sr-only">Next image</span>
+                  <span className="sr-only">{t.next}</span>
                 </button>
               </>
             )}
@@ -336,12 +340,13 @@ function Picture({
   priority?: boolean;
   decorative?: boolean;
 }) {
+  const t = useI18n().t.gallery;
   const r = image.resolved;
   if (!r) {
     return (
       <div
         role={decorative ? undefined : "img"}
-        aria-label={decorative ? undefined : `${image.alt} (image coming soon)`}
+        aria-label={decorative ? undefined : fmt(t.comingSoonLabel, { alt: image.alt })}
         className={cn(
           "flex size-full flex-col items-center justify-center gap-2 bg-navy-50 text-navy/60",
           className,
@@ -349,7 +354,7 @@ function Picture({
       >
         <ImageOff className="size-6" aria-hidden="true" />
         {!decorative && (
-          <span className="text-xs font-medium tracking-wide uppercase">Image coming soon</span>
+          <span className="text-xs font-medium tracking-wide uppercase">{t.comingSoon}</span>
         )}
       </div>
     );

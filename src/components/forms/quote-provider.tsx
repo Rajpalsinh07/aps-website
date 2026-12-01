@@ -10,6 +10,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { useI18n } from "@/i18n/client";
 
 // The form (react-hook-form + zod) only loads when the modal first opens.
 const QuoteForm = dynamic(() => import("@/components/forms/quote-form").then((m) => m.QuoteForm), {
@@ -35,6 +36,7 @@ export function QuoteProvider({
   children: React.ReactNode;
 }) {
   const [isOpen, setIsOpen] = useState(false);
+  const { t } = useI18n();
   const [productId, setProductId] = useState<string | undefined>();
   // Changing the key remounts the form so each opening starts fresh.
   const [formKey, setFormKey] = useState(0);
@@ -67,11 +69,10 @@ export function QuoteProvider({
         >
           <DialogHeader className="pr-10">
             <DialogTitle className="font-heading text-xl font-extrabold text-navy">
-              Get a Quote
+              {t.quote.title}
             </DialogTitle>
             <DialogDescription className="text-sm text-slate-text">
-              Tell us what you need. We&apos;ll prepare a WhatsApp message for you to send to our
-              team.
+              {t.quote.description}
             </DialogDescription>
           </DialogHeader>
           {isOpen && <QuoteForm key={formKey} products={products} defaultProductId={productId} />}

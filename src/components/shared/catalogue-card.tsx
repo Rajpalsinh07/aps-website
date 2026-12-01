@@ -3,6 +3,8 @@ import { AppImage } from "@/components/shared/app-image";
 import { Button } from "@/components/ui/button";
 import { asset } from "@/lib/asset";
 import { cn } from "@/lib/utils";
+import { fmt, type Locale } from "@/i18n/config";
+import { getPages } from "@/i18n/pages";
 import type { Catalogue, Division } from "@/types";
 
 /**
@@ -13,11 +15,14 @@ export function CatalogueCard({
   catalogue,
   division,
   headingLevel: Heading = "h3",
+  locale = "en",
 }: {
   catalogue: Catalogue;
   division: Division;
   headingLevel?: "h2" | "h3";
+  locale?: Locale;
 }) {
+  const t = getPages(locale).catalogue;
   const red = division.accent === "red";
   const href = asset(catalogue.file);
   return (
@@ -49,18 +54,18 @@ export function CatalogueCard({
           {catalogue.description}
         </p>
         <p className="mt-3 text-xs text-slate-text">
-          {catalogue.pages} pages · {catalogue.fileSizeLabel}
+          {fmt(t.pages, { pages: catalogue.pages, size: catalogue.fileSizeLabel })}
         </p>
         <div className="mt-5 flex flex-wrap gap-2">
           <Button asChild variant={red ? "default" : "secondary"} size="sm">
             <a href={href} target="_blank" rel="noopener noreferrer">
-              <ExternalLink aria-hidden="true" /> View Catalogue
-              <span className="sr-only">(PDF, opens in a new tab)</span>
+              <ExternalLink aria-hidden="true" /> {t.view}
+              <span className="sr-only">{t.viewSr}</span>
             </a>
           </Button>
           <Button asChild variant="outline" size="sm">
             <a href={href} download>
-              <Download aria-hidden="true" /> Download PDF
+              <Download aria-hidden="true" /> {t.download}
             </a>
           </Button>
         </div>

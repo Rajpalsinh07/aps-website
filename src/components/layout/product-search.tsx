@@ -5,6 +5,8 @@ import { ArrowRight, Search } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import { useI18n } from "@/i18n/client";
+import { fmt } from "@/i18n/config";
 import type { NavProduct } from "@/lib/data/navigation";
 import { searchProducts } from "@/lib/search";
 
@@ -22,6 +24,7 @@ export function ProductSearch({
   products: NavProduct[];
 }) {
   const router = useRouter();
+  const { t } = useI18n();
   const [query, setQuery] = useState("");
   const results = useMemo(() => searchProducts(query, products), [query, products]);
 
@@ -43,18 +46,20 @@ export function ProductSearch({
         showCloseButton={false}
         className="top-[12vh] translate-y-0 gap-0 overflow-hidden p-0 sm:max-w-xl sm:p-0"
       >
-        <DialogTitle className="sr-only">Search products</DialogTitle>
-        <DialogDescription className="sr-only">
-          Type a product name, type or use. Use the arrow keys to choose a result and Enter to open
-          it.
-        </DialogDescription>
-        <Cmdk shouldFilter={false} label="Search products" loop className="flex min-w-0 flex-col">
+        <DialogTitle className="sr-only">{t.header.searchProducts}</DialogTitle>
+        <DialogDescription className="sr-only">{t.search.description}</DialogDescription>
+        <Cmdk
+          shouldFilter={false}
+          label={t.header.searchProducts}
+          loop
+          className="flex min-w-0 flex-col"
+        >
           <div className="flex items-center gap-3 border-b px-4">
             <Search className="size-5 shrink-0 text-slate-text" aria-hidden="true" />
             <Cmdk.Input
               value={query}
               onValueChange={setQuery}
-              placeholder="Search tapes, film, plugs, conduit…"
+              placeholder={t.search.placeholder}
               className="h-14 w-full bg-transparent text-base text-charcoal outline-none placeholder:text-slate-text"
               autoFocus
             />
@@ -64,7 +69,7 @@ export function ProductSearch({
           </div>
           <Cmdk.List className="max-h-[min(60vh,28rem)] overflow-y-auto p-2">
             <Cmdk.Empty className="px-3 py-10 text-center text-sm text-slate-text">
-              No products match “{query}”. Try “tape”, “packing” or “conduit”.
+              {fmt(t.search.empty, { query })}
             </Cmdk.Empty>
             {["aps-enterprises", "aps-industries"].map((division) => {
               const items = results.filter((p) => p.division === division);

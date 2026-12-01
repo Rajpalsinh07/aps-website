@@ -10,37 +10,39 @@ import { Button } from "@/components/ui/button";
 import { getCatalogue, getCategories, getDivision, getDivisions } from "@/lib/data/catalog";
 import { getProductsByDivision } from "@/lib/data/products";
 import { divisionPath } from "@/lib/paths";
+import { fmt, type Locale, localePath } from "@/i18n/config";
+import { getPages } from "@/i18n/pages";
 import { buildMetadata } from "@/lib/seo/metadata";
 
-export const dynamicParams = false;
-
-export async function generateStaticParams() {
+export async function divisionStaticParams() {
   const divisions = await getDivisions();
   return divisions.map((d) => ({ division: d.id }));
 }
 
-export async function generateMetadata({ params }: PageProps<"/products/[division]">) {
-  const { division: id } = await params;
-  const division = await getDivision(id);
+export async function divisionMetadata(id: string, locale: Locale) {
+  const division = await getDivision(id, locale);
   if (!division) return {};
   return buildMetadata({
     title: division.seo.title,
     description: division.seo.description,
     path: divisionPath(division.id),
+    locale,
     image: `/images/og/${division.id}-range.jpg`,
   });
 }
 
-export default async function DivisionPage({ params }: PageProps<"/products/[division]">) {
-  const { division: id } = await params;
-  const division = await getDivision(id);
+/** Division page, shared by /products/[division]/ and its /gu, /hi versions. */
+export async function DivisionPage({ id, locale }: { id: string; locale: Locale }) {
+  const t = getPages(locale).division;
+  const nav = getPages(locale).products;
+  const division = await getDivision(id, locale);
   if (!division) notFound();
 
   const [divisions, categories, products, catalogue] = await Promise.all([
-    getDivisions(),
-    getCategories(division.id),
-    getProductsByDivision(division.id),
-    getCatalogue(division.catalogueId),
+    getDivisions(locale),
+    getCategories(division.id, locale),
+    getProductsByDivision(division.id, locale),
+    getCatalogue(division.catalogueId, locale),
   ]);
   const other = divisions.find((d) => d.id !== division.id);
 
@@ -52,9 +54,10 @@ export default async function DivisionPage({ params }: PageProps<"/products/[div
         description={division.shortDescription}
         accent={division.accent}
         breadcrumbs={[
-          { name: "Products", href: "/products/" },
-          { name: division.name, href: divisionPath(division.id) },
+          { name: nav.title, href: localePath(locale, "/products/") },
+          { name: division.name, href: localePath(locale, divisionPath(division.id)) },
         ]}
+        locale={locale}
         aside={
           <div className="rounded-xl bg-white p-5 shadow-overlay">
             <AppImage image={division.logo} sizes="240px" className="h-24 w-56" />
@@ -65,7 +68,7 @@ export default async function DivisionPage({ params }: PageProps<"/products/[div
           <QuoteButton />
           {catalogue && (
             <Button asChild variant="outlineOnDark">
-              <a href="#catalogue">Product catalogue</a>
+              <a href="#catalogue">{t.catalogueButton}</a>
             </Button>
           )}
         </div>
@@ -82,7 +85,8 @@ export default async function DivisionPage({ params }: PageProps<"/products/[div
             products={products}
             divisions={divisions}
             categories={categories}
-            label={`${division.name} products`}
+            label={fmt(t.listingLabel, { division: division.name })}
+            locale={locale}
           />
         </div>
       </section>
@@ -97,32 +101,30 @@ export default async function DivisionPage({ params }: PageProps<"/products/[div
             <div>
               <p className="eyebrow mb-3 flex items-center gap-3">
                 <span className="tape-strip" aria-hidden="true" />
-                Catalogue
+                {t.catalogueEyebrow}
               </p>
               <h2 id="catalogue-heading" className="type-h2 font-extrabold">
-                The full {division.shortName} range in one PDF
+                {fmt(t.catalogueTitle, { division: division.shortName })}
               </h2>
-              <p className="mt-4 text-lg leading-relaxed text-slate-text">
-                Open the catalogue in your browser, or download it to share with your purchase team.
-              </p>
+              <p className="mt-4 text-lg leading-relaxed text-slate-text">{t.catalogueText}</p>
             </div>
-            <CatalogueCard catalogue={catalogue} division={division} />
+            <CatalogueCard catalogue={catalogue} division={division} locale={locale} />
           </div>
         </section>
       )}
 
       {other && (
-        <section aria-label="Other division" className="border-t bg-surface">
+        <section aria-label={t.otherDivision} className="border-t bg-surface">
           <div className="container-site flex flex-col gap-4 py-10 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p className="text-sm font-semibold text-slate-text">Also from APS</p>
+              <p className="text-sm font-semibold text-slate-text">{t.alsoFrom}</p>
               <p className="font-heading text-xl font-bold text-navy">
                 {other.name} – {other.tagline}
               </p>
             </div>
             <Button asChild variant="secondary">
-              <Link href={divisionPath(other.id)}>
-                Explore {other.shortName} <ArrowRight aria-hidden="true" />
+              <Link href={localePath(locale, divisionPath(other.id))}>
+                {fmt(t.explore, { division: other.shortName })} <ArrowRight aria-hidden="true" />
               </Link>
             </Button>
           </div>

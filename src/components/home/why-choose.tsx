@@ -1,17 +1,20 @@
 import { Icon } from "@/components/shared/icon";
 import { Reveal } from "@/components/shared/reveal";
 import { SectionHeading } from "@/components/shared/section-heading";
+import type { Locale } from "@/i18n/config";
+import { getPages } from "@/i18n/pages";
 import type { Feature } from "@/types";
 
 /** Section 6 – qualitative strengths. No statistics or certifications. */
-export function WhyChoose({ features }: { features: Feature[] }) {
+export function WhyChoose({ features, locale }: { features: Feature[]; locale: Locale }) {
+  const t = getPages(locale).home;
   return (
     <section className="section-y" aria-labelledby="why-heading">
       <div className="container-site">
         <SectionHeading
           id="why-heading"
-          eyebrow="Why choose APS"
-          title="A dependable partner for your business"
+          eyebrow={t.whyEyebrow}
+          title={t.whyTitle}
           align="center"
           className="mx-auto"
         />
