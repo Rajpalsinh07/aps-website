@@ -26,12 +26,12 @@ export function TopBar() {
           <Link href="/become-a-dealer/" className="hidden font-medium hover:text-white md:inline">
             Become a Dealer
           </Link>
-          <span className="hidden h-4 w-px bg-white/20 md:block" aria-hidden="true" />
+          {/* Phones only: from `sm` up the header shows "Request a Quote". */}
           <QuoteButton
             variant="link"
             size="sm"
             icon={false}
-            className="h-auto px-0 text-[13px] font-semibold text-white hover:text-white"
+            className="h-auto px-0 text-[13px] font-semibold text-white hover:text-white sm:hidden"
           >
             Quick Enquiry
           </QuoteButton>

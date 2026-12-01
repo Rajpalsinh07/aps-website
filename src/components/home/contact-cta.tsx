@@ -1,10 +1,11 @@
-import { MapPin, MessageCircle, Phone } from "lucide-react";
+import { ArrowRight, MapPin, MessageCircle, Phone } from "lucide-react";
+import Link from "next/link";
 import { QuoteButton } from "@/components/forms/quote-button";
 import { Button } from "@/components/ui/button";
 import { contactConfig, fullAddress } from "@/config/contact";
 import { buildContextMessage, buildWhatsAppUrl } from "@/lib/whatsapp";
 
-/** Section 9 – final call to action before the footer. */
+/** Section 9 – final call to action before the footer (also points dealers to their page). */
 export function ContactCta() {
   return (
     <section className="border-t bg-surface" aria-labelledby="contact-cta-heading">
@@ -33,6 +34,15 @@ export function ContactCta() {
               </a>
             </Button>
           </div>
+          <p className="mt-6 text-slate-text">
+            Wholesaler, retailer or distributor?{" "}
+            <Link
+              href="/become-a-dealer/"
+              className="inline-flex items-center gap-1 font-semibold text-navy underline underline-offset-4 hover:text-brand-red-700"
+            >
+              Become an APS dealer <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+          </p>
         </div>
         <div className="grid gap-4 rounded-xl border bg-white p-6 shadow-card sm:p-8">
           <a href={`tel:${contactConfig.phone.e164}`} className="group flex items-center gap-4">

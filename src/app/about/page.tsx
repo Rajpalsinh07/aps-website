@@ -1,19 +1,12 @@
 import { ArrowRight, Eye, Target } from "lucide-react";
 import Link from "next/link";
-import { DealerCta } from "@/components/home/dealer-cta";
-import { DivisionCards } from "@/components/home/division-cards";
-import { WhyChoose } from "@/components/home/why-choose";
 import { AppImage } from "@/components/shared/app-image";
 import { Icon } from "@/components/shared/icon";
 import { PageBanner } from "@/components/shared/page-banner";
 import { Reveal } from "@/components/shared/reveal";
 import { SectionHeading } from "@/components/shared/section-heading";
-import { company, whyChoose } from "@/data/company";
-import { getCategories, getDivisions } from "@/lib/data/catalog";
-import { getAllProducts } from "@/lib/data/products";
-import { divisionPath, productPath } from "@/lib/paths";
+import { company } from "@/data/company";
 import { buildMetadata } from "@/lib/seo/metadata";
-import { cn } from "@/lib/utils";
 
 export const metadata = buildMetadata({
   title: "About APS – Manufacturer in Ahmedabad",
@@ -40,13 +33,7 @@ const approach = [
   },
 ];
 
-export default async function AboutPage() {
-  const [divisions, categories, products] = await Promise.all([
-    getDivisions(),
-    getCategories(),
-    getAllProducts(),
-  ]);
-
+export default function AboutPage() {
   return (
     <main id="main-content" className="flex-1">
       <PageBanner
@@ -86,10 +73,6 @@ export default async function AboutPage() {
           </Reveal>
         </div>
       </section>
-
-      <div className="bg-surface">
-        <DivisionCards divisions={divisions} categories={categories} />
-      </div>
 
       {/* Vision & mission */}
       <section className="on-dark section-y bg-navy" aria-label="Vision and mission">
@@ -138,65 +121,8 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      {/* Range overview */}
-      <section className="section-y bg-surface" aria-labelledby="range-heading">
-        <div className="container-site">
-          <SectionHeading
-            id="range-heading"
-            eyebrow="Our range"
-            title="Product range at a glance"
-            description="Every product in both divisions, grouped by category."
-          />
-          <div className="mt-10 grid gap-6 lg:grid-cols-2">
-            {divisions.map((d) => (
-              <div
-                key={d.id}
-                className={cn(
-                  "rounded-xl border border-t-4 bg-white p-6 sm:p-8",
-                  d.accent === "red" ? "border-t-brand-red" : "border-t-navy",
-                )}
-              >
-                <h3 className="text-xl font-extrabold">
-                  <Link href={divisionPath(d.id)} className="underline-offset-4 hover:underline">
-                    {d.name}
-                  </Link>
-                </h3>
-                <p className="text-sm text-slate-text">{d.tagline}</p>
-                <dl className="mt-6 grid gap-5">
-                  {categories
-                    .filter((c) => c.divisionId === d.id)
-                    .map((c) => {
-                      const items = products.filter((p) => p.category === c.id);
-                      if (!items.length) return null;
-                      return (
-                        <div key={c.id} className="grid gap-2 sm:grid-cols-[13rem_1fr]">
-                          <dt className="flex items-center gap-2 font-semibold text-navy">
-                            <Icon name={c.icon} className="size-4 text-brand-red" />
-                            {c.name}
-                          </dt>
-                          <dd className="flex flex-wrap gap-x-4 gap-y-1">
-                            {items.map((p) => (
-                              <Link
-                                key={p.id}
-                                href={productPath(p)}
-                                className="text-[15px] text-charcoal underline-offset-4 hover:text-brand-red-700 hover:underline"
-                              >
-                                {p.name.replace(/^APS /, "")}
-                              </Link>
-                            ))}
-                          </dd>
-                        </div>
-                      );
-                    })}
-                </dl>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Customer approach */}
-      <section className="section-y" aria-labelledby="approach-heading">
+      <section className="section-y bg-surface" aria-labelledby="approach-heading">
         <div className="container-site">
           <SectionHeading
             id="approach-heading"
@@ -232,10 +158,6 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <div className="bg-surface">
-        <WhyChoose features={whyChoose} />
-      </div>
-      <DealerCta />
     </main>
   );
 }

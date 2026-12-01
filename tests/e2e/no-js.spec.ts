@@ -14,7 +14,8 @@ test("homepage content is visible without JavaScript", async ({ page }) => {
 
 test("full product grid is in the HTML and filters are hidden", async ({ page }) => {
   await page.goto("/products/");
-  await expect(page.getByRole("link", { name: "View Details" })).toHaveCount(15);
+  // Each card is one link to its product page (the stretched title link).
+  await expect(page.locator('main article a[href*="/products/aps-"]')).toHaveCount(15);
   await expect(page.getByRole("search", { name: /filter products/i })).toBeHidden();
 });
 

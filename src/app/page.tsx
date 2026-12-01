@@ -1,7 +1,6 @@
 import { AboutIntro } from "@/components/home/about-intro";
 import { CatalogueSection } from "@/components/home/catalogue-section";
 import { ContactCta } from "@/components/home/contact-cta";
-import { DealerCta } from "@/components/home/dealer-cta";
 import { DivisionCards } from "@/components/home/division-cards";
 import { FeaturedProducts } from "@/components/home/featured-products";
 import { Hero } from "@/components/home/hero";
@@ -65,7 +64,6 @@ export default async function HomePage() {
       <IndustriesGrid industries={industries} applications={applications} />
       <WhyChoose features={whyChoose} />
       <CatalogueSection catalogues={catalogues} divisions={divisions} />
-      <DealerCta />
       <ContactCta />
       <JsonLd data={localBusinessJsonLd()} />
     </main>

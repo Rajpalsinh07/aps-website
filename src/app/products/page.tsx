@@ -1,6 +1,5 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { DealerCta } from "@/components/home/dealer-cta";
 import { ProductCatalog } from "@/components/products/product-catalog";
 import { AppImage } from "@/components/shared/app-image";
 import { PageBanner } from "@/components/shared/page-banner";
@@ -70,8 +69,6 @@ export default async function ProductsPage() {
           />
         </div>
       </section>
-
-      <DealerCta />
     </main>
   );
 }

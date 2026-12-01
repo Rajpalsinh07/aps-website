@@ -1,11 +1,10 @@
-import { Download, MapPin, MessageCircle, Navigation, Phone } from "lucide-react";
+import { MapPin, MessageCircle, Navigation, Phone } from "lucide-react";
 import Link from "next/link";
 import { AppImage } from "@/components/shared/app-image";
 import { contactConfig, fullAddress } from "@/config/contact";
 import { footerQuickLinks, legalLinks } from "@/config/navigation";
 import { company } from "@/data/company";
-import { asset } from "@/lib/asset";
-import { getCatalogues, getDivisions } from "@/lib/data/catalog";
+import { getDivisions } from "@/lib/data/catalog";
 import { getAllProducts } from "@/lib/data/products";
 import { productPath } from "@/lib/paths";
 import { buildContextMessage, buildWhatsAppUrl } from "@/lib/whatsapp";
@@ -15,11 +14,7 @@ const link =
   "text-[15px] text-white/75 transition-colors hover:text-white hover:underline underline-offset-4";
 
 export async function SiteFooter() {
-  const [divisions, products, catalogues] = await Promise.all([
-    getDivisions(),
-    getAllProducts(),
-    getCatalogues(),
-  ]);
+  const [divisions, products] = await Promise.all([getDivisions(), getAllProducts()]);
   const year = new Date().getFullYear();
 
   return (
@@ -120,7 +115,7 @@ export async function SiteFooter() {
           </nav>
         ))}
 
-        {/* Quick links + catalogues */}
+        {/* Quick links (catalogues are one of them) */}
         <div className="grid content-start gap-10">
           <nav aria-label="Quick links">
             <p className={heading}>Quick Links</p>
@@ -134,26 +129,6 @@ export async function SiteFooter() {
               ))}
             </ul>
           </nav>
-          <div>
-            <p className={heading}>Catalogues</p>
-            <ul className="grid gap-2.5">
-              {catalogues.map((c) => (
-                <li key={c.id}>
-                  <a
-                    href={asset(c.file)}
-                    download
-                    className={`${link} inline-flex items-start gap-2`}
-                  >
-                    <Download className="mt-1 size-4 shrink-0 text-brand-red" aria-hidden="true" />
-                    <span>
-                      {c.title.replace(" Product Catalogue", "")}
-                      <span className="block text-xs text-white/55">{c.fileSizeLabel}</span>
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
         </div>
       </div>
 
