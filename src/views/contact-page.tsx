@@ -1,4 +1,4 @@
-import { Clock, Mail, MapPin, MessageCircle, Navigation, Phone } from "lucide-react";
+import { Clock, Mail, MapPin, Navigation, Phone } from "lucide-react";
 import { ContactForm } from "@/components/forms/contact-form";
 import { JsonLd } from "@/components/shared/json-ld";
 import { PageBanner } from "@/components/shared/page-banner";
@@ -11,6 +11,7 @@ import { type Locale, localePath } from "@/i18n/config";
 import { getPages } from "@/i18n/pages";
 import { getUi } from "@/i18n/ui";
 import { buildContextMessage, buildWhatsAppUrl } from "@/lib/whatsapp";
+import { WhatsAppIcon } from "@/components/shared/whatsapp-icon";
 
 export function contactMetadata(locale: Locale) {
   const t = getPages(locale).meta;
@@ -61,7 +62,7 @@ export function ContactPage({ locale }: { locale: Locale }) {
               className="group flex gap-4 rounded-xl border bg-white p-5 shadow-card hover:border-whatsapp/40"
             >
               <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-lg bg-whatsapp text-white">
-                <MessageCircle className="size-5" aria-hidden="true" />
+                <WhatsAppIcon className="size-5" aria-hidden="true" />
               </span>
               <span>
                 <span className="block text-sm font-semibold text-slate-text">{t.whatsapp}</span>

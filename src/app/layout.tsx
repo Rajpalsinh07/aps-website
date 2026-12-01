@@ -7,8 +7,10 @@ import { JsonLd } from "@/components/shared/json-ld";
 import { RevealObserver } from "@/components/shared/reveal-observer";
 import { WhatsAppFab } from "@/components/shared/whatsapp-fab";
 import { siteConfig } from "@/config/site";
+import { asset } from "@/lib/asset";
 import { getDivisions } from "@/lib/data/catalog";
 import { getAllProducts } from "@/lib/data/products";
+import { imageUrl } from "@/lib/images";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/seo/jsonld";
 import "./globals.css";
 
@@ -101,6 +103,11 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     id: p.id,
     name: p.name,
     divisionName: divisionName(p.division),
+    // Small WebP thumbnail for the product picker in the quote form.
+    thumb: (() => {
+      const url = imageUrl(p.featuredImage.src, 160);
+      return url ? asset(url) : null;
+    })(),
   }));
   const productNames = Object.fromEntries(products.map((p) => [p.slug, p.name]));
 

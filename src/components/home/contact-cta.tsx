@@ -1,4 +1,4 @@
-import { ArrowRight, MapPin, MessageCircle, Phone } from "lucide-react";
+import { ArrowRight, MapPin, Phone } from "lucide-react";
 import Link from "next/link";
 import { QuoteButton } from "@/components/forms/quote-button";
 import { Button } from "@/components/ui/button";
@@ -7,6 +7,7 @@ import { type Locale, localePath } from "@/i18n/config";
 import { getPages } from "@/i18n/pages";
 import { getUi } from "@/i18n/ui";
 import { buildContextMessage, buildWhatsAppUrl } from "@/lib/whatsapp";
+import { WhatsAppIcon } from "@/components/shared/whatsapp-icon";
 
 /** Section 9 – final call to action before the footer (also points dealers to their page). */
 export function ContactCta({ locale }: { locale: Locale }) {
@@ -31,7 +32,7 @@ export function ContactCta({ locale }: { locale: Locale }) {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <MessageCircle aria-hidden="true" /> {t.whatsappUs}
+                <WhatsAppIcon aria-hidden="true" /> {t.whatsappUs}
                 <span className="sr-only">{ui.whatsapp.newTab}</span>
               </a>
             </Button>

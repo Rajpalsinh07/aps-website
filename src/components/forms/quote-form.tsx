@@ -1,11 +1,12 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { MessageCircle } from "lucide-react";
+
 import { useEffect, useId } from "react";
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import { FormField, NativeSelect, fieldAria } from "@/components/forms/form-field";
 import { FormNote } from "@/components/forms/form-note";
+import { type PickerProduct, ProductPicker } from "@/components/forms/product-picker";
 import { useWhatsAppHandoff } from "@/components/forms/use-whatsapp-handoff";
 import { WhatsAppHandoff } from "@/components/forms/whatsapp-handoff";
 import { Button } from "@/components/ui/button";
@@ -15,12 +16,10 @@ import { type QuoteFormValues, quantityUnits, quoteFormSchema } from "@/lib/sche
 import { useI18n } from "@/i18n/client";
 import { errorText } from "@/i18n/errors";
 import { buildQuoteMessage } from "@/lib/whatsapp";
+import { WhatsAppIcon } from "@/components/shared/whatsapp-icon";
 
-export interface QuoteProductOption {
-  id: string;
-  name: string;
-  divisionName: string;
-}
+/** A product the quote form can pre-select; `thumb` is shown in the picker. */
+export type QuoteProductOption = PickerProduct;
 
 export const GENERAL_ENQUIRY = "General enquiry";
 
@@ -49,6 +48,7 @@ export function QuoteForm({
 
   const {
     register,
+    control,
     handleSubmit,
     setValue,
     formState: { errors, isSubmitting },
@@ -94,30 +94,36 @@ export function QuoteForm({
       aria-describedby={id("note")}
     >
       <FormField id={id("product")} label={f.product} required error={e(errors.product?.message)}>
-        <NativeSelect
-          {...register("product")}
-          {...fieldAria(id("product"), e(errors.product?.message))}
-        >
-          <option value={GENERAL_ENQUIRY}>{f.generalEnquiry}</option>
-          <optgroup label={f.enterprisesGroup}>
-            {enterprises.map((p) => (
-              <option key={p.id} value={p.name}>
-                {p.name}
-              </option>
-            ))}
-          </optgroup>
-          <optgroup label={f.industriesGroup}>
-            {industries.map((p) => (
-              <option key={p.id} value={p.name}>
-                {p.name}
-              </option>
-            ))}
-          </optgroup>
-        </NativeSelect>
+        <Controller
+          control={control}
+          name="product"
+          render={({ field }) => (
+            <ProductPicker
+              id={id("product")}
+              value={field.value}
+              onChange={field.onChange}
+              onBlur={field.onBlur}
+              invalid={Boolean(errors.product)}
+              describedBy={errors.product ? `${id("product")}-error` : undefined}
+              general={{ value: GENERAL_ENQUIRY, label: f.generalEnquiry }}
+              groups={[
+                { label: f.enterprisesGroup, products: enterprises },
+                { label: f.industriesGroup, products: industries },
+              ]}
+            />
+          )}
+        />
       </FormField>
 
-      <div className="grid grid-cols-[1fr_auto] gap-3">
-        <FormField id={id("quantity")} label={f.quantity} error={e(errors.quantity?.message)}>
+      {/* Subgrid: labels share a row and inputs share a row, so the boxes line up
+          even when the quantity label wraps to two lines on a phone. */}
+      <div className="grid grid-cols-[1fr_8rem] gap-x-3 gap-y-1.5">
+        <FormField
+          id={id("quantity")}
+          label={f.quantity}
+          error={e(errors.quantity?.message)}
+          className="row-span-3 grid-rows-subgrid"
+        >
           <Input
             inputMode="numeric"
             placeholder={f.quantityPlaceholder}
@@ -127,7 +133,7 @@ export function QuoteForm({
             {...fieldAria(id("quantity"), e(errors.quantity?.message))}
           />
         </FormField>
-        <FormField id={id("unit")} label={f.unit} required className="w-32">
+        <FormField id={id("unit")} label={f.unit} required className="row-span-3 grid-rows-subgrid">
           <NativeSelect {...register("quantityUnit")} id={id("unit")}>
             {quantityUnits.map((u) => (
               <option key={u} value={u}>
@@ -187,7 +193,7 @@ export function QuoteForm({
       <FormNote id={id("note")} />
 
       <Button type="submit" variant="whatsapp" size="lg" disabled={isSubmitting}>
-        <MessageCircle aria-hidden="true" />
+        <WhatsAppIcon aria-hidden="true" />
         {f.continueOnWhatsApp}
       </Button>
     </form>

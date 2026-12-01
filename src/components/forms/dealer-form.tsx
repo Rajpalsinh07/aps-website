@@ -1,7 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { MessageCircle } from "lucide-react";
+
 import { useId } from "react";
 import { useForm } from "react-hook-form";
 import { FormField, NativeSelect, fieldAria } from "@/components/forms/form-field";
@@ -20,6 +20,7 @@ import {
 import { useI18n } from "@/i18n/client";
 import { errorText } from "@/i18n/errors";
 import { buildDealerMessage } from "@/lib/whatsapp";
+import { WhatsAppIcon } from "@/components/shared/whatsapp-icon";
 
 /** Dealer / distributor enquiry → WhatsApp. */
 export function DealerForm() {
@@ -186,7 +187,7 @@ export function DealerForm() {
         disabled={isSubmitting}
         className="h-auto min-h-12 py-2.5 whitespace-normal sm:justify-self-start"
       >
-        <MessageCircle aria-hidden="true" />
+        <WhatsAppIcon aria-hidden="true" />
         {f.sendDealerEnquiry}
       </Button>
     </form>

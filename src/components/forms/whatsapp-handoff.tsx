@@ -1,11 +1,12 @@
 "use client";
 
-import { Check, Copy, MessageCircle, Phone } from "lucide-react";
+import { Check, Copy, Phone } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { contactConfig } from "@/config/contact";
 import { useI18n } from "@/i18n/client";
 import { cn } from "@/lib/utils";
+import { WhatsAppIcon } from "@/components/shared/whatsapp-icon";
 
 /**
  * Shown after a form is validated. The website does NOT send or store the
@@ -88,7 +89,7 @@ export function WhatsAppHandoff({
           className="flex items-center gap-2 text-base font-bold text-navy"
           tabIndex={-1}
         >
-          <MessageCircle className="size-5 text-whatsapp" aria-hidden="true" />
+          <WhatsAppIcon className="size-5 text-whatsapp" aria-hidden="true" />
           {t.ready}
         </h3>
         <p className="mt-1.5 text-sm text-charcoal">
@@ -111,7 +112,7 @@ export function WhatsAppHandoff({
       <div className={cn("grid gap-2 sm:grid-cols-2", !armed && "pointer-events-none")}>
         <Button asChild variant="whatsapp" className="sm:col-span-2">
           <a href={url} target="_blank" rel="noopener noreferrer">
-            <MessageCircle aria-hidden="true" />
+            <WhatsAppIcon aria-hidden="true" />
             {t.openWhatsApp}
           </a>
         </Button>

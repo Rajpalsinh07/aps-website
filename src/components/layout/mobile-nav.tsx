@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown, Menu, MessageCircle, Phone, Search } from "lucide-react";
+import { ChevronDown, Menu, Phone, Search } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { QuoteButton } from "@/components/forms/quote-button";
@@ -20,6 +20,7 @@ import type { NavigationData } from "@/lib/data/navigation";
 import { isActivePath } from "@/lib/paths";
 import { cn } from "@/lib/utils";
 import { buildContextMessage, buildWhatsAppUrl } from "@/lib/whatsapp";
+import { WhatsAppIcon } from "@/components/shared/whatsapp-icon";
 
 /** Off-canvas menu for screens below `lg`. Products expand per division. */
 export function MobileNav({
@@ -169,7 +170,7 @@ export function MobileNav({
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <MessageCircle aria-hidden="true" /> WhatsApp
+                <WhatsAppIcon aria-hidden="true" /> WhatsApp
               </a>
             </Button>
             <Button asChild variant="outline">

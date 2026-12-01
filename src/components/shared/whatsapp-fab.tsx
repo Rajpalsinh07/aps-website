@@ -1,11 +1,11 @@
 "use client";
 
-import { MessageCircle } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { useI18n } from "@/i18n/client";
 import { cn } from "@/lib/utils";
 import { buildContextMessage, buildWhatsAppUrl } from "@/lib/whatsapp";
+import { WhatsAppIcon } from "@/components/shared/whatsapp-icon";
 
 /**
  * Floating WhatsApp button on every public page. On product detail pages it
@@ -66,7 +66,7 @@ export function WhatsAppFab({ productNames }: { productNames: Record<string, str
         aria-hidden="true"
         className="absolute inset-0 rounded-full bg-whatsapp opacity-40 motion-safe:animate-[ping_2.4s_ease-out_3]"
       />
-      <MessageCircle className="relative size-7" aria-hidden="true" />
+      <WhatsAppIcon className="relative size-7" aria-hidden="true" />
     </a>
   );
 }

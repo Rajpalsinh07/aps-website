@@ -1,10 +1,10 @@
-import { MessageCircle } from "lucide-react";
 import { CatalogueCard } from "@/components/shared/catalogue-card";
 import { PageBanner } from "@/components/shared/page-banner";
 import { Button } from "@/components/ui/button";
 import { getCatalogues, getDivisions } from "@/lib/data/catalog";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { WhatsAppIcon } from "@/components/shared/whatsapp-icon";
 
 export const metadata = buildMetadata({
   title: "Product Catalogues (PDF)",
@@ -49,7 +49,7 @@ export default async function CataloguesPage() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <MessageCircle aria-hidden="true" /> Request on WhatsApp
+                <WhatsAppIcon aria-hidden="true" /> Request on WhatsApp
                 <span className="sr-only">(opens in a new tab)</span>
               </a>
             </Button>

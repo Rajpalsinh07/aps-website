@@ -1,4 +1,4 @@
-import { ChevronDown, MapPin, MessageCircle, Navigation, Phone } from "lucide-react";
+import { ChevronDown, MapPin, Navigation, Phone } from "lucide-react";
 import Link from "next/link";
 import { AppImage } from "@/components/shared/app-image";
 import { contactConfig, fullAddress } from "@/config/contact";
@@ -10,6 +10,7 @@ import { getCompany } from "@/lib/data/localize";
 import { getAllProducts } from "@/lib/data/products";
 import { productPath } from "@/lib/paths";
 import { buildContextMessage, buildWhatsAppUrl } from "@/lib/whatsapp";
+import { WhatsAppIcon } from "@/components/shared/whatsapp-icon";
 
 const heading = "mb-4 font-heading text-sm font-bold tracking-wider text-white uppercase";
 const link =
@@ -73,7 +74,7 @@ export async function SiteFooter({ locale = "en" }: { locale?: Locale }) {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 font-semibold text-white hover:underline"
             >
-              <MessageCircle className="size-4" aria-hidden="true" /> {t.footer.whatsappUs}
+              <WhatsAppIcon className="size-4" aria-hidden="true" /> {t.footer.whatsappUs}
               <span className="sr-only">{t.whatsapp.newTab}</span>
             </a>
             <a

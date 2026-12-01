@@ -1,4 +1,4 @@
-import { ArrowRight, Check, Download, MessageCircle, Phone } from "lucide-react";
+import { ArrowRight, Check, Download, Phone } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { QuoteButton } from "@/components/forms/quote-button";
@@ -23,6 +23,7 @@ import { fmt, type Locale, localePath } from "@/i18n/config";
 import { getPages } from "@/i18n/pages";
 import { getUi } from "@/i18n/ui";
 import { buildContextMessage, buildWhatsAppUrl } from "@/lib/whatsapp";
+import { WhatsAppIcon } from "@/components/shared/whatsapp-icon";
 
 export const productStaticParams = getProductStaticParams;
 
@@ -146,7 +147,7 @@ export async function ProductPage({
                 <QuoteButton productId={product.id} size="lg" />
                 <Button asChild variant="whatsapp" size="lg">
                   <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
-                    <MessageCircle aria-hidden="true" /> {t.whatsapp}
+                    <WhatsAppIcon aria-hidden="true" /> {t.whatsapp}
                     <span className="sr-only">{ui.whatsapp.newTab}</span>
                   </a>
                 </Button>
@@ -348,7 +349,7 @@ export async function ProductPage({
               rel="noopener noreferrer"
               aria-label={ui.whatsapp.productLabel}
             >
-              <MessageCircle aria-hidden="true" />
+              <WhatsAppIcon aria-hidden="true" />
             </a>
           </Button>
           <Button asChild variant="outline" size="icon" className="size-11">

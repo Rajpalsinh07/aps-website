@@ -26,8 +26,15 @@ export function FormField({
 }) {
   const { t } = useI18n();
   return (
-    <div className={cn("grid gap-1.5", className)}>
-      <label htmlFor={id} className="text-sm font-semibold text-charcoal">
+    // content-start: in a two-column row the shorter field must not stretch its
+    // label and input apart to match a neighbour that has a hint underneath.
+    <div className={cn("grid content-start gap-1.5", className)}>
+      <label
+        id={`${id}-label`}
+        htmlFor={id}
+        // self-end: in a subgrid row, a one-line label sits just above its input.
+        className="self-end text-sm font-semibold text-charcoal"
+      >
         {label}
         {required ? (
           <span className="ml-0.5 text-brand-red-700" aria-hidden="true">

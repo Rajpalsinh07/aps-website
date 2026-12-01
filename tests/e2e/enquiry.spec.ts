@@ -19,12 +19,15 @@ test("quote modal shows validation errors and opens nothing", async ({ page }) =
   expect(await openedUrls(page)).toEqual([]);
 });
 
-test("quote from a product page: preselected product and the exact WhatsApp message", async ({ page }) => {
+test("quote from a product page: preselected product and the exact WhatsApp message", async ({
+  page,
+}) => {
   await page.goto("/products/aps-enterprises/masking-tape/");
   // The product's own button (the header has a general one too).
   await page.getByRole("main").getByRole("button", { name: "Get a Quote" }).first().click();
   const dialog = page.getByRole("dialog");
-  await expect(dialog.getByLabel("Product")).toHaveValue("APS Masking Tape");
+  // The product picker (with thumbnails) shows the pre-selected product.
+  await expect(dialog.getByRole("combobox", { name: /Product/ })).toContainText("APS Masking Tape");
   await dialog.getByLabel("Required quantity").fill("100");
   await dialog.getByLabel("Your name").fill("Customer Name");
   await dialog.getByLabel("Company name").fill("Company Name");
@@ -50,7 +53,9 @@ test("quote from a product page: preselected product and the exact WhatsApp mess
     ].join("\n"),
   );
   // Honest hand-off: never claims the enquiry was received.
-  await expect(dialog.getByRole("heading", { name: "Your WhatsApp message is ready" })).toBeFocused();
+  await expect(
+    dialog.getByRole("heading", { name: "Your WhatsApp message is ready" }),
+  ).toBeFocused();
   await expect(dialog).toContainText("We have not received it yet");
   await expect(page.getByText(/thank you|successfully sent|enquiry received/i)).toHaveCount(0);
 });
@@ -62,7 +67,9 @@ test("double-clicking Continue opens WhatsApp only once", async ({ page }) => {
   await dialog.getByLabel("Your name").fill("Customer Name");
   await dialog.getByLabel("Phone number").fill("9876543210");
   await dialog.getByRole("button", { name: "Continue on WhatsApp" }).dblclick();
-  await expect(dialog.getByRole("heading", { name: "Your WhatsApp message is ready" })).toBeVisible();
+  await expect(
+    dialog.getByRole("heading", { name: "Your WhatsApp message is ready" }),
+  ).toBeVisible();
   expect(await openedUrls(page)).toHaveLength(1);
   // The second click must not have hit the panel's "Open WhatsApp" link.
   expect(page.context().pages()).toHaveLength(1);
@@ -104,4 +111,17 @@ test("contact form requires a division and a message", async ({ page }) => {
   await form.getByLabel("Message").fill("Need 500 gang boxes");
   await form.getByRole("button", { name: "Continue on WhatsApp" }).click();
   expect(whatsappText((await openedUrls(page))[0]!)).toContain("Division: APS Industries");
+});
+
+test("product picker shows thumbnails and the chosen product", async ({ page }) => {
+  await page.goto("/contact/");
+  // Header button on desktop, top-bar button on phones: whichever is visible.
+  await page.locator("button:visible", { hasText: "Get a Quote" }).first().click();
+  const picker = page.getByRole("dialog").getByRole("combobox", { name: /Product/ });
+  await picker.click();
+  const option = page.getByRole("option", { name: "APS Foam Tape" });
+  await expect(option.locator("img")).toHaveCount(1);
+  await option.click();
+  await expect(picker).toContainText("APS Foam Tape");
+  await expect(picker.locator("img")).toHaveCount(1);
 });
